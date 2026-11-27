@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageHead } from "@/lib/seo";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 const everydayProducts = [
   {asin:"B0BS9W3H2J",brand:"Rock Paper Scissors",title:"Stretchable Leggings",detail:"Stretchable leggings for daily outfits; check sizing and fabric.",tip:"Style with a longline top or tunic.",affiliate:"https://link.amazon/B0d0Ux0dB",image:"https://m.media-amazon.com/images/I/81GLK1cOQ3L._SX679_.jpg"},
@@ -117,10 +117,15 @@ const categories: Record<string, { title: string; description: string }> = {
 };
 
 export const Route = createFileRoute("/fashion/$category")({
-  staticData: { sitemap: false },
-  head: ({ params }) => {
-    const category = categories[params.category];
-    return pageHead(`/fashion/${params.category}`, `${category?.title ?? "Fashion Category"} | SkinAndShade`, category?.description ?? "Explore fashion categories at SkinAndShade.");
+  staticData: { sitemap: true },
+  loader: ({ params }) => {
+    if (!Object.prototype.hasOwnProperty.call(categories, params.category)) throw notFound();
+    return categories[params.category];
+  },
+  head: ({ params, loaderData }) => {
+    if (!loaderData) return { meta: [{ name: "robots", content: "noindex" }] };
+    const path = `/fashion/${params.category}`;
+    return { ...pageHead(path, `${loaderData.title} for Women in India`, loaderData.description), scripts: [jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Fashion", path: "/fashion" }, { name: loaderData.title, path }]))] };
   },
   component: FashionCategoryPage,
 });

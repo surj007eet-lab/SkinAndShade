@@ -58,10 +58,11 @@ function GuidePage() {
         <p className="mt-3 text-sm text-muted-foreground">These are optional examples, not personally tested picks. Check the current product details and price on Amazon before ordering.</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {guide.fashionPicks.map(p => <article key={p.url} className="rounded-2xl border border-border bg-card p-6">
+            {p.image && <img src={p.image} alt={p.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" width={679} height={679} className="mb-5 aspect-square w-full rounded-xl bg-white object-contain" />}
             <h3 className="text-lg font-semibold text-primary">{p.name}</h3>
             <p className="mt-3 text-sm leading-7 text-muted-foreground"><strong className="text-foreground">Why consider it:</strong> {p.benefit}</p>
             <p className="mt-2 text-sm leading-7 text-muted-foreground"><strong className="text-foreground">Before buying:</strong> {p.check}</p>
-            <a href={p.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">View on Amazon ↗</a>
+            <a href={p.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Check price on Amazon ↗</a>
           </article>)}
         </div>
       </section>}

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shirt, BookOpen } from "lucide-react";
-import { pageHead } from "@/lib/seo";
+import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 const sections = [
   { id: "ethnic", title: "Ethnic Wear", description: "Kurtas, salwar suits, sarees and festive styles" },
@@ -21,7 +21,7 @@ const plannedGuides = [
 
 export const Route = createFileRoute("/fashion/")({
   staticData: { sitemap: true },
-  head: () => pageHead("/fashion", "Women's Fashion & Style Guides", "Browse women's outfits for work, celebrations and everyday wear, plus simple style guides for shopping in India."),
+  head: () => ({ ...pageHead("/fashion", "Women's Fashion & Style Guides", "Browse women's outfits for work, celebrations and everyday wear, plus simple style guides for shopping in India."), scripts: [jsonLd(breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Fashion","path":"/fashion"}]))] }),
   component: FashionPage,
 });
 

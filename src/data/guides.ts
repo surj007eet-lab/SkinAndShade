@@ -244,4 +244,61 @@ export const guides: Guide[] = [
     }
   ]
 },
+{
+  "slug": "affordable-beauty-gift-sets-for-women",
+  "title": "Affordable Beauty Gift Sets for Women in India: 6 Thoughtful Ideas",
+  "excerpt": "Looking for a thoughtful gift without overspending? Compare fragrance sets, bath and body hampers, facial care kits and hair care duos for birthdays and festive occasions.",
+  "kind": "beauty",
+  "updated": "2026-11-27",
+  "readTime": "5 min read",
+  "productAsins": [
+    "B09QD29JRP",
+    "B07N74S6MZ",
+    "B0CSK7YP3H",
+    "B0CHW268JT",
+    "B07DXVJSQ5",
+    "B0FSKGNCQB"
+  ],
+  "related": [
+    "dry-skin-simple-moisturising-routine"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Finding the perfect gift can be confusing. We want something that looks attractive, feels special and is useful at the same time. Whether you are shopping for a friend, sister, mother or partner, start with what she already enjoys using rather than choosing packaging alone."
+    },
+    {
+      "heading": "1. Lavender body care gift set",
+      "body": "Heart-shaped packaging and a lavender theme make this a lovely idea for someone who enjoys scented bath and body products. Add a handwritten note to make the gift more personal. Check the included items and fragrance preferences."
+    },
+    {
+      "heading": "2. Cocoa and shea bath gift set",
+      "body": "A coordinated shower gel, lotion and body polish set is an option for someone who enjoys a bath-time routine. Check the current contents, quantities and ingredient labels before ordering."
+    },
+    {
+      "heading": "3. Assorted perfume gift set",
+      "body": "A collection of miniature fragrances can be a thoughtful choice when the recipient enjoys exploring different scents. Check the number of bottles, scent notes and sizes."
+    },
+    {
+      "heading": "4. Two-piece perfume duo",
+      "body": "A perfume duo offers two scent options in one package. This particular listing includes a fragrance marketed for men and a unisex fragrance, so choose it only if those styles suit the recipient."
+    },
+    {
+      "heading": "5. Six-piece facial care kit",
+      "body": "A multi-step facial kit may appeal to someone who already enjoys skincare routines. Confirm the exact variant and ingredients, and avoid unfamiliar active formulas for sensitive skin. Follow the individual product instructions."
+    },
+    {
+      "heading": "6. Shampoo and conditioner combo",
+      "body": "A matching hair care duo is a practical alternative to decorative hampers. Choose according to the recipient's existing hair care preferences and check the exact brand, pack sizes and ingredients."
+    },
+    {
+      "heading": "How to choose a beauty gift on a budget",
+      "body": "Set your total budget first, including delivery and wrapping. Compare the current merchant price and included quantities rather than assuming a larger hamper offers better value. Check expiry dates, seller details and return terms. These examples are not personally tested or verified to fall below a particular price."
+    },
+    {
+      "heading": "Frequently asked questions",
+      "body": "What if I do not know her favourite fragrance? Consider a small assorted set if she enjoys perfume, or choose a familiar unscented product instead. Is skincare a good gift for sensitive skin? Only when you know the recipient tolerates the formula. What is a practical beauty gift? A familiar body care or hair care duo can be useful without requiring a complicated routine."
+    }
+  ]
+},
 ];

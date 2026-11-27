@@ -28,7 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               hash: "",
             });
             const path = sitemapPathForLocation(router, location, routeId);
-            if (path) entries.push({ path });
+            if (path) entries.push({ path, lastmod: g.updated });
           }
         }
         // Include valid dynamic fashion collection URLs as well as article slugs.

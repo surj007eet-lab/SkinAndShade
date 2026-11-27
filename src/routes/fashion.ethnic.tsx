@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shirt, ArrowUpRight } from "lucide-react";
-import { pageHead } from "@/lib/seo";
+import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 const ethnicProducts = [
   { asin: "B0DWXX7Y6Q", brand: "Vaamsi", title: "Paisley Print Straight Kurta Set", detail: "Paisley-patterned straight-cut ethnic outfit. Confirm the selected fabric, size and included pieces on Amazon.", affiliate: "https://link.amazon/B00A5tWFr", consider: "Everyday ethnic styling and casual gatherings", styleTip: "Let the paisley print stand out: try plain sandals and a small pair of earrings for a balanced daytime look.", whyConsider: "The straight-cut silhouette makes this a useful style to consider when you prefer a clean, less flared ethnic outfit.", image: "https://m.media-amazon.com/images/I/91ZUTlLx1jL._SX679_.jpg" },
@@ -22,7 +22,7 @@ const ethnicProducts = [
 
 export const Route = createFileRoute("/fashion/ethnic")({
   staticData: { sitemap: true },
-  head: () => pageHead("/fashion/ethnic", "Kurta Sets and Ethnic Wear for Women in India", "Explore printed kurta sets, Anarkali styles and salwar suits for women, with outfit ideas and practical size and fabric checks."),
+  head: () => ({ ...pageHead("/fashion/ethnic", "Kurta Sets and Ethnic Wear for Women in India", "Explore printed kurta sets, Anarkali styles and salwar suits for women, with outfit ideas and practical size and fabric checks."), scripts: [jsonLd(breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Fashion","path":"/fashion"},{"name":"Ethnic Wear","path":"/fashion/ethnic"}]))] }),
   component: EthnicWearPage,
 });
 

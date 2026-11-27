@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { pageHead } from "@/lib/seo";
+import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 const westernProducts = [
   { asin: "B0HPSY6GFC", brand: "Brand not confirmed", title: "Printed Smocked Western Dress", detail: "Printed women's dress with elastic-smocked styling. Check the seller's size chart, fabric and dress length for the selected variant.", consider: "Casual outings and relaxed printed-dress styling", styleTip: "Let the print take centre stage with solid-colour sandals and a compact crossbody bag.", whyConsider: "Smocked detailing creates a distinct silhouette to compare with more structured dresses.", affiliate: "https://link.amazon/B06esl1zg", image: "https://m.media-amazon.com/images/I/71IyICzr5NL._SX679_.jpg" },
@@ -22,7 +22,7 @@ const westernProducts = [
 
 export const Route = createFileRoute("/fashion/western")({
   staticData: { sitemap: true },
-  head: () => pageHead("/fashion/western", "Western Wear Dresses, Tops & Outfit Picks | SkinAndShade", "Explore curated women's Western Wear dresses with styling ideas, fit considerations and Amazon product links."),
+  head: () => ({ ...pageHead("/fashion/western", "Western Wear Dresses, Tops & Outfit Picks | SkinAndShade", "Explore curated women's Western Wear dresses with styling ideas, fit considerations and Amazon product links."), scripts: [jsonLd(breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Fashion","path":"/fashion"},{"name":"Western Wear","path":"/fashion/western"}]))] }),
   component: WesternWearPage,
 });
 

@@ -12,6 +12,7 @@ const sections = [
 ] as const;
 
 const plannedGuides = [
+  { title: "7 Elegant Wedding Guest Outfit Ideas for Women in India", detail: "Seven traditional and fusion looks with styling tips and Amazon shopping links", slug: "elegant-wedding-guest-outfits" },
   { title: "What to Wear to a Job Interview", detail: "Choosing comfortable, polished outfits for different workplaces" , slug: "what-to-wear-to-a-job-interview" },
   { title: "What to Wear to an Indian Wedding", detail: "Outfit ideas for daytime, evening and festive functions" , slug: "what-to-wear-to-an-indian-wedding" },
   { title: "Choosing Fabrics for Indian Summers", detail: "Cotton, linen and breathable fabric considerations" , slug: "choosing-fabrics-for-indian-summers" },

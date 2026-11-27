@@ -155,4 +155,93 @@ export const guides: Guide[] = [
     }
   ]
 },
+{
+  "slug": "affordable-winter-outfits-for-women-in-india",
+  "title": "Affordable Winter Outfits for Women in India: 8 Stylish Ideas",
+  "excerpt": "Confused about what to wear this winter? Explore sweaters, cardigans, jackets and knitted co-ord sets for office days, weekends and casual outings.",
+  "kind": "fashion",
+  "updated": "2026-11-27",
+  "readTime": "5 min read",
+  "productAsins": [],
+  "related": [
+    "winter-layering-without-bulk",
+    "building-a-versatile-everyday-wardrobe"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Winter fashion is not just about keeping yourself warm. It is also about choosing outfits that look stylish without making you feel uncomfortable under too many layers. Whether you are getting ready for the office, going shopping with friends or attending a family gathering, a few versatile pieces can help you create different looks throughout the season."
+    },
+    {
+      "heading": "Dress for your local winter",
+      "body": "Indian winters vary considerably. A cardigan may be enough on a mild afternoon, while colder mornings in northern India can call for a base layer, knitwear and a jacket. Choose layers according to the actual temperature and your activities rather than appearance alone."
+    },
+    {
+      "heading": "Build a wardrobe without overspending",
+      "body": "Start with trousers or jeans you already own. A neutral pullover, a cardigan and an outer layer can create several combinations. Set a spending limit and compare the current price, delivery charges, material, care instructions and return policy before buying. The products below are ideas to compare, not a verified low-price ranking."
+    },
+    {
+      "heading": "Frequently asked questions",
+      "body": "What can I wear to the office in winter? Try knitwear or a cardigan with tailored trousers. How do I layer without looking bulky? Start with a fitted base layer and choose outerwear with enough room to move. Are puffer jackets always warmer than cardigans? Warmth depends on insulation, construction, weather and the other layers you wear."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Pullover knitwear",
+      "benefit": "For a simple office or everyday look, tuck the front of your knit into straight-leg trousers and add loafers.",
+      "check": "Pullover knitwear for everyday winter layering. Confirm fabric, fit and care instructions on Amazon.",
+      "url": "https://link.amazon/B07HXQMHs",
+      "image": "https://m.media-amazon.com/images/I/81qRChMJdML._SX679_.jpg"
+    },
+    {
+      "name": "Acrylic cardigan",
+      "benefit": "A cardigan over a collared shirt or long-sleeve tee gives you a flexible layer for changing indoor and outdoor temperatures.",
+      "check": "Acrylic cardigan for layering over everyday outfits. Check the listing for fit, fastening and care instructions.",
+      "url": "https://link.amazon/B0gTCY4bU",
+      "image": "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg"
+    },
+    {
+      "name": "Camel quilted hooded jacket",
+      "benefit": "Pair this neutral outer layer with a brown knit, dark jeans and ankle boots for a weekend outing.",
+      "check": "The camel shade works with light and dark outfits, and the hood has a faux-fur trim. Check the chest and sleeve measurements before choosing a size.",
+      "url": "https://link.amazon/B0bTiEMtw",
+      "image": "https://m.media-amazon.com/images/I/91gHKCGTlhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Blossom pink puffer jacket",
+      "benefit": "Add a little colour to a casual outfit with black joggers and a plain white base layer.",
+      "check": "The stand collar and full zip let you style it open or closed. Check the size chart if you plan to wear a sweater underneath.",
+      "url": "https://link.amazon/B03zb4ewV",
+      "image": "https://m.media-amazon.com/images/I/512iNIwz8zL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Knitted two-piece tracksuit",
+      "benefit": "A coordinated knit set takes the guesswork out of casual dressing. Wear the pieces together or separately with basics.",
+      "check": "Knitted two-piece outfit for cold-weather styling. Check the listing for included pieces, fabric and size details.",
+      "url": "https://link.amazon/B05qNlKgZ",
+      "image": "https://m.media-amazon.com/images/I/81Nn827f2CL._SX679_.jpg"
+    },
+    {
+      "name": "Rust printed winter jacket",
+      "benefit": "For a family lunch or casual outing, let the print stand out against a cream top and dark denim.",
+      "check": "The rust print adds colour to a casual winter outfit. Check the lining, fabric and size chart on Amazon before choosing.",
+      "url": "https://link.amazon/B05fFgqtz",
+      "image": "https://m.media-amazon.com/images/I/81-yzpjo4EL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Cream zip-front puffer jacket",
+      "benefit": "Try a monochrome base of black trousers and a black turtleneck with the cream jacket for contrast.",
+      "check": "The cream shade and quilted finish work with neutral winter layers. Check the fit, lining and care instructions on the Amazon listing.",
+      "url": "https://link.amazon/B0e6GKXWr",
+      "image": "https://m.media-amazon.com/images/I/81vJBqU364L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Printed sweatshirt",
+      "benefit": "For relaxed days, combine a printed sweatshirt with plain jeans and comfortable shoes.",
+      "check": "Printed sweatshirt for casual winter layering. Review the size chart and fabric composition on Amazon.",
+      "url": "https://link.amazon/B0c2HiK3I",
+      "image": "https://m.media-amazon.com/images/I/813RazTuH8L._SX679_.jpg"
+    }
+  ]
+},
 ];

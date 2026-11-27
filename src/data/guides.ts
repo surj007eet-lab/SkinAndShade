@@ -1,7 +1,7 @@
 export interface GuideBlock { heading?: string; body: string }
 export interface Guide {
   slug: string; title: string; excerpt: string; readTime: string; kind?: "beauty" | "fashion";
-  updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string }[];
+  updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string }[];
   sources: { title: string; url: string }[]; related: string[];
 }
 const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" };
@@ -74,4 +74,85 @@ export const guides: Guide[] = [
       { heading: "Selection method and conclusion", body: "The two examples here are included to show how to compare listing details. They are not based on personal testing or a complete market review. Choose only when the formula, seller and current cost are clear. Neither an attractive ingredient list nor affiliate inclusion is a guarantee of results." },
     ],
   },
+{
+  "slug": "elegant-wedding-guest-outfits",
+  "title": "7 Elegant Wedding Guest Outfit Ideas for Women in India",
+  "excerpt": "Confused about what to wear to your next wedding? Explore seven traditional and contemporary outfit ideas, with styling tips and shopping considerations.",
+  "kind": "fashion",
+  "updated": "2026-11-27",
+  "readTime": "5 min read",
+  "productAsins": [],
+  "related": [
+    "what-to-wear-to-an-indian-wedding"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "A wedding invitation often brings one big question: what should I wear? From a colourful mehendi to an evening reception, each function calls for a slightly different look. You do not need a completely new wardrobe for every celebration. Start with the occasion, your comfort and the accessories you already own. Here are seven outfit ideas to explore."
+    },
+    {
+      "heading": "Choosing a look for the occasion",
+      "body": "For daytime functions, consider colourful prints or lighter-looking ethnic styles. For evening celebrations, embroidery, deeper colours and contemporary silhouettes can work well. Check the invitation and venue before choosing."
+    },
+    {
+      "heading": "Shopping on a budget",
+      "body": "Set a budget for the complete outfit, including alterations, footwear and accessories. Check the current Amazon price for your selected size and colour; prices are not verified here. Compare measurements, fabric, included pieces, delivery dates and return terms."
+    },
+    {
+      "heading": "Frequently asked questions",
+      "body": "Can I wear Western wear to an Indian wedding? Yes, where the dress code and occasion allow it. What should I wear to a daytime wedding? A saree, kurta set or Anarkali can be a good starting point. How can I avoid overspending? Reuse accessories and compare the full cost before ordering."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Orange embroidered palazzo set",
+      "benefit": "A bright embroidered look for mehendi or a daytime family celebration. Pair with small gold-toned earrings and neutral sandals.",
+      "check": "Confirm the set contents, lining and measurements.",
+      "url": "https://link.amazon/B0akvQiib",
+      "image": "https://m.media-amazon.com/images/I/710bSbI-bPL._SX679_.jpg"
+    },
+    {
+      "name": "Anarkali suit with dupatta",
+      "benefit": "A flowing traditional silhouette for a sangeet or family function. Keep accessories simple and let the flare stand out.",
+      "check": "Check the length, fabric and included dupatta.",
+      "url": "https://link.amazon/B0auHqShL",
+      "image": "https://m.media-amazon.com/images/I/81qbKcSSMdL._SX679_.jpg"
+    },
+    {
+      "name": "Burgundy bodycon dress",
+      "benefit": "A contemporary option for a cocktail party or reception where Western outfits suit the dress code. Try a compact clutch and simple heels.",
+      "check": "Check stretch, fit and the event dress code.",
+      "url": "https://link.amazon/B0aDSlvfj",
+      "image": "https://m.media-amazon.com/images/I/81vt5cFL9XL._SX679_.jpg"
+    },
+    {
+      "name": "Cream palazzo set with pink floral cape",
+      "benefit": "A fusion look with an embroidered top, wide-leg bottoms and a floral cape. Pair with understated jewellery for a reception or daytime celebration.",
+      "check": "Confirm the cape and other pieces are included.",
+      "url": "https://link.amazon/B0ahMRwj0",
+      "image": "https://m.media-amazon.com/images/I/61vONyXM+CL._SX679_.jpg"
+    },
+    {
+      "name": "Pink embroidered saree",
+      "benefit": "A traditional pink saree with decorative embroidery for a wedding ceremony. Try gold-toned earrings and a neat pallu drape.",
+      "check": "Check blouse-piece details, fabric and saree length.",
+      "url": "https://link.amazon/B0fkXdmw0",
+      "image": "https://m.media-amazon.com/images/I/A1QIyACvANL._SX679_.jpg"
+    },
+    {
+      "name": "Mocha brown Anarkali",
+      "benefit": "An earthy-toned tiered Anarkali with an embroidered neckline and matching dupatta. Style with metallic earrings for an evening gathering.",
+      "check": "Check sleeve length, sizing and included pieces.",
+      "url": "https://link.amazon/B0c9hhlR6",
+      "image": "https://m.media-amazon.com/images/I/81VXCSRaG3L._SX679_.jpg"
+    },
+    {
+      "name": "Cream embroidered kurta set",
+      "benefit": "An understated cream outfit with a contrasting embroidered neckline and patterned dupatta. Pair with jhumkas and flats for a family function.",
+      "check": "Confirm trouser fit, fabric opacity and dupatta details.",
+      "url": "https://link.amazon/B0g4wTQXA",
+      "image": "https://m.media-amazon.com/images/I/81XyzVINmuL._SX679_.jpg"
+    }
+  ]
+},
 ];

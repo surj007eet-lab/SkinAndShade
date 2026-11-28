@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         async: true,
       },
       {
-        children: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17531912305');",
+        children: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17531912305');gtag('config','G-CK4PV46G90');",
       },
       jsonLd({
         "@context": "https://schema.org",
@@ -202,6 +202,11 @@ function RootComponent() {
       if (isSameTabNavigation) window.setTimeout(continueNavigation, 800);
 
       try {
+        gtag("event", "affiliate_click", {
+          send_to: "G-CK4PV46G90",
+          link_domain: hostname,
+          link_url: destination.origin + destination.pathname,
+        });
         gtag("event", "conversion", {
           send_to: "AW-17531912305/KLnQCL3ylLIdEPGA76dB",
           event_callback: continueNavigation,

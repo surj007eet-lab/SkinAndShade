@@ -38,6 +38,22 @@ const formalProducts = [
 ] as const;
 
 const winterProducts = [
+  {"asin":"B0DK3L3BH2","brand":"","title":"Blossom Pink Puffer Jacket","detail":"Pink puffer styling. Check fabric, lining and sizing on Amazon.","tip":"Pair with black jeans and white sneakers.","affiliate":"https://www.amazon.in/dp/B0DK3L3BH2?tag=zencart0c-21","image":"https://m.media-amazon.com/images/I/81KXBld22OL.jpg"},
+  {"asin":"B08CNT1S7T","brand":"","title":"Light Grey Long Hooded Puffer Jacket","detail":"Long quilted silhouette and fur-look hood trim. Check fabric, lining and sizing on Amazon.","tip":"Pair with black trousers and boots.","affiliate":"https://www.amazon.in/dp/B08CNT1S7T?tag=zencart0c-21","image":"https://m.media-amazon.com/images/I/91N7QQXbHQL.jpg"},
+  {"asin":"B0FTTBNW58","brand":"","title":"Chocolate Brown Hooded Puffer Jacket","detail":"Hood, snap-front styling and side pockets. Check fabric, lining and sizing on Amazon.","tip":"Wear with dark denim.","affiliate":"https://www.amazon.in/dp/B0FTTBNW58?tag=zencart0c-21","image":""},
+  {"asin":"B0FQC37G2T","brand":"","title":"Wine Double-Breasted Quilted Long Jacket","detail":"Diamond quilting and tailored lapels. Check fabric, lining and sizing on Amazon.","tip":"Layer over a cream knit for work.","affiliate":"https://www.amazon.in/dp/B0FQC37G2T?tag=zencart0c-21","image":""},
+  {"asin":"B0HLSVCPNP","brand":"","title":"Pink Floral Reversible Quilted Jacket","detail":"Floral print and contrasting collar. Check fabric, lining and sizing on Amazon.","tip":"Pair with plain jeans or a kurta.","affiliate":"https://www.amazon.in/dp/B0HLSVCPNP?tag=zencart0c-21","image":"https://m.media-amazon.com/images/I/81DnDOWCM0L.jpg"},
+  {"asin":"B0HHZTNTQG","brand":"","title":"Burgundy Diamond Quilted Jacket","detail":"Zip front and fur-look hood trim. Check fabric, lining and sizing on Amazon.","tip":"Wear with blue jeans.","affiliate":"https://www.amazon.in/dp/B0HHZTNTQG?tag=zencart0c-21","image":""},
+  {"asin":"B0FZBDJPF7","brand":"","title":"Grey Textured Buttoned Overcoat","detail":"Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon.","tip":"Pair with a black turtleneck and trousers.","affiliate":"https://www.amazon.in/dp/B0FZBDJPF7?tag=zencart0c-21","image":""},
+  {"asin":"B0HCJ88N8V","brand":"","title":"Muted Rose Long Coat","detail":"Long button-front silhouette. Check fabric, lining and sizing on Amazon.","tip":"Style with a cream sweater and boots.","affiliate":"https://www.amazon.in/dp/B0HCJ88N8V?tag=zencart0c-21","image":""},
+  {"asin":"B0FPBQKYHN","brand":"","title":"Brown Fur-Collar Long Coat","detail":"Fur-look collar and button front. Check fabric, lining and sizing on Amazon.","tip":"Pair with a neutral knit and dark trousers.","affiliate":"https://www.amazon.in/dp/B0FPBQKYHN?tag=zencart0c-21","image":""},
+  {"asin":"B0HMHVQGN8","brand":"","title":"Blue Denim Jacket with White Fur-Look Trim","detail":"Contrasting collar and cuffs. Check fabric, lining and sizing on Amazon.","tip":"Pair with white or black jeans.","affiliate":"https://www.amazon.in/dp/B0HMHVQGN8?tag=zencart0c-21","image":""},
+  {"asin":"B0HQJDHMJ2","brand":"","title":"Beige Belted Longline Trench Coat","detail":"Waist belt and button-front styling. Check fabric, lining and sizing on Amazon.","tip":"Wear with knee-high boots.","affiliate":"https://www.amazon.in/dp/B0HQJDHMJ2?tag=zencart0c-21","image":""},
+  {"asin":"B0FKHHFM4V","brand":"","title":"Caramel Brown Belted Coat","detail":"Wide lapels, fur-look collar and waist belt. Check fabric, lining and sizing on Amazon.","tip":"Layer over a dark dress.","affiliate":"https://www.amazon.in/dp/B0FKHHFM4V?tag=zencart0c-21","image":""},
+  {"asin":"B0HP1FGZSC","brand":"","title":"Storm Grey Belted Trench Coat","detail":"Classic collar, buttons and waist belt. Check fabric, lining and sizing on Amazon.","tip":"Pair with tailored trousers and a handbag.","affiliate":"https://www.amazon.in/dp/B0HP1FGZSC?tag=zencart0c-21","image":""},
+  {"asin":"B0GH58C7M1","brand":"","title":"Classic Blue Denim Jacket","detail":"Button front and chest pockets. Check fabric, lining and sizing on Amazon.","tip":"Layer over a white top.","affiliate":"https://www.amazon.in/dp/B0GH58C7M1?tag=zencart0c-21","image":""},
+  {"asin":"B0HM43Y2KS","brand":"","title":"Light Blue Relaxed Denim Jacket","detail":"Relaxed silhouette and collared neckline. Check fabric, lining and sizing on Amazon.","tip":"Wear over a knit with dark jeans.","affiliate":"https://www.amazon.in/dp/B0HM43Y2KS?tag=zencart0c-21","image":""},
+  {"asin":"B0HLT59349","brand":"","title":"Mustard Floral Reversible Quilted Jacket","detail":"Printed panels and contrast edging. Check fabric, lining and sizing on Amazon.","tip":"Pair with plain ethnic separates.","affiliate":"https://www.amazon.in/dp/B0HLT59349?tag=zencart0c-21","image":""},
   {
     asin: "B0D83YQ8HV",
     brand: "PIVL",
@@ -161,14 +177,15 @@ function FashionCategoryPage() {
       <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-accent">Fashion / {isFormal ? "Formal Wear" : isWinter ? "Winter Wear" : isAccessories ? "Fashion Accessories" : "Everyday Fashion"}</p>
       <h1 className="mt-3 text-4xl font-semibold text-primary">{details.title}</h1>
       <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore work-ready shirts, blazers and trousers for office days and smart occasions. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter layers, sweatshirts, jackets, thermal basics and accessories. Check sizes, fabrics and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
+      {isWinter && <Link to="/guides/$slug" params={{ slug: "16-winter-jackets-coats-for-women" }} className="mt-6 inline-block font-semibold text-primary underline">Read our guide to 16 winter jackets and coats</Link>}
       <section className="mt-12" aria-label={isFormal ? "Formal Wear Picks" : isWinter ? "Winter Wear Picks" : isAccessories ? "Fashion Accessories Picks" : "Everyday Fashion Picks"}>
         <h2 className="text-2xl font-semibold text-primary">{details.title} Picks</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {currentProducts.map(p => (
             <article key={p.asin} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="flex aspect-[4/3] items-center justify-center bg-white p-3"><img src={p.image} alt={p.brand + " " + p.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain" /></div>
+              <div className="flex aspect-[4/3] items-center justify-center bg-white p-3">{p.image ? <img src={p.image} alt={p.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain" /> : <span className="text-sm text-muted-foreground">View product photos on Amazon</span>}</div>
               <div className="p-5">
-                <p className="text-xs font-semibold uppercase text-accent">{p.brand}</p>
+                {p.brand && !isWinter && <p className="text-xs font-semibold uppercase text-accent">{p.brand}</p>}
                 <h3 className="mt-2 text-lg font-semibold text-primary">{p.title}</h3>
                 <p className="mt-3 text-sm text-muted-foreground"><strong className="text-foreground">Best for:</strong> {bestFor(p.title)}</p>
                 <p className="mt-2 text-sm text-muted-foreground"><strong className="text-foreground">Style tip:</strong> {p.tip}</p>

@@ -347,7 +347,7 @@ export const guides: Guide[] = [
       "body": "Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon. Pair with a black turtleneck and trousers."
     },
     {
-      "heading": "8. Muted Rose Long Coat",
+      "heading": "8. Lavender Long Coat",
       "body": "Long button-front silhouette. Check fabric, lining and sizing on Amazon. Style with a cream sweater and boots."
     },
     {
@@ -396,100 +396,100 @@ export const guides: Guide[] = [
       "name": "Blossom Pink Puffer Jacket",
       "benefit": "Pink puffer styling. Check fabric, lining and sizing on Amazon. Pair with black jeans and white sneakers.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0DK3L3BH2?tag=zencart0c-21",
+      "url": "https://link.amazon/B00ndvYFE",
       "image": "https://m.media-amazon.com/images/I/81KXBld22OL.jpg"
     },
     {
       "name": "Light Grey Long Hooded Puffer Jacket",
       "benefit": "Long quilted silhouette and fur-look hood trim. Check fabric, lining and sizing on Amazon. Pair with black trousers and boots.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B08CNT1S7T?tag=zencart0c-21",
+      "url": "https://link.amazon/B06qVGgvn",
       "image": "https://m.media-amazon.com/images/I/91N7QQXbHQL.jpg"
     },
     {
       "name": "Chocolate Brown Hooded Puffer Jacket",
       "benefit": "Hood, snap-front styling and side pockets. Check fabric, lining and sizing on Amazon. Wear with dark denim.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0FTTBNW58?tag=zencart0c-21"
+      "url": "https://link.amazon/B086uwVam"
     },
     {
       "name": "Wine Double-Breasted Quilted Long Jacket",
       "benefit": "Diamond quilting and tailored lapels. Check fabric, lining and sizing on Amazon. Layer over a cream knit for work.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0FQC37G2T?tag=zencart0c-21"
+      "url": "https://link.amazon/B08PLqaLd"
     },
     {
       "name": "Pink Floral Reversible Quilted Jacket",
       "benefit": "Floral print and contrasting collar. Check fabric, lining and sizing on Amazon. Pair with plain jeans or a kurta.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HLSVCPNP?tag=zencart0c-21",
+      "url": "https://link.amazon/B0bnGuMbs",
       "image": "https://m.media-amazon.com/images/I/81DnDOWCM0L.jpg"
     },
     {
       "name": "Burgundy Diamond Quilted Jacket",
       "benefit": "Zip front and fur-look hood trim. Check fabric, lining and sizing on Amazon. Wear with blue jeans.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HHZTNTQG?tag=zencart0c-21"
+      "url": "https://link.amazon/B0dHna5NF"
     },
     {
       "name": "Grey Textured Buttoned Overcoat",
       "benefit": "Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon. Pair with a black turtleneck and trousers.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0FZBDJPF7?tag=zencart0c-21"
+      "url": "https://link.amazon/B0045XA83"
     },
     {
-      "name": "Muted Rose Long Coat",
+      "name": "Lavender Long Coat",
       "benefit": "Long button-front silhouette. Check fabric, lining and sizing on Amazon. Style with a cream sweater and boots.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HCJ88N8V?tag=zencart0c-21"
+      "url": "https://link.amazon/B04GD6XgC"
     },
     {
       "name": "Brown Fur-Collar Long Coat",
       "benefit": "Fur-look collar and button front. Check fabric, lining and sizing on Amazon. Pair with a neutral knit and dark trousers.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0FPBQKYHN?tag=zencart0c-21"
+      "url": "https://link.amazon/B03tgKqaY"
     },
     {
       "name": "Blue Denim Jacket with White Fur-Look Trim",
       "benefit": "Contrasting collar and cuffs. Check fabric, lining and sizing on Amazon. Pair with white or black jeans.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HMHVQGN8?tag=zencart0c-21"
+      "url": "https://link.amazon/B05ZFy48f"
     },
     {
       "name": "Beige Belted Longline Trench Coat",
       "benefit": "Waist belt and button-front styling. Check fabric, lining and sizing on Amazon. Wear with knee-high boots.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HQJDHMJ2?tag=zencart0c-21"
+      "url": "https://link.amazon/B08NCMJhp"
     },
     {
       "name": "Caramel Brown Belted Coat",
       "benefit": "Wide lapels, fur-look collar and waist belt. Check fabric, lining and sizing on Amazon. Layer over a dark dress.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0FKHHFM4V?tag=zencart0c-21"
+      "url": "https://link.amazon/B05ebPc5A"
     },
     {
       "name": "Storm Grey Belted Trench Coat",
       "benefit": "Classic collar, buttons and waist belt. Check fabric, lining and sizing on Amazon. Pair with tailored trousers and a handbag.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HP1FGZSC?tag=zencart0c-21"
+      "url": "https://link.amazon/B0gMKLehq"
     },
     {
       "name": "Classic Blue Denim Jacket",
       "benefit": "Button front and chest pockets. Check fabric, lining and sizing on Amazon. Layer over a white top.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0GH58C7M1?tag=zencart0c-21"
+      "url": "https://link.amazon/B0fkwKpkx"
     },
     {
       "name": "Light Blue Relaxed Denim Jacket",
       "benefit": "Relaxed silhouette and collared neckline. Check fabric, lining and sizing on Amazon. Wear over a knit with dark jeans.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HM43Y2KS?tag=zencart0c-21"
+      "url": "https://link.amazon/B08vIDAQp"
     },
     {
       "name": "Mustard Floral Reversible Quilted Jacket",
       "benefit": "Printed panels and contrast edging. Check fabric, lining and sizing on Amazon. Pair with plain ethnic separates.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://www.amazon.in/dp/B0HLT59349?tag=zencart0c-21"
+      "url": "https://link.amazon/B0gYSP5hM"
     }
   ]
 },

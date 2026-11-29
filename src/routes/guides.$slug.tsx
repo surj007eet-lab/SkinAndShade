@@ -44,11 +44,13 @@ function GuidePage() {
       )}
       <div className="mt-10 max-w-3xl space-y-9">
         {guide.blocks.map((block, i) => {
+          const inlinePick = guide.slug === "16-winter-jackets-coats-for-women" && block.heading ? guide.fashionPicks?.find(p => block.heading?.replace(/^\d+\.\s*/, "") === p.name) : undefined;
           const headingId = block.heading?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
           return (
             <section key={i} aria-labelledby={headingId}>
               {block.heading && <h2 id={headingId} className="mb-3 scroll-mt-24 text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{block.heading}</h2>}
               <p className="text-[15px] leading-8 text-muted-foreground">{block.body}</p>
+              {inlinePick && <a href={inlinePick.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Check price on Amazon ↗</a>}
             </section>
           );
         })}

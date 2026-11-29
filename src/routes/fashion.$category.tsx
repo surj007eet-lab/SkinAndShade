@@ -38,7 +38,6 @@ const formalProducts = [
 ] as const;
 
 const winterProducts = [
-  {"asin":"B0DK3L3BH2","brand":"","title":"Blossom Pink Puffer Jacket","detail":"Pink puffer styling. Check fabric, lining and sizing on Amazon.","tip":"Pair with black jeans and white sneakers.","affiliate":"https://link.amazon/B00ndvYFE","image":"https://m.media-amazon.com/images/I/81KXBld22OL.jpg"},
   {"asin":"B08CNT1S7T","brand":"","title":"Light Grey Long Hooded Puffer Jacket","detail":"Long quilted silhouette and fur-look hood trim. Check fabric, lining and sizing on Amazon.","tip":"Pair with black trousers and boots.","affiliate":"https://link.amazon/B06qVGgvn","image":"https://m.media-amazon.com/images/I/91N7QQXbHQL.jpg"},
   {"asin":"B0FTTBNW58","brand":"","title":"Chocolate Brown Hooded Puffer Jacket","detail":"Hood, snap-front styling and side pockets. Check fabric, lining and sizing on Amazon.","tip":"Wear with dark denim.","affiliate":"https://link.amazon/B086uwVam","image":"https://m.media-amazon.com/images/I/610CMbJodbL.jpg"},
   {"asin":"B0FQC37G2T","brand":"","title":"Wine Double-Breasted Quilted Long Jacket","detail":"Diamond quilting and tailored lapels. Check fabric, lining and sizing on Amazon.","tip":"Layer over a cream knit for work.","affiliate":"https://link.amazon/B08PLqaLd","image":"https://m.media-amazon.com/images/I/91MRBDtLRIL.jpg"},

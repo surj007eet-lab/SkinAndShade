@@ -50,6 +50,7 @@ function GuidePage() {
             <section key={i} aria-labelledby={headingId}>
               {block.heading && <h2 id={headingId} className="mb-3 scroll-mt-24 text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{block.heading}</h2>}
               <p className="text-[15px] leading-8 text-muted-foreground">{block.body}</p>
+              {inlinePick?.image && <img src={inlinePick.image} alt={inlinePick.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="mt-4 max-h-96 w-full rounded-xl bg-white object-contain" />}
               {inlinePick && <a href={inlinePick.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Check price on Amazon ↗</a>}
             </section>
           );

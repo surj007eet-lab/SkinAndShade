@@ -410,13 +410,15 @@ export const guides: Guide[] = [
       "name": "Chocolate Brown Hooded Puffer Jacket",
       "benefit": "Hood, snap-front styling and side pockets. Check fabric, lining and sizing on Amazon. Wear with dark denim.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B086uwVam"
+      "url": "https://link.amazon/B086uwVam",
+      "image": "https://m.media-amazon.com/images/I/610CMbJodbL.jpg"
     },
     {
       "name": "Wine Double-Breasted Quilted Long Jacket",
       "benefit": "Diamond quilting and tailored lapels. Check fabric, lining and sizing on Amazon. Layer over a cream knit for work.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B08PLqaLd"
+      "url": "https://link.amazon/B08PLqaLd",
+      "image": "https://m.media-amazon.com/images/I/91MRBDtLRIL.jpg"
     },
     {
       "name": "Pink Floral Reversible Quilted Jacket",
@@ -429,67 +431,78 @@ export const guides: Guide[] = [
       "name": "Burgundy Diamond Quilted Jacket",
       "benefit": "Zip front and fur-look hood trim. Check fabric, lining and sizing on Amazon. Wear with blue jeans.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B0dHna5NF"
+      "url": "https://link.amazon/B0dHna5NF",
+      "image": "https://m.media-amazon.com/images/I/81H8JqPb+AL.jpg"
     },
     {
       "name": "Grey Textured Buttoned Overcoat",
       "benefit": "Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon. Pair with a black turtleneck and trousers.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B0045XA83"
+      "url": "https://link.amazon/B0045XA83",
+      "image": "https://m.media-amazon.com/images/I/91VJJLrgohL.jpg"
     },
     {
       "name": "Lavender Long Coat",
       "benefit": "Long button-front silhouette. Check fabric, lining and sizing on Amazon. Style with a cream sweater and boots.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B04GD6XgC"
+      "url": "https://link.amazon/B04GD6XgC",
+      "image": "https://m.media-amazon.com/images/I/71AGcwplFfL.jpg"
     },
     {
       "name": "Brown Fur-Collar Long Coat",
       "benefit": "Fur-look collar and button front. Check fabric, lining and sizing on Amazon. Pair with a neutral knit and dark trousers.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B03tgKqaY"
+      "url": "https://link.amazon/B03tgKqaY",
+      "image": "https://m.media-amazon.com/images/I/91OSr5ALrTL.jpg"
     },
     {
       "name": "Blue Denim Jacket with White Fur-Look Trim",
       "benefit": "Contrasting collar and cuffs. Check fabric, lining and sizing on Amazon. Pair with white or black jeans.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B05ZFy48f"
+      "url": "https://link.amazon/B05ZFy48f",
+      "image": "https://m.media-amazon.com/images/I/912dfrMiXSL.jpg"
     },
     {
       "name": "Beige Belted Longline Trench Coat",
       "benefit": "Waist belt and button-front styling. Check fabric, lining and sizing on Amazon. Wear with knee-high boots.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B08NCMJhp"
+      "url": "https://link.amazon/B08NCMJhp",
+      "image": "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg"
     },
     {
       "name": "Caramel Brown Belted Coat",
       "benefit": "Wide lapels, fur-look collar and waist belt. Check fabric, lining and sizing on Amazon. Layer over a dark dress.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B05ebPc5A"
+      "url": "https://link.amazon/B05ebPc5A",
+      "image": "https://m.media-amazon.com/images/I/A1WRv-YS1yL.jpg"
     },
     {
       "name": "Storm Grey Belted Trench Coat",
       "benefit": "Classic collar, buttons and waist belt. Check fabric, lining and sizing on Amazon. Pair with tailored trousers and a handbag.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B0gMKLehq"
+      "url": "https://link.amazon/B0gMKLehq",
+      "image": "https://m.media-amazon.com/images/I/81Lcx-JgqmL.jpg"
     },
     {
       "name": "Classic Blue Denim Jacket",
       "benefit": "Button front and chest pockets. Check fabric, lining and sizing on Amazon. Layer over a white top.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B0fkwKpkx"
+      "url": "https://link.amazon/B0fkwKpkx",
+      "image": "https://m.media-amazon.com/images/I/91cq5E97b1L.jpg"
     },
     {
       "name": "Light Blue Relaxed Denim Jacket",
       "benefit": "Relaxed silhouette and collared neckline. Check fabric, lining and sizing on Amazon. Wear over a knit with dark jeans.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B08vIDAQp"
+      "url": "https://link.amazon/B08vIDAQp",
+      "image": "https://m.media-amazon.com/images/I/81Hz7PeUPbL.jpg"
     },
     {
       "name": "Mustard Floral Reversible Quilted Jacket",
       "benefit": "Printed panels and contrast edging. Check fabric, lining and sizing on Amazon. Pair with plain ethnic separates.",
       "check": "Confirm size, fabric, lining, current price and returns.",
-      "url": "https://link.amazon/B0gYSP5hM"
+      "url": "https://link.amazon/B0gYSP5hM",
+      "image": "https://m.media-amazon.com/images/I/91PCjvSAKPL.jpg"
     }
   ]
 },

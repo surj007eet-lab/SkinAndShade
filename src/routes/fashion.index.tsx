@@ -12,6 +12,7 @@ const sections = [
 ] as const;
 
 const plannedGuides = [
+  { title: "16 Stylish Winter Jackets & Coats for Women: Office, Party & Everyday Winter Fashion 2026", detail: "Explore 16 puffer jackets, quilted jackets, long coats, trench coats and denim jackets with individual Amazon shopping links.", slug: "16-winter-jackets-coats-for-women" },
   { title: "Affordable Winter Outfits for Women in India: 8 Stylish Ideas", detail: "Sweaters, cardigans, jackets and knitted co-ord sets for everyday winter styling", slug: "affordable-winter-outfits-for-women-in-india" },
   { title: "7 Elegant Wedding Guest Outfit Ideas for Women in India", detail: "Seven traditional and fusion looks with styling tips and Amazon shopping links", slug: "elegant-wedding-guest-outfits" },
   { title: "What to Wear to a Job Interview", detail: "Choosing comfortable, polished outfits for different workplaces" , slug: "what-to-wear-to-a-job-interview" },

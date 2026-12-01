@@ -108,6 +108,16 @@ const winterProducts = [
   {asin:"B0F3JLLYCV",brand:"Unspecified",title:"Women's Brown Drawstring Joggers",detail:"Brown drawstring-waist athletic joggers. Verify fabric weight and fit before treating them as winter wear.",tip:"Pair with a sweatshirt for a casual outfit.",affiliate:"https://link.amazon/B08M6EEFi",image:"https://m.media-amazon.com/images/I/81eZBwlHeAL._SX679_.jpg"},
   {asin:"B017MBDLGE",brand:"Unspecified",title:"Quilted Winter Thermal Innerwear Set",detail:"Quilted thermal innerwear set intended as a base layer. Confirm included pieces and material on Amazon.",tip:"Check the size chart for comfortable layering.",affiliate:"https://link.amazon/B0hxcFoyz",image:"https://m.media-amazon.com/images/I/51-dwQIPXVL._SY741_.jpg"},
   {asin:"B0CR9XFHZ4",brand:"Supersox",title:"Thermal-Control Cushioned Socks",detail:"Socks advertised with thermal-control and cushioning features. Check pack quantity and fabric on the listing.",tip:"Wear with closed footwear for winter outfits.",affiliate:"https://link.amazon/B0hgicP9a",image:"https://m.media-amazon.com/images/I/91BGjOT9h0L._SX679_.jpg"},
+
+  {
+    asin: "B0HK83YWTG",
+    brand: "LADYWILLINGTON",
+    title: "Women's Rainbow-Pocket Long Cardigan",
+    detail: "Long cardigan sweater with colourful pocket detailing. Check the selected colour, size, fabric composition and care instructions on Amazon before ordering.",
+    tip: "Layer over a plain fitted top with jeans or straight-leg trousers so the colourful pockets stand out.",
+    affiliate: "https://link.amazon/B0cIOA3bb",
+    image: "https://m.media-amazon.com/images/I/71+MPBGFbjL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+  },
 ] as const;
 
 const accessoryProducts = [

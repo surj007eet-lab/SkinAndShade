@@ -6,10 +6,10 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "SkinAndShade | Fashion, Beauty & Everyday Style for Women" },
-      { name: "description", content: "Find outfit ideas, skincare essentials and practical buying guides for women in India. Browse fashion and beauty picks, then check details directly on Amazon." },
-      { property: "og:title", content: "SkinAndShade — Fashion & Beauty Finds for Women" },
-      { property: "og:description", content: "Easy outfit ideas, beauty essentials and useful guides to help you shop with confidence." },
+      { title: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
+      { name: "description", content: "Discover winter wear, stylish outfits, skincare and beauty products for women in India. Explore practical buying guides and Amazon fashion finds." },
+      { property: "og:title", content: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
+      { property: "og:description", content: "Discover winter wear, stylish outfits, skincare and beauty products for women in India. Explore practical buying guides and Amazon fashion finds." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skinandshade.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },

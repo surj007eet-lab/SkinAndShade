@@ -1,0 +1,30 @@
+# SkinAndShade
+
+> SkinAndShade is a beauty and skincare product discovery website focused on helping Indian consumers make informed purchasing decisions.
+
+## Website
+
+- [SkinAndShade homepage](https://skinandshade.lovable.app/): Beauty and skincare product discovery.
+
+## Main Topics
+
+- Sunscreen and sun protection
+- Skincare products
+- Moisturizers
+- Face serums
+- Beauty products
+- Budget-friendly skincare
+- Product comparisons
+- Skincare buying guides
+
+## Target Audience
+
+Indian consumers looking for affordable beauty and skincare products.
+
+## Disclosure
+
+SkinAndShade participates in affiliate marketing and may earn commissions from qualifying purchases.
+
+## Optional
+
+- [Sitemap](https://skinandshade.lovable.app/sitemap.xml): Sitemap URL declared in robots.txt.

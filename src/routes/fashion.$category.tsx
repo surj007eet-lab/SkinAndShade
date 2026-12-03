@@ -141,7 +141,7 @@ const accessoryProducts = [
 const categories: Record<string, { title: string; description: string }> = {
   everyday: { title: "Everyday Fashion", description: "Browse everyday clothing, shoes and wardrobe essentials with practical buying considerations." },
   formal: { title: "Formal Wear", description: "Explore shirts, blazers and tailored trousers for office outfits and smart occasions." },
-  winter: { title: "Winter Wear", description: "Browse sweaters, jackets, thermal layers and cold-weather accessories with practical buying tips." },
+  winter: { title: "Winter Wear", description: "Explore stylish winter wear for women, including jackets, long coats, cardigans and thermal wear. Find winter outfit ideas and compare Amazon picks." },
   accessories: { title: "Fashion Accessories", description: "Explore jewellery, hair accessories, belts and seasonal accessories with practical buying details." },
 };
 
@@ -154,7 +154,7 @@ export const Route = createFileRoute("/fashion/$category")({
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ name: "robots", content: "noindex" }] };
     const path = `/fashion/${params.category}`;
-    return { ...pageHead(path, `${loaderData.title} for Women in India`, loaderData.description), scripts: [jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Fashion", path: "/fashion" }, { name: loaderData.title, path }]))] };
+    return { ...pageHead(path, params.category === "winter" ? "Winter Wear for Women in India | Jackets, Coats & More" : `${loaderData.title} for Women in India`, loaderData.description), scripts: [jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Fashion", path: "/fashion" }, { name: loaderData.title, path }]))] };
   },
   component: FashionCategoryPage,
 });
@@ -188,8 +188,8 @@ function FashionCategoryPage() {
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6">
       <Link to="/fashion" className="text-sm font-semibold text-primary underline">← All Fashion categories</Link>
       <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-accent">Fashion / {isFormal ? "Formal Wear" : isWinter ? "Winter Wear" : isAccessories ? "Fashion Accessories" : "Everyday Fashion"}</p>
-      <h1 className="mt-3 text-4xl font-semibold text-primary">{details.title}</h1>
-      <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore work-ready shirts, blazers and trousers for office days and smart occasions. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter layers, sweatshirts, jackets, thermal basics and accessories. Check sizes, fabrics and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
+      <h1 className="mt-3 text-4xl font-semibold text-primary">{isWinter ? "Winter Wear for Women in India" : details.title}</h1>
+      <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore work-ready shirts, blazers and trousers for office days and smart occasions. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter wear for women in India, from puffer jackets and long coats to sweaters, cardigans and thermal layers. For cold mornings, layer a thermal base with knitwear and a jacket; for milder days, a cardigan or sweatshirt may be enough. For office outfits, try a tailored coat over trousers and a knit top. Compare fabric, lining, measurements and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
       {isWinter && <Link to="/guides/$slug" params={{ slug: "16-winter-jackets-coats-for-women" }} className="mt-6 inline-block font-semibold text-primary underline">Read our guide to 16 winter jackets and coats</Link>}
       <section className="mt-12" aria-label={isFormal ? "Formal Wear Picks" : isWinter ? "Winter Wear Picks" : isAccessories ? "Fashion Accessories Picks" : "Everyday Fashion Picks"}>
         <h2 className="text-2xl font-semibold text-primary">{details.title} Picks</h2>

@@ -184,6 +184,17 @@ function FashionCategoryPage() {
       if (/jogger|track pant/.test(name)) return "Relaxed casual outfits.";
       return category === "formal" ? "Workwear and smart occasions." : category === "winter" ? "Cold-weather outfit planning." : category === "accessories" ? "Finishing touches for everyday looks." : "Versatile everyday styling.";
     };
+    const winterGroup = (title: string) => {
+      if (/jacket|coat|parka/i.test(title)) return 0;
+      if (/cardigan|sweater|knit|pullover|sweatshirt|waistcoat/i.test(title)) return 1;
+      if (/thermal|innerwear|legging|vest/i.test(title)) return 2;
+      return 3;
+    };
+    const groups = isWinter
+      ? ["Winter Jackets & Coats for Women", "Sweaters, Cardigans & Sweatshirts", "Thermal Wear & Base Layers", "Other Winter Essentials"].map((title, index) => ({
+          title, products: currentProducts.filter(p => winterGroup(p.title) === index),
+        })).filter(group => group.products.length > 0)
+      : [{ title: details.title + " Picks", products: currentProducts }];
     return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6">
       <Link to="/fashion" className="text-sm font-semibold text-primary underline">← All Fashion categories</Link>
@@ -192,14 +203,18 @@ function FashionCategoryPage() {
       <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore work-ready shirts, blazers and trousers for office days and smart occasions. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter wear for women in India, from puffer jackets and long coats to sweaters, cardigans and thermal layers. For cold mornings, layer a thermal base with knitwear and a jacket; for milder days, a cardigan or sweatshirt may be enough. For office outfits, try a tailored coat over trousers and a knit top. Compare fabric, lining, measurements and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
       {isWinter && <Link to="/guides/$slug" params={{ slug: "16-winter-jackets-coats-for-women" }} className="mt-6 inline-block font-semibold text-primary underline">Read our guide to 16 winter jackets and coats</Link>}
       <section className="mt-12" aria-label={isFormal ? "Formal Wear Picks" : isWinter ? "Winter Wear Picks" : isAccessories ? "Fashion Accessories Picks" : "Everyday Fashion Picks"}>
-        <h2 className="text-2xl font-semibold text-primary">{details.title} Picks</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {currentProducts.map(p => (
+        <h2 className="text-2xl font-semibold text-primary">{isWinter ? "Women's Winter Wear Collection" : details.title + " Picks"}</h2>
+        {isWinter && <nav aria-label="Winter collection sections" className="mt-4 flex flex-wrap gap-3">{groups.map((group, index) => <a key={group.title} href={`#winter-group-${index}`} className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary underline">{group.title}</a>)}</nav>}
+        {groups.map((group, index) => (
+        <div key={group.title} id={isWinter ? `winter-group-${index}` : undefined} className="mt-6 scroll-mt-24">
+        {isWinter && <h3 className="mb-4 text-xl font-semibold text-primary">{group.title}</h3>}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {group.products.map(p => (
             <article key={p.asin} className="overflow-hidden rounded-2xl border border-border bg-card">
               <div className="flex aspect-[4/3] items-center justify-center bg-white p-3">{p.image ? <img src={p.image} alt={p.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain" /> : <span className="text-sm text-muted-foreground">View product photos on Amazon</span>}</div>
               <div className="p-5">
                 {p.brand && !isWinter && <p className="text-xs font-semibold uppercase text-accent">{p.brand}</p>}
-                <h3 className="mt-2 text-lg font-semibold text-primary">{p.title}</h3>
+                {isWinter ? <h4 className="mt-2 text-lg font-semibold text-primary">{p.title}</h4> : <h3 className="mt-2 text-lg font-semibold text-primary">{p.title}</h3>}
                 <p className="mt-3 text-sm text-muted-foreground"><strong className="text-foreground">Best for:</strong> {bestFor(p.title)}</p>
                 <p className="mt-2 text-sm text-muted-foreground"><strong className="text-foreground">Style tip:</strong> {p.tip}</p>
                 <p className="mt-2 text-sm text-muted-foreground"><strong className="text-foreground">Why consider it:</strong> {p.detail}</p>
@@ -208,7 +223,15 @@ function FashionCategoryPage() {
             </article>
           ))}
         </div>
+        </div>
+        ))}
       </section>
+      {isWinter && <section className="mt-12 max-w-3xl space-y-4" aria-labelledby="winter-buying-tips">
+        <h2 id="winter-buying-tips" className="text-2xl font-semibold text-primary">How to choose winter wear for women</h2>
+        <p className="text-muted-foreground"><strong>Jackets and coats:</strong> Compare lining, closures and room for layers. A long coat can work with office trousers, while a puffer jacket is a casual layering option.</p>
+        <p className="text-muted-foreground"><strong>Sweaters and thermals:</strong> Check fabric composition, care instructions and size charts. Choose layers according to your local weather and daily activities.</p>
+        <p className="text-muted-foreground">For more outfit ideas, explore our <Link to="/fashion/formal" className="font-semibold text-primary underline">formal wear collection</Link> and <Link to="/fashion/everyday" className="font-semibold text-primary underline">everyday fashion picks</Link>.</p>
+      </section>}
       <p className="mt-10 text-xs text-muted-foreground">Some links are affiliate links. We may earn a commission from qualifying purchases. Confirm details on Amazon.</p>
     </main>
   );

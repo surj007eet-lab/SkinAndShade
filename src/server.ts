@@ -2,6 +2,15 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SITE_URL } from "./lib/seo";
+
+const legacyHosts = new Set([
+  "www.skinandshade.shop",
+  "skinandshade.shopreviews.workers.dev",
+  "skinandshade.skinandshade.workers.dev",
+  "skinandshade.lovable.app",
+  "amazon-finds-and-favorites.lovable.app",
+]);
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,6 +56,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if (legacyHosts.has(url.hostname) && (request.method === "GET" || request.method === "HEAD")) {
+        const target = new URL(SITE_URL);
+        target.pathname = url.pathname;
+        target.search = url.search;
+        return Response.redirect(target.href, 301);
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

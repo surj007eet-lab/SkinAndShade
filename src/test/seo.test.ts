@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { pageHead, pageUrl, SITE_URL } from "@/lib/seo";
 
 describe("published site address", () => {
-  it("uses skinandshade.lovable.app for canonical page URLs", () => {
-    expect(SITE_URL).toBe("https://skinandshade.lovable.app");
+  it("uses skinandshade.shop for canonical page URLs", () => {
+    expect(SITE_URL).toBe("https://skinandshade.shop");
     expect(pageUrl("/guides/example")).toBe(
-      "https://skinandshade.lovable.app/guides/example",
+      "https://skinandshade.shop/guides/example",
     );
   });
 
@@ -13,11 +13,11 @@ describe("published site address", () => {
     const head = pageHead("/about", "About", "About SkinAndShade");
     expect(head.links).toContainEqual({
       rel: "canonical",
-      href: "https://skinandshade.lovable.app/about",
+      href: "https://skinandshade.shop/about",
     });
     expect(head.meta).toContainEqual({
       property: "og:url",
-      content: "https://skinandshade.lovable.app/about",
+      content: "https://skinandshade.shop/about",
     });
   });
 });

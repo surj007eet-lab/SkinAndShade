@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { guides } from "@/data/guides";
+import { SITE_URL } from "@/lib/seo";
 import {
   isSitemapRouteIncluded,
   sitemapPathForLocation,
@@ -9,7 +10,7 @@ import {
   type SitemapEntry,
 } from "@/lib/sitemap";
 
-const BASE_URL = "https://skinandshade.lovable.app";
+const BASE_URL = SITE_URL;
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },

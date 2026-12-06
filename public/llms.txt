@@ -4,7 +4,7 @@
 
 ## Website
 
-- [SkinAndShade homepage](https://skinandshade.lovable.app/): Beauty and skincare product discovery.
+- [SkinAndShade homepage](https://skinandshade.shop/): Beauty and skincare product discovery.
 
 ## Main Topics
 
@@ -27,4 +27,4 @@ SkinAndShade participates in affiliate marketing and may earn commissions from q
 
 ## Optional
 
-- [Sitemap](https://skinandshade.lovable.app/sitemap.xml): Sitemap URL declared in robots.txt.
+- [Sitemap](https://skinandshade.shop/sitemap.xml): Sitemap URL declared in robots.txt.

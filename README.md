@@ -4,7 +4,11 @@ https://link.amazon/B04DJ139z this is my amazon affiliate link create similar we
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://skinandshade.lovable.app
+**Official website**: https://skinandshade.shop
+
+**Hosting**: Cloudflare Workers (production custom domain). The Lovable project is still connected to this repository for editing, and the existing Lovable address may remain available.
+
+**SEO**: Canonical links, Open Graph URLs and the sitemap use the custom domain. In Google Search Console, verify `skinandshade.shop` and submit `https://skinandshade.shop/sitemap.xml` after deployment.
 
 ## Build with Lovable
 

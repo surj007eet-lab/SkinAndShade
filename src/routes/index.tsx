@@ -11,10 +11,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
       { property: "og:description", content: "Discover winter wear, stylish outfits, skincare and beauty products for women in India. Explore practical buying guides and Amazon fashion finds." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://skinandshade.lovable.app/" },
+      { property: "og:url", content: "https://skinandshade.shop/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://skinandshade.lovable.app/" }],
+    links: [{ rel: "canonical", href: "https://skinandshade.shop/" }],
   }),
   component: Home,
 });

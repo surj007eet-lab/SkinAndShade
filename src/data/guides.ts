@@ -7,6 +7,112 @@ export interface Guide {
 const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" };
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
+{
+  "slug": "best-winter-jackets-for-women-india",
+  "title": "8 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks",
+  "excerpt": "Compare eight winter wear options for women in India, from office-friendly styling to casual jackets and hoodies. Find the right fit for your weather, budget and lifestyle.",
+  "kind": "fashion",
+  "updated": "2026-12-06",
+  "readTime": "6 min read",
+  "productAsins": [],
+  "related": [
+    "winter-layering-without-bulk",
+    "affordable-winter-outfits-for-women-in-india",
+    "16-winter-jackets-coats-for-women"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Finding the right winter jacket can be confusing. Some look stylish but may not provide enough warmth, while others feel bulky. Whether you commute to work, attend college or travel in winter, choose according to local weather and your daily routine. These eight shopping options include a sweatshirt for layering; they are not hands-on tested or ranked by sales."
+    },
+    {
+      "heading": "How to choose a winter jacket",
+      "body": "Check insulation, lining, fabric, closure and size chart. Leave room for a sweater underneath. Fleece can work for mild weather, while an insulated puffer may be more suitable for cold days. Compare features and return policies rather than discounts alone."
+    },
+    {
+      "heading": "Quick comparison by everyday need",
+      "body": "For smart outfits, compare Qube BE89402BT; for daily styling, the navy Qube and Symbol options; for sporty outfits, Boldfit; for lightweight layering, Alan Jones; for casual fashion, Campus Sutra; for layered outfits, Qube BE5906AZ; and for indoor comfort, the Alan Jones hoodie. These are styling suggestions, not verified warmth ratings."
+    },
+    {
+      "heading": "Which jacket is best for Delhi winters?",
+      "body": "An insulated outer jacket with thermal innerwear and a sweater can help on cold mornings and evenings. Check wind protection and actual weather conditions before buying."
+    },
+    {
+      "heading": "Are fleece jackets warm enough?",
+      "body": "Fleece is useful for mild winters and layering, but may need a wind-resistant outer layer in colder conditions."
+    },
+    {
+      "heading": "What should women wear to the office in winter?",
+      "body": "Structured coats, neutral jackets, knitted sweaters and formal trousers can create a professional outfit. Choose a fit that allows comfortable movement."
+    },
+    {
+      "heading": "Can I find winter jackets under ₹1,000?",
+      "body": "Lightweight jackets and sweatshirts may be available within this budget. Check current prices for your chosen size and colour; no price is guaranteed."
+    },
+    {
+      "heading": "Final thoughts",
+      "body": "The best jacket is one that suits your weather, budget and personal style. Read recent customer feedback and check the size chart before ordering. Product specifications, prices and availability can change."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Qube by Fort Collins Women's Jacket (BE89402BT)",
+      "benefit": "Elegant winter styling. Pair with formal trousers, ankle boots or jeans.",
+      "check": "Check lining, fabric and size for your local weather.",
+      "url": "https://link.amazon/B0feLxNhj",
+      "image": "https://m.media-amazon.com/images/I/918PkXJi5-L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Qube by Fort Collins Women's Navy Jacket",
+      "benefit": "Everyday winter fashion. Navy pairs easily with neutral trousers and denim.",
+      "check": "Check thickness and available sizes.",
+      "url": "https://link.amazon/B0d2xZy2R",
+      "image": "https://m.media-amazon.com/images/I/9180eA3pYLL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Boldfit Women's Winter Jacket",
+      "benefit": "Sporty casual outfits. Pair with joggers or jeans for commuting and casual outings.",
+      "check": "Confirm insulation and weather resistance before outdoor use.",
+      "url": "https://link.amazon/B05erz2o0",
+      "image": "https://m.media-amazon.com/images/I/81+yMvtbujL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Alan Jones Clothing Women's Lightweight Jacket",
+      "benefit": "Lightweight layering. Consider for mild winter days or layering under an outer coat.",
+      "check": "Confirm fleece material, care instructions and wind protection.",
+      "url": "https://link.amazon/B0d2hX1u3",
+      "image": "https://m.media-amazon.com/images/I/A1HUg4U15gL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Amazon Brand Symbol Women's Jacket",
+      "benefit": "Everyday winter wear. A neutral jacket can complement casual commuting outfits.",
+      "check": "Confirm quilted construction, insulation and care instructions.",
+      "url": "https://link.amazon/B03z2WQB3",
+      "image": "https://m.media-amazon.com/images/I/91N7QQXbHQL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Campus Sutra Women's Jacket",
+      "benefit": "Casual fashion. Style with high-waisted jeans, sneakers and a winter top.",
+      "check": "Check material, lining and fit.",
+      "url": "https://link.amazon/B006cVtKO",
+      "image": "https://m.media-amazon.com/images/I/814pQlgLAuL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Qube by Fort Collins Women's Jacket (BE5906AZ)",
+      "benefit": "Layered winter outfits. Pair with a knitted sweater, jeans and winter boots.",
+      "check": "Confirm length, insulation and size.",
+      "url": "https://link.amazon/B0bQFt6GJ",
+      "image": "https://m.media-amazon.com/images/I/61gThXB6qDL._AC_AIweblab1392912,T3_FMavif_SF985.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Alan Jones Clothing Women's Zipper Hooded Sweatshirt",
+      "benefit": "Casual layering. A sweatshirt can work indoors or underneath a heavier jacket.",
+      "check": "Not a heavy insulated jacket; check fabric and fit.",
+      "url": "https://link.amazon/B0ckBfHkt",
+      "image": "https://m.media-amazon.com/images/I/915+lyTqU0L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    }
+  ]
+},
 {"slug":"dry-skin-simple-moisturising-routine","title":"Worried About Dry Skin? Start With a Simple Routine","excerpt":"Skin feeling tight or rough? Learn what can make dryness worse, what to change first and which moisturisers to compare.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B08M4QF7V9","B0BDVG99J5","B0HBQJR3V2"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why skin can feel dry","body":"Dry skin may feel tight after washing, look flaky or become uncomfortable in cooler weather. Hot showers, harsh cleansers and dry air can make it worse. You do not need a shelf full of products to start caring for it."},{"heading":"Start by making washing gentler","body":"Try shorter showers with lukewarm water. Avoid scrubbing and choose a mild cleanser that does not leave your skin feeling stripped. Pat your skin dry instead of rubbing it."},{"heading":"Moisturise while skin is slightly damp","body":"A moisturiser helps reduce moisture loss. Apply after washing while your skin is still a little damp. A body lotion is useful for arms and legs; a face cream may be better suited to facial use. Check the label for where to apply it."},{"heading":"Products worth comparing","body":"Vaseline Deep Restore is a body-lotion option. Dot & Key Barrier Repair is listed for normal-to-dry facial skin. Balanced Barrier Creme is another cream to compare. Check ingredients, pack size and current seller details; these have not been personally tested here."},{"heading":"Keep the routine small","body":"Morning: gentle wash if needed, moisturiser and suitable sunscreen for daytime exposure. Evening: gentle cleanse and moisturise. Add new products one at a time, especially if your skin is sensitive."},{"heading":"When to get help","body":"If your skin cracks, bleeds, becomes very painful, shows signs of infection or does not improve, see a qualified clinician. Dryness can have causes that need more than a cosmetic product."},{"heading":"Common question","body":"Do I need an expensive serum for dry skin? No. A suitable moisturiser and gentle habits are a more practical starting point. Can body lotion go on the face? Only if its label and your skin tolerance make it suitable."}]},
 {"slug":"oily-skin-simple-routine","title":"Face Feels Oily by Afternoon? Keep Your Routine Simple","excerpt":"Understand why washing too often can backfire and how to compare cleanser, moisturiser and sunscreen labels.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B07XS46Q73","B096PJMGPL","B09FPS9D5T"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why the shine comes back","body":"Your skin naturally produces oil. Weather, hormones and your routine can affect how shiny it looks. A shiny forehead does not mean your face is dirty, and harsh scrubbing is not the answer."},{"heading":"Do not keep washing all day","body":"Use a gentle cleanser and avoid aggressive scrubbing. If you wash too often or use strong products together, your skin may feel irritated. A cleanser should leave you comfortable, not painfully tight."},{"heading":"Moisturiser still matters","body":"Oily skin can still need moisturising. Compare lighter textures and labels such as oil-free or noncomedogenic if those matter to you. A product name alone cannot guarantee that it will not clog pores."},{"heading":"Choose sunscreen you can use consistently","body":"Check for broad-spectrum SPF 30 or higher and follow application instructions. The Minimalist sunscreen in our catalogue is one SPF 50-labelled example, not proof of a matte finish or suitability for everyone."},{"heading":"Products worth comparing","body":"Himalaya Neem Face Wash is a basic cleanser example. Minimalist 2% Salicylic Acid Face Wash is an active cleanser, so read the label carefully and avoid treating it as the default for sensitive skin. Minimalist sunscreen is a daytime option to compare."},{"heading":"When breakouts need more than shopping advice","body":"If acne is painful, scarring or persistent, speak with a dermatologist. Cosmetics are not a substitute for individual treatment."},{"heading":"Common question","body":"Should I skip moisturiser because my skin is oily? Not automatically. Start with a suitable lightweight option and see how your skin responds."}]},
 {"slug":"frizzy-hair-after-washing","title":"Hair Gets Frizzy After Washing? Try These Small Changes","excerpt":"A simple guide to washing, conditioning and using hair serum without promising salon-smooth results.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B00JLGCPCU","B08FW1GJ4F","B0DP96P1SK"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why hair can look frizzy","body":"Humidity, friction, dryness and the way hair is handled can all affect frizz. Curly or wavy hair may also look different from straight hair. Frizz is not a sign that your hair is unhealthy."},{"heading":"Be gentle after washing","body":"Avoid rough towel rubbing. Gently squeeze out water with a soft towel or T-shirt and detangle carefully. Use the conditioner according to its label, usually focusing on the lengths rather than the scalp."},{"heading":"Try a small amount of serum","body":"A hair serum may help with the look and feel of the hair surface, but it cannot repair every cause of damage. Start with a small amount on the lengths and ends if the label recommends it. Too much can make hair feel heavy."},{"heading":"Products worth comparing","body":"Matrix Mega Smooth and L'Oréal Extraordinary Oil are two hair-serum formats in our collection. Plum Coconut Milk & Peptides Conditioner is a conditioner option. Compare ingredient lists, hair-type directions and size."},{"heading":"Reduce avoidable friction","body":"If your hair tangles, try a gentle detangling method and avoid unnecessary high heat. Choose a routine you can repeat rather than adding many styling products at once."},{"heading":"Common question","body":"Will a serum permanently remove frizz? No. It may improve manageability or appearance for some people. Results vary by hair type, humidity and product."}]},

@@ -1,0 +1,57 @@
+name: AutoPilot Connection Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth requests
+      - name: Check integrations
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          python - <<'PY'
+          import os, json, requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+          def check():
+              for name in ('GEMINI_API_KEY','GOOGLE_SERVICE_ACCOUNT_JSON','GOOGLE_SHEET_ID'):
+                  if not os.environ.get(name):
+                      raise RuntimeError('Missing secret: '+name)
+              r=requests.get('https://generativelanguage.googleapis.com/v1beta/models',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},timeout=30)
+              if not r.ok:
+                  raise RuntimeError('Gemini model listing HTTP '+str(r.status_code))
+              print('Gemini authentication: OK (model listing only)')
+              creds=service_account.Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']),scopes=['https://www.googleapis.com/auth/spreadsheets'])
+              session=AuthorizedSession(creds)
+              base='https://sheets.googleapis.com/v4/spreadsheets/'+os.environ['GOOGLE_SHEET_ID']
+              r=session.get(base+'/values/Products!A1:K1',timeout=30)
+              if not r.ok:
+                  raise RuntimeError('Sheets read HTTP '+str(r.status_code))
+              print('Sheets read: OK')
+              expected=['ASIN','Product Name','Brand','Category','Subcategory','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']
+              if r.json().get('values',[[]])[0]!=expected:
+                  raise RuntimeError('Products header mismatch')
+              print('Product Bank headers: OK')
+              # An empty batch update checks endpoint authorization without changing cells.
+              r=session.post(base+':batchUpdate',json={'requests':[]},timeout=30)
+              if not r.ok:
+                  raise RuntimeError('Sheets batch endpoint HTTP '+str(r.status_code))
+              print('Sheets batch endpoint: OK; actual cell write not tested')
+          try:
+              check()
+          except RuntimeError as e:
+              print(str(e))
+              raise SystemExit(1)
+          except Exception as e:
+              print('Connection failed: '+type(e).__name__)
+              raise SystemExit(1)
+          PY

@@ -5,10 +5,10 @@ export const Route = createFileRoute("/guides/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Beauty Buying Guides | SkinAndShade" },
-      { name: "description", content: "Practical beauty buying guides for women in India, covering skincare routines, sunscreen labels and how to compare face serums." },
-      { property: "og:title", content: "Beauty Buying Guides | SkinAndShade" },
-      { property: "og:description", content: "Practical beauty buying guides for women in India, covering skincare routines, sunscreen labels and how to compare face serums." },
+      { title: "Skincare & Beauty Buying Guides India | SkinAndShade" },
+      { name: "description", content: "Explore skincare and beauty buying guides in India, from dry skin routines and affordable skincare to sunscreen and face serum comparisons." },
+      { property: "og:title", content: "Skincare & Beauty Buying Guides India | SkinAndShade" },
+      { property: "og:description", content: "Explore skincare and beauty buying guides in India, from dry skin routines and affordable skincare to sunscreen and face serum comparisons." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skinandshade.shop/guides" },
       { name: "twitter:card", content: "summary_large_image" },

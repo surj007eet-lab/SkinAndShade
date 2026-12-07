@@ -41,11 +41,13 @@ jobs:
               if r.json().get('values',[[]])[0]!=expected:
                   raise RuntimeError('Products header mismatch')
               print('Product Bank headers: OK')
-              # An empty batch update checks endpoint authorization without changing cells.
-              r=session.post(base+':batchUpdate',json={'requests':[]},timeout=30)
+              # Write the already validated literal header back unchanged.
+              r=session.put(base+'/values/Products!A1',params={'valueInputOption':'RAW'},json={'values':[['ASIN']]},timeout=30)
               if not r.ok:
-                  raise RuntimeError('Sheets batch endpoint HTTP '+str(r.status_code))
-              print('Sheets batch endpoint: OK; actual cell write not tested')
+                  raise RuntimeError('Sheets write HTTP '+str(r.status_code))
+              if r.json().get('updatedCells') != 1:
+                  raise RuntimeError('Sheets write not confirmed')
+              print('Sheets write: OK (A1 header retained)')
           try:
               check()
           except RuntimeError as e:

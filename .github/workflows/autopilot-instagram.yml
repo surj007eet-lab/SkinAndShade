@@ -1,0 +1,66 @@
+name: AutoPilot Instagram Publish
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: autopilot-instagram
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests
+      - name: Publish Instagram photo
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+        run: |
+          python - <<'PY'
+          import os, requests, time, json, pathlib, subprocess, datetime
+          from zoneinfo import ZoneInfo
+          day=str(datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date())
+          state=pathlib.Path('automation/instagram-state.json')
+          history=json.loads(state.read_text()) if state.exists() else {}
+          if day in history:
+              print('Already attempted today; inspect state before retrying')
+              raise SystemExit(0)
+          base='https://graph.facebook.com/v25.0/'
+          account=os.environ['INSTAGRAM_ACCOUNT_ID']
+          headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
+          url='https://skinandshade.shop/guides/winter-office-outfits-for-women-india'
+          image='https://m.media-amazon.com/images/I/91VJJLrgohL.jpg'
+          caption='Cold mornings, warm offices? Dress in removable layers. Pair a structured coat with tailored trousers, or try a cardigan over a crisp shirt for an easy winter workwear look. Explore our winter office outfit guide at skinandshade.shop. Affiliate disclosure: our website contains affiliate links. #WinterWearForWomen #WinterFashionIndia #OfficeWearForWomen #SkinAndShade'
+          def call(method,path,**kwargs):
+              r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
+              if not r.ok:
+                  try:
+                      e=r.json().get('error',{})
+                      print('Meta HTTP',r.status_code,'code',e.get('code'),'subcode',e.get('error_subcode'))
+                  except Exception: print('Meta HTTP',r.status_code)
+                  raise SystemExit(1)
+              return r.json()
+          if requests.get(url,timeout=20).status_code!=200: raise SystemExit('Article unavailable')
+          def save(status,media_id=''):
+              history[day]={'status':status,'media_id':media_id,'article':url}
+              state.parent.mkdir(exist_ok=True)
+              state.write_text(json.dumps(history,indent=2)+'\n')
+              subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+              subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+              subprocess.run(['git','add',str(state)],check=True)
+              subprocess.run(['git','commit','-m','Instagram '+status+' '+day],check=True)
+              subprocess.run(['git','push'],check=True)
+          container=call('POST',account+'/media',data={'image_url':image,'caption':caption})['id']
+          for i in range(18):
+              status=call('GET',container,params={'fields':'status_code'}).get('status_code')
+              if status=='FINISHED': break
+              if status in ('ERROR','EXPIRED'): raise SystemExit('Media container '+status)
+              time.sleep(10)
+          else: raise SystemExit('Media processing timed out')
+          save('attempted',container)
+          media=call('POST',account+'/media_publish',data={'creation_id':container})['id']
+          save('published',media)
+          print('Instagram publication successful')
+          PY

@@ -25,7 +25,7 @@ const plannedGuides = [
 
 export const Route = createFileRoute("/fashion/")({
   staticData: { sitemap: true },
-  head: () => ({ ...pageHead("/fashion", "Women's Fashion & Style Guides", "Browse women's outfits for work, celebrations and everyday wear, plus simple style guides for shopping in India."), scripts: [jsonLd(breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Fashion","path":"/fashion"}]))] }),
+  head: () => ({ ...pageHead("/fashion", "Women's Fashion in India: Outfits & Style Guides", "Explore women's fashion in India, from winter wear and office outfits to ethnic wear, casual clothing and affordable Amazon fashion finds."), scripts: [jsonLd(breadcrumbSchema([{"name":"Home","path":"/"},{"name":"Fashion","path":"/fashion"}]))] }),
   component: FashionPage,
 });
 
@@ -33,8 +33,8 @@ function FashionPage() {
   return (
     <main className="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[0.25em] text-accent">Women's Fashion</p>
-      <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">Explore Fashion</h1>
-      <p className="mt-4 max-w-3xl text-muted-foreground">Explore outfit ideas for work, weekends, celebrations and changing seasons. Choose a category to compare styles, think about fit and fabric, and find pieces that suit your wardrobe and everyday needs.</p>
+      <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">Women's Fashion in India</h1>
+      <p className="mt-4 max-w-3xl text-muted-foreground">Explore women's outfit ideas for work, weekends, celebrations and winter layering. Choose a category to compare styles, think about fit and fabric, and find pieces that suit your wardrobe and everyday needs.</p>
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" aria-label="Fashion subcategories">
         {sections.map((section) => (
           <Link key={section.id} to="/fashion/$category" params={{ category: section.id }} className="flex min-h-32 flex-col items-center justify-center rounded-2xl border border-border bg-card p-4 text-center transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-ring">

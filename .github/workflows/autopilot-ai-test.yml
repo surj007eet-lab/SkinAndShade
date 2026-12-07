@@ -19,22 +19,19 @@ jobs:
           import os, json, urllib.request, urllib.error
           key=os.environ['GEMINI_API_KEY']
           base='https://generativelanguage.googleapis.com/v1beta/'
-          # Use one explicitly selected model; do not switch to paid models automatically.
-          model='gemini-2.5-flash-lite'
-          payload={'contents':[{'parts':[{'text':'Write one short practical winter layering tip for women in India. Do not mention products, prices or reviews.'}]}],'generationConfig':{'maxOutputTokens':256}}
-          req=urllib.request.Request(base+'models/'+model+':generateContent',data=json.dumps(payload).encode(),headers={'x-goog-api-key':key,'Content-Type':'application/json'})
+          # Discover available models without generating content or changing billing.
           try:
-              with urllib.request.urlopen(req,timeout=60) as response:
-                  result=json.load(response)
-              output=' '.join(p.get('text','') for c in result.get('candidates',[]) for p in c.get('content',{}).get('parts',[]) if not p.get('thought'))
-              if not output.strip():
-                  raise RuntimeError('No generated text')
-              print('Gemini content generation: OK')
-              print(output[:1000])
+              req=urllib.request.Request(base+'models?pageSize=100',headers={'x-goog-api-key':key})
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  models=json.load(response).get('models',[])
+              candidates=[m['name'].removeprefix('models/') for m in models if 'generateContent' in m.get('supportedGenerationMethods',[]) and 'flash' in m.get('name','') and not any(s in m['name'] for s in ('image','audio','tts','live','preview','experimental','robotics'))]
+              print('Available Flash text models: '+', '.join(candidates))
+              # Stop for free-tier verification rather than assume model listing proves free access.
+              if not candidates:
+                  raise RuntimeError('No stable Flash text models listed')
+              print('Model discovery: OK; verify free-tier availability before generation')
+              raise SystemExit(0)
           except urllib.error.HTTPError as e:
-              print('Gemini generation HTTP '+str(e.code))
-              raise SystemExit(1)
-          except Exception as e:
-              print('Generation failed: '+type(e).__name__)
+              print('Model discovery HTTP '+str(e.code))
               raise SystemExit(1)
           PY

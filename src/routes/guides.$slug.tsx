@@ -44,7 +44,7 @@ function GuidePage() {
       )}
       <div className="mt-10 max-w-3xl space-y-9">
         {guide.blocks.map((block, i) => {
-          const inlinePick = guide.slug === "16-winter-jackets-coats-for-women" && block.heading ? guide.fashionPicks?.find(p => block.heading?.replace(/^\d+\.\s*/, "") === p.name) : undefined;
+          const inlinePick = guide.slug === "winter-office-outfits-for-women-india" && block.heading ? guide.fashionPicks?.[Number(block.heading.match(/^([1-5])\.\s/)?.[1] ?? 0) - 1] : guide.slug === "16-winter-jackets-coats-for-women" && block.heading ? guide.fashionPicks?.find(p => block.heading?.replace(/^\d+\.\s*/, "") === p.name) : undefined;
           const headingId = block.heading?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
           return (
             <section key={i} aria-labelledby={headingId}>

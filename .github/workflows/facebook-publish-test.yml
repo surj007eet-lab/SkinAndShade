@@ -1,0 +1,37 @@
+name: Facebook Publish Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Page and publish one test post
+        env:
+          PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error
+          page = os.environ['PAGE_ID']
+          token = os.environ['PAGE_TOKEN']
+          assert page.isdigit() and token, 'Missing Facebook secrets'
+          base = 'https://graph.facebook.com/v27.0/'
+          def call(path, data=None):
+              req = urllib.request.Request(base + path, data=urllib.parse.urlencode(data).encode() if data else None, headers={'Authorization': 'Bearer ' + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  err = json.load(e).get('error', {})
+                  raise SystemExit('Meta API error: code %s, subcode %s' % (err.get('code'), err.get('error_subcode')))
+          identity = call('me?fields=id,name')
+          assert identity.get('id') == page, 'Token is not for the intended Page'
+          url = 'https://skinandshade.shop/guides/winter-office-outfits-for-women-india'
+          with urllib.request.urlopen(url, timeout=30) as r:
+              assert r.status == 200
+          result = call(page + '/feed', {'message': 'Cold mornings, warm offices? Are you making these winter layering mistakes? Discover 5 stylish winter office outfit ideas for women in India, from structured coats to easy cardigan combinations. Explore the guide and shopping picks at skinandshade.shop. Save this for your next winter shopping trip! #WinterWearForWomen #WinterFashionIndia #OfficeWearForWomen\nOur website contains affiliate links.', 'link': url})
+          assert result.get('id'), 'No post ID returned'
+          print('Facebook post published:', result['id'])
+          PY

@@ -42,7 +42,11 @@ jobs:
                   print('ASIN unresolved; preview only, publishing blocked until verified')
               p['ASIN']=asin or 'Unverified'
               if not all(p[k].strip() for k in expected[:8]): raise RuntimeError('Required product field missing')
-              u=urlparse(p['Affiliate Link'])
+              link=p['Affiliate Link'].strip()
+              if re.match(r'^(?:link\.amazon|amzn\.in|amzn\.to|(?:www\.)?amazon\.in)/',link,re.I):
+                  link='https://'+link
+              p['Affiliate Link']=link
+              u=urlparse(link)
               if u.scheme!='https' or u.hostname not in ('amazon.in','www.amazon.in','amzn.in','amzn.to','link.amazon'): raise RuntimeError('Unexpected affiliate URL host')
               if urlparse(p['Image URL']).scheme!='https': raise RuntimeError('Image URL must use HTTPS')
               print('Pending product structural validation: OK; affiliate tracking and image rights not verified')

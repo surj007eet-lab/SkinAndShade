@@ -9,11 +9,11 @@ const oilySource = { title: "AAD: How to control oily skin", url: "https://www.a
 export const guides: Guide[] = [
 {
   "slug": "winter-office-outfits-for-women-india",
-  "title": "What to Wear to the Office in Winter: 5 Outfit Ideas for Women in India",
-  "excerpt": "Plan comfortable winter office outfits with formal trousers, shirts, fleece layers and structured coats. Five practical combinations for Indian workdays.",
+  "title": "Winter Office Wear for Women in India: 5 Stylish Outfit Ideas for 2026",
+  "excerpt": "Wondering what to wear to the office in winter? Discover five practical winter workwear outfits for women, with cardigan, coat and jacket shopping links, styling tips and buying advice.",
   "kind": "fashion",
   "updated": "2026-12-07",
-  "readTime": "4 min read",
+  "readTime": "6 min read",
   "productAsins": [],
   "related": [
     "winter-layering-without-bulk",
@@ -22,51 +22,84 @@ export const guides: Guide[] = [
   "sources": [],
   "blocks": [
     {
-      "body": "Getting dressed for work in winter can be difficult when the morning commute is cold but the office is warm. Build outfits around removable layers and clothes you already own. These five combinations are styling suggestions, not personally tested product recommendations."
+      "body": "Cold mornings, crowded commutes and warm office interiors can make winter dressing frustrating. You want to look professional without carrying a wardrobe of heavy clothes. The solution is to build a few repeatable outfits around removable layers. Here are five winter office wear ideas for women in India, with shopping options from our existing catalogue. These are editorial styling suggestions, not hands-on product reviews."
     },
     {
-      "heading": "1. A tailored coat with straight trousers",
-      "body": "Wear a plain knit top with straight formal trousers and a structured coat. Neutral colours such as brown, navy and cream are easy to coordinate. Remove the coat indoors and check that the shoulders allow comfortable movement."
+      "heading": "1. A structured coat with formal trousers",
+      "body": "For a polished Monday look, combine a cream knit top, charcoal straight-leg trousers and a brown coat. The neutral palette makes it easy to repeat the outfit with different shirts throughout the week. Add closed loafers and a simple work bag. This combination is especially useful for a cold morning commute followed by a warmer office. Remove the coat indoors rather than wearing a bulky outer layer all day. Before buying, measure your shoulders while wearing a sweater and check the lining, sleeve length and return policy."
     },
     {
-      "heading": "2. A collared shirt with a cardigan",
-      "body": "A button-front cardigan over a collared shirt is a practical option for a smart-casual office. Keep the shirt and trousers simple, and choose a cardigan that fits comfortably over the shirt without pulling at the buttons."
+      "heading": "2. A cardigan with a crisp shirt",
+      "body": "If your office feels chilly but a heavy jacket is uncomfortable at your desk, try a button-front cardigan over a white or pale blue shirt. Pair it with navy trousers or a modest midi skirt and closed shoes. Keep the collar visible and avoid a cardigan that pulls across the chest when buttoned. This smart-casual winter outfit works for routine workdays and informal meetings. Check the knit composition, care instructions and garment measurements; acrylic knitwear varies in thickness and warmth."
     },
     {
-      "heading": "3. A blazer with a lightweight knit",
-      "body": "For meetings, pair a lightweight knit with a longline blazer and tailored trousers. A separate outer coat may be needed for a cold commute. Check your workplace dress code and avoid buying a blazer solely for its appearance."
+      "heading": "3. A grey overcoat for meeting days",
+      "body": "For presentations or client visits, start with a fitted knit or formal shirt and tailored black trousers. Add a grey textured overcoat for the journey, and keep a blazer at work if your dress code requires one. Grey pairs well with ivory, burgundy and navy, so you can create several looks without buying extra separates. Check whether the coat has sufficient room over a blazer, whether the buttons close comfortably and whether the hem suits your height."
     },
     {
-      "heading": "4. Fleece for casual workdays",
-      "body": "If your office permits casual clothing, a fleece zip-up jacket with dark jeans or plain trousers can be useful. Fleece is not necessarily windproof, so consider an outer layer when travelling in colder weather."
+      "heading": "4. A lightweight fleece for casual Fridays",
+      "body": "A fleece jacket can be a practical choice when your workplace allows relaxed clothing. Wear it over a plain long-sleeve top with dark straight jeans or neat trousers. Choose understated accessories to keep the outfit work-appropriate. Fleece alone may not protect against strong wind, so carry a suitable outer layer on colder days. Check the fabric, zipper, pocket placement and size chart. Avoid this combination for formal client meetings unless your workplace explicitly permits casual wear."
     },
     {
-      "heading": "5. A thermal base layer under everyday workwear",
-      "body": "A thin thermal vest can help you use existing shirts and sweaters on colder mornings. Check fabric and fit, and choose layers you can adjust if your office becomes warm."
+      "heading": "5. A belted trench with Indian or western workwear",
+      "body": "A beige longline trench can bring structure to a simple kurta and straight pants or a monochrome shirt-and-trouser outfit. Tie the belt loosely or leave the coat open indoors when appropriate. Pair it with closed flats or ankle boots and a compact bag. A trench is not automatically insulated: check its lining and fabric, and add a thin thermal or knit underneath when the weather requires it. Choose a length that lets you climb stairs and sit comfortably."
     },
     {
-      "heading": "Before you buy winter office wear",
-      "body": "Compare garment measurements, fabric, lining, care instructions and return policies. Start with one versatile layer rather than buying five complete outfits. Check current prices and availability on Amazon; no discount or warmth rating is guaranteed."
+      "heading": "How to build a winter workwear capsule on a budget",
+      "body": "Start with two shirts, two pairs of trousers, one knit and one removable outer layer. Choose colours that work together, such as camel, cream, black and charcoal. Before ordering anything, try combinations from your own wardrobe. Spend first on the item that solves your biggest problem: a cold commute, a chilly desk or a formal dress code. Compare current prices and returns rather than relying on advertised discounts."
+    },
+    {
+      "heading": "What should women wear to the office in winter in India?",
+      "body": "Choose layers according to your commute and workplace. In colder northern cities, a thin base layer, a smart knit and a removable coat can be useful. In milder climates, a shirt and light cardigan may be enough. Check the actual forecast and your office dress code."
+    },
+    {
+      "heading": "How can I look stylish in winter without bulky clothes?",
+      "body": "Use a close-fitting base, a fine knit and a structured outer layer. Keep one garment roomy rather than making every layer oversized. Coordinate two or three colours and check that you can move your arms and sit comfortably."
+    },
+    {
+      "heading": "Can I wear a kurta or cardigan to a formal office?",
+      "body": "A neat kurta with straight trousers and a structured jacket can suit workplaces that accept Indian formal wear. A cardigan can work in smart-casual settings; for conservative meetings, a tailored blazer may be preferable."
+    },
+    {
+      "heading": "Which winter jacket should I buy for office wear?",
+      "body": "Choose according to the dress code, fabric, lining and weather rather than appearance alone. Compare the options below and read our winter jacket buying guide before deciding. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
     }
   ],
   "fashionPicks": [
     {
-      "name": "Qube by Fort Collins Women's Brown Tailored Long Coat",
-      "benefit": "Structured outer layer for formal trousers and knit tops.",
-      "check": "Check lining, fabric and measurements.",
-      "url": "https://link.amazon/B0bQFt6GJ"
+      "name": "Qube by Fort Collins Women's Jacket (BE5906AZ)",
+      "benefit": "Layered winter outfits. Pair with a knitted sweater, jeans and winter boots.",
+      "check": "Confirm length, insulation and size.",
+      "url": "https://link.amazon/B0bQFt6GJ",
+      "image": "https://m.media-amazon.com/images/I/61gThXB6qDL._AC_AIweblab1392912,T3_FMavif_SF985.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "TOOCHKI Lightweight Longline Blazer",
-      "benefit": "A smart-casual layer for meetings.",
-      "check": "Confirm lining and fit.",
-      "url": "https://link.amazon/B0gtXj40L"
+      "name": "Acrylic cardigan",
+      "benefit": "A cardigan over a collared shirt or long-sleeve tee gives you a flexible layer for changing indoor and outdoor temperatures.",
+      "check": "Acrylic cardigan for layering over everyday outfits. Check the listing for fit, fastening and care instructions.",
+      "url": "https://link.amazon/B0gTCY4bU",
+      "image": "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg"
     },
     {
-      "name": "Alan Jones Women's Brown Fleece Zip-Up Jacket",
-      "benefit": "Casual layering option.",
-      "check": "Check fabric and wind protection.",
-      "url": "https://link.amazon/B0d2hX1u3"
+      "name": "Grey Textured Buttoned Overcoat",
+      "benefit": "Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon. Pair with a black turtleneck and trousers.",
+      "check": "Confirm size, fabric, lining, current price and returns.",
+      "url": "https://link.amazon/B0045XA83",
+      "image": "https://m.media-amazon.com/images/I/91VJJLrgohL.jpg"
+    },
+    {
+      "name": "Alan Jones Clothing Women's Lightweight Jacket",
+      "benefit": "Lightweight layering. Consider for mild winter days or layering under an outer coat.",
+      "check": "Confirm fleece material, care instructions and wind protection.",
+      "url": "https://link.amazon/B0d2hX1u3",
+      "image": "https://m.media-amazon.com/images/I/A1HUg4U15gL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Beige Belted Longline Trench Coat",
+      "benefit": "Waist belt and button-front styling. Check fabric, lining and sizing on Amazon. Wear with knee-high boots.",
+      "check": "Confirm size, fabric, lining, current price and returns.",
+      "url": "https://link.amazon/B08NCMJhp",
+      "image": "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg"
     }
   ]
 },

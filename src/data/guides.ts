@@ -8,6 +8,69 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "winter-office-outfits-for-women-india",
+  "title": "What to Wear to the Office in Winter: 5 Outfit Ideas for Women in India",
+  "excerpt": "Plan comfortable winter office outfits with formal trousers, shirts, fleece layers and structured coats. Five practical combinations for Indian workdays.",
+  "kind": "fashion",
+  "updated": "2026-12-07",
+  "readTime": "4 min read",
+  "productAsins": [],
+  "related": [
+    "winter-layering-without-bulk",
+    "best-winter-jackets-for-women-india"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Getting dressed for work in winter can be difficult when the morning commute is cold but the office is warm. Build outfits around removable layers and clothes you already own. These five combinations are styling suggestions, not personally tested product recommendations."
+    },
+    {
+      "heading": "1. A tailored coat with straight trousers",
+      "body": "Wear a plain knit top with straight formal trousers and a structured coat. Neutral colours such as brown, navy and cream are easy to coordinate. Remove the coat indoors and check that the shoulders allow comfortable movement."
+    },
+    {
+      "heading": "2. A collared shirt with a cardigan",
+      "body": "A button-front cardigan over a collared shirt is a practical option for a smart-casual office. Keep the shirt and trousers simple, and choose a cardigan that fits comfortably over the shirt without pulling at the buttons."
+    },
+    {
+      "heading": "3. A blazer with a lightweight knit",
+      "body": "For meetings, pair a lightweight knit with a longline blazer and tailored trousers. A separate outer coat may be needed for a cold commute. Check your workplace dress code and avoid buying a blazer solely for its appearance."
+    },
+    {
+      "heading": "4. Fleece for casual workdays",
+      "body": "If your office permits casual clothing, a fleece zip-up jacket with dark jeans or plain trousers can be useful. Fleece is not necessarily windproof, so consider an outer layer when travelling in colder weather."
+    },
+    {
+      "heading": "5. A thermal base layer under everyday workwear",
+      "body": "A thin thermal vest can help you use existing shirts and sweaters on colder mornings. Check fabric and fit, and choose layers you can adjust if your office becomes warm."
+    },
+    {
+      "heading": "Before you buy winter office wear",
+      "body": "Compare garment measurements, fabric, lining, care instructions and return policies. Start with one versatile layer rather than buying five complete outfits. Check current prices and availability on Amazon; no discount or warmth rating is guaranteed."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Qube by Fort Collins Women's Brown Tailored Long Coat",
+      "benefit": "Structured outer layer for formal trousers and knit tops.",
+      "check": "Check lining, fabric and measurements.",
+      "url": "https://link.amazon/B0bQFt6GJ"
+    },
+    {
+      "name": "TOOCHKI Lightweight Longline Blazer",
+      "benefit": "A smart-casual layer for meetings.",
+      "check": "Confirm lining and fit.",
+      "url": "https://link.amazon/B0gtXj40L"
+    },
+    {
+      "name": "Alan Jones Women's Brown Fleece Zip-Up Jacket",
+      "benefit": "Casual layering option.",
+      "check": "Check fabric and wind protection.",
+      "url": "https://link.amazon/B0d2hX1u3"
+    }
+  ]
+},
+{
   "slug": "best-winter-jackets-for-women-india",
   "title": "8 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks",
   "excerpt": "Compare eight winter wear options for women in India, from office-friendly styling to casual jackets and hoodies. Find the right fit for your weather, budget and lifestyle.",

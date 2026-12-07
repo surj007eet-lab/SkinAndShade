@@ -1,0 +1,80 @@
+name: AutoPilot LinkedIn
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: autopilot-linkedin
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: Publish daily article
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, re, json, requests, datetime, pathlib, subprocess
+          from zoneinfo import ZoneInfo
+          def main():
+              day=datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date()
+              state=pathlib.Path('automation/linkedin-state.json')
+              history=json.loads(state.read_text()) if state.exists() else {}
+              if str(day) in history:
+                  print('Already attempted today; skip to prevent duplicate')
+                  return
+              source=pathlib.Path('src/data/guides.ts').read_text()
+              entries=re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)
+              entries=list(dict(entries).items())
+              if not entries: raise RuntimeError('No article entries found')
+              used=[v.get('slug') for v in history.values()]
+              candidates=sorted(entries,key=lambda x:(used.count(x[0]),x[0]))
+              for slug,title in candidates:
+                  url='https://skinandshade.shop/guides/'+slug
+                  r=requests.get(url,timeout=20)
+                  if r.status_code==200 and slug in r.text and not re.search(r'<title>[^<]*(?:404|not found)',r.text,re.I): break
+              else: raise RuntimeError('No live article verified')
+              headers={'Authorization':'Bearer '+os.environ['LINKEDIN_ACCESS_TOKEN']}
+              r=requests.get('https://api.linkedin.com/v2/userinfo',headers=headers,timeout=20)
+              if not r.ok: raise RuntimeError('LinkedIn identity HTTP '+str(r.status_code))
+              author='urn:li:person:'+r.json()['sub']
+              prompt='Write a concise useful LinkedIn caption for an Indian women fashion and beauty affiliate website article titled '+title+'. Use a practical hook, general advice, no invented claims, prices or URLs. Plain text, under 700 characters.'
+              r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},json={'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'maxOutputTokens':512}},timeout=60)
+              if not r.ok: raise RuntimeError('Gemini HTTP '+str(r.status_code))
+              candidate=r.json()['candidates'][0]
+              caption=' '.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')).strip()
+              if candidate.get('finishReason')!='STOP' or not caption or len(caption)>1500 or re.search(r'https?://',caption): raise RuntimeError('Caption validation failed')
+              caption+='\n\nRead the guide: '+url+'\n\nAffiliate disclosure: The website contains affiliate links.\n#SkinAndShade #ShoppingGuide'
+              def save(status,post_id=''):
+                  history[str(day)]={'slug':slug,'status':status,'post_id':post_id}
+                  state.parent.mkdir(exist_ok=True)
+                  state.write_text(json.dumps(history,indent=2)+'\n')
+                  subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+                  subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+                  subprocess.run(['git','add',str(state)],check=True)
+                  subprocess.run(['git','commit','-m','Record LinkedIn '+status+' '+str(day)],check=True)
+                  subprocess.run(['git','push'],check=True)
+              save('attempted')
+              payload={'author':author,'lifecycleState':'PUBLISHED','specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':caption},'shareMediaCategory':'NONE'}},'visibility':{'com.linkedin.ugc.MemberNetworkVisibility':'PUBLIC'}}
+              r=requests.post('https://api.linkedin.com/v2/ugcPosts',headers={**headers,'X-Restli-Protocol-Version':'2.0.0'},json=payload,timeout=30)
+              if r.status_code!=201: raise RuntimeError('LinkedIn publishing HTTP '+str(r.status_code)+'; inspect before retrying')
+              save('published',r.headers.get('x-restli-id',''))
+              print('LinkedIn post published successfully')
+          try: main()
+          except RuntimeError as e:
+              print(str(e))
+              raise SystemExit(1)
+          except Exception as e:
+              print('Workflow failed: '+type(e).__name__)
+              raise SystemExit(1)
+          PY

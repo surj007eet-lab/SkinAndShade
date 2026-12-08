@@ -1,19 +1,31 @@
-name: Facebook Publish Test
+name: AutoPilot Facebook
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * *'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: autopilot-facebook
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Verify Page and publish one test post
         env:
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
         run: |
           python3 - <<'PY'
-          import os, json, urllib.request, urllib.parse, urllib.error
+          import os, json, urllib.request, urllib.parse, urllib.error, pathlib, datetime, re, subprocess
+          from zoneinfo import ZoneInfo
+          day=str(datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date())
+          state=pathlib.Path('automation/facebook-state.json')
+          history=json.loads(state.read_text()) if state.exists() else {'2026-12-08':{'slug':'winter-office-outfits-for-women-india','status':'published'}}
+          if day in history: raise SystemExit('Already attempted today')
           page = os.environ['PAGE_ID']
           token = os.environ['PAGE_TOKEN']
           assert page.isdigit() and token, 'Missing Facebook secrets'

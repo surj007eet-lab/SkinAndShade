@@ -1,6 +1,9 @@
 name: AutoPilot Instagram Publish
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '30 5 * * *'
+    - cron: '30 14 * * *'
 permissions:
   contents: write
 concurrency:
@@ -19,20 +22,39 @@ jobs:
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
           python - <<'PY'
-          import os, requests, time, json, pathlib, subprocess, datetime
+          import os, requests, time, json, pathlib, subprocess, datetime, re
           from zoneinfo import ZoneInfo
-          day=str(datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date())
+          now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
+          day=str(now.date())
+          slot=day+('-am' if now.hour<15 else '-pm')
           state=pathlib.Path('automation/instagram-state.json')
           history=json.loads(state.read_text()) if state.exists() else {}
-          if day in history:
+          if slot in history or day in history:
               print('Already attempted today; inspect state before retrying')
               raise SystemExit(0)
           base='https://graph.facebook.com/v25.0/'
           account=os.environ['INSTAGRAM_ACCOUNT_ID']
           headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
-          url='https://skinandshade.shop/guides/winter-office-outfits-for-women-india'
-          image='https://m.media-amazon.com/images/I/91VJJLrgohL.jpg'
-          caption='Cold mornings, warm offices? Dress in removable layers. Pair a structured coat with tailored trousers, or try a cardigan over a crisp shirt for an easy winter workwear look. Explore our winter office outfit guide at skinandshade.shop. Affiliate disclosure: our website contains affiliate links. #WinterWearForWomen #WinterFashionIndia #OfficeWearForWomen #SkinAndShade'
+          source=pathlib.Path('src/data/guides.ts').read_text()
+          picks=[]
+          for section in re.split(r'(?=\{\s*"slug"\s*:)',source):
+              slug=re.search(r'"slug"\s*:\s*"([^"]+)"',section)
+              if not slug: continue
+              for match in re.finditer(r'\{\s*"name"\s*:[^{}]+\}',section):
+                  try: p=json.loads(match.group())
+                  except ValueError: continue
+                  if p.get('image','').startswith('https://') and p.get('benefit'):
+                      picks.append((slug.group(1),p))
+          used={v.get('image') for v in history.values()}
+          used.add('https://m.media-amazon.com/images/I/91VJJLrgohL.jpg')
+          choices=[(slug,p) for slug,p in picks if p['image'] not in used]
+          if not choices:
+              print('No unused product image; skipping rather than repeating')
+              raise SystemExit(0)
+          slug,p=choices[0]
+          url='https://skinandshade.shop/guides/'+slug
+          image=p['image']
+          caption=p['name']+' — '+p['benefit']+'\n\nBefore buying: '+p.get('check','Check size and current details.')+'\nExplore more at skinandshade.shop — check the link in bio. Affiliate disclosure: our website contains affiliate links. #SkinAndShade #WinterFashionIndia'
           def call(method,path,**kwargs):
               r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
               if not r.ok:
@@ -42,15 +64,14 @@ jobs:
                   except Exception: print('Meta HTTP',r.status_code)
                   raise SystemExit(1)
               return r.json()
-          if requests.get(url,timeout=20).status_code!=200: raise SystemExit('Article unavailable')
           def save(status,media_id=''):
-              history[day]={'status':status,'media_id':media_id,'article':url}
+              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
               subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
               subprocess.run(['git','add',str(state)],check=True)
-              subprocess.run(['git','commit','-m','Instagram '+status+' '+day],check=True)
+              subprocess.run(['git','commit','-m','Instagram '+status+' '+slot],check=True)
               subprocess.run(['git','push'],check=True)
           container=call('POST',account+'/media',data={'image_url':image,'caption':caption})['id']
           for i in range(18):

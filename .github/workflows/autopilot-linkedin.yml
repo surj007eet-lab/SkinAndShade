@@ -2,7 +2,8 @@ name: AutoPilot LinkedIn
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 7 * * *'
+    - cron: '17 4 * * *'
+    - cron: '43 12 * * *'
 permissions:
   contents: write
 concurrency:
@@ -27,10 +28,12 @@ jobs:
           import os, re, json, requests, datetime, pathlib, subprocess
           from zoneinfo import ZoneInfo
           def main():
-              day=datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date()
+              now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
+              day=now.date()
+              slot=str(day)+('-am' if now.hour<15 else '-pm')
               state=pathlib.Path('automation/linkedin-state.json')
               history=json.loads(state.read_text()) if state.exists() else {}
-              if str(day) in history:
+              if slot in history or str(day) in history:
                   print('Already attempted today; skip to prevent duplicate')
                   return
               source=pathlib.Path('src/data/guides.ts').read_text()
@@ -56,13 +59,13 @@ jobs:
               if candidate.get('finishReason')!='STOP' or not caption or len(caption)>1500 or re.search(r'https?://',caption): raise RuntimeError('Caption validation failed')
               caption+='\n\nRead the guide: '+url+'\n\nAffiliate disclosure: The website contains affiliate links.\n#SkinAndShade #ShoppingGuide'
               def save(status,post_id=''):
-                  history[str(day)]={'slug':slug,'status':status,'post_id':post_id}
+                  history[slot]={'slug':slug,'status':status,'post_id':post_id}
                   state.parent.mkdir(exist_ok=True)
                   state.write_text(json.dumps(history,indent=2)+'\n')
                   subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
                   subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
                   subprocess.run(['git','add',str(state)],check=True)
-                  subprocess.run(['git','commit','-m','Record LinkedIn '+status+' '+str(day)],check=True)
+                  subprocess.run(['git','commit','-m','Record LinkedIn '+status+' '+slot],check=True)
                   subprocess.run(['git','push'],check=True)
               save('attempted')
               payload={'author':author,'lifecycleState':'PUBLISHED','specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':caption},'shareMediaCategory':'NONE'}},'visibility':{'com.linkedin.ugc.MemberNetworkVisibility':'PUBLIC'}}

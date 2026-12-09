@@ -1,6 +1,9 @@
 name: AutoPilot Facebook
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/facebook-publish-test.yml']
   schedule:
     - cron: '0 13 * * *'
 permissions:
@@ -16,6 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify Page and publish one test post
         env:
+          PUBLISH_EVENT: ${{ github.event_name }}
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
         run: |
@@ -25,7 +29,8 @@ jobs:
           day=str(datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date())
           state=pathlib.Path('automation/facebook-state.json')
           history=json.loads(state.read_text()) if state.exists() else {'2026-12-08':{'slug':'winter-office-outfits-for-women-india','status':'published'}}
-          if day in history: raise SystemExit('Already attempted today')
+          slot=day+('-am' if os.getenv('PUBLISH_EVENT')=='push' else '-pm')
+          if slot in history or day in history: raise SystemExit('Already attempted today')
           page = os.environ['PAGE_ID']
           token = os.environ['PAGE_TOKEN']
           assert page.isdigit() and token, 'Missing Facebook secrets'
@@ -40,11 +45,26 @@ jobs:
                   raise SystemExit('Meta API error: code %s, subcode %s' % (err.get('code'), err.get('error_subcode')))
           identity = call('me?fields=id,name')
           assert identity.get('id') == page, 'Token is not for the intended Page'
-          url = 'https://skinandshade.shop/guides/winter-office-outfits-for-women-india'
-          # Avoid a false failure when the hosting WAF rejects GitHub runner requests.
-          # This test posts a known, previously verified SkinAndShade article URL.
-          assert url.startswith('https://skinandshade.shop/guides/')
-          result = call(page + '/feed', {'message': 'Cold mornings, warm offices? Are you making these winter layering mistakes? Discover 5 stylish winter office outfit ideas for women in India, from structured coats to easy cardigan combinations. Explore the guide and shopping picks at skinandshade.shop. Save this for your next winter shopping trip! #WinterWearForWomen #WinterFashionIndia #OfficeWearForWomen\nOur website contains affiliate links.', 'link': url})
+          source=pathlib.Path('src/data/guides.ts').read_text()
+          entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
+          used={v.get('slug') for v in history.values()}
+          choices=[(slug,title) for slug,title in entries if slug not in used]
+          if not choices: raise SystemExit('No unused guide; skipping')
+          slug,title=choices[0]
+          url='https://skinandshade.shop/guides/'+slug
+          def save(status,post_id=''):
+              history[slot]={'slug':slug,'status':status,'post_id':post_id}
+              state.parent.mkdir(exist_ok=True)
+              state.write_text(json.dumps(history,indent=2)+'\n')
+              subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+              subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+              subprocess.run(['git','add',str(state)],check=True)
+              subprocess.run(['git','commit','-m','Facebook '+status+' '+slot],check=True)
+              subprocess.run(['git','pull','--rebase'],check=True)
+              subprocess.run(['git','push'],check=True)
+          save('attempted')
+          result=call(page+'/feed',{'message':title+'\n\nExplore practical shopping tips at skinandshade.shop.\nOur website contains affiliate links. #SkinAndShade #ShoppingGuide','link':url})
           assert result.get('id'), 'No post ID returned'
-          print('Facebook post published:', result['id'])
+          save('published',result['id'])
+          print('Facebook post published:',result['id'])
           PY

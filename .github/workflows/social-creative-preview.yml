@@ -1,0 +1,47 @@
+name: Social creative quality preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/social-creative-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests Pillow
+      - name: Validate workflow Python and generate sample photography creatives
+        run: |
+          python - <<'PY'
+          import pathlib, re, textwrap
+          from PIL import Image
+          from automation.social_creative import render, topic
+          for name in ('autopilot-linkedin.yml','autopilot-instagram.yml'):
+              source=pathlib.Path('.github/workflows',name).read_text()
+              body=source.split("python - <<'PY'",1)[1].split('\n          PY',1)[0]
+              compile(textwrap.dedent(body),'workflow','exec')
+          source=pathlib.Path('src/data/guides.ts').read_text()
+          entries=re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)
+          assert entries
+          for slug,title in entries: topic(title)
+          out=pathlib.Path('preview')
+          out.mkdir()
+          for name,title,platform in [('winter','Affordable Winter Outfits for Women in India: 8 Stylish Ideas','linkedin'),('beauty','Buying a face serum on a budget: what to compare','instagram'),('wedding','7 Elegant Wedding Guest Outfit Ideas for Women in India','instagram')]:
+              file=out/(name+'.jpg')
+              render(title,file,platform)
+              with Image.open(file) as image:
+                  assert image.size==(1080,1350) and image.format=='JPEG'
+              assert file.stat().st_size<8*1024*1024
+              print('Validated',name)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photography-creative-preview
+          path: preview/
+          retention-days: 7

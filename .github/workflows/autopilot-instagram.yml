@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: pip install requests
+      - run: pip install requests Pillow
       - name: Publish Instagram photo
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
@@ -51,7 +51,21 @@ jobs:
           if not choices:
               print('No unused product image; skipping rather than repeating')
               raise SystemExit(0)
-          slug,p=choices[0]
+          from PIL import Image
+          from io import BytesIO
+          for slug,p in choices:
+              try:
+                  response=requests.get(p['image'],timeout=12)
+                  response.raise_for_status()
+                  with Image.open(BytesIO(response.content)) as im:
+                      w,h=im.size
+                      if im.format=='JPEG' and 0.81 <= w/h <= 1.90 and len(response.content)<=8*1024*1024:
+                          break
+              except Exception:
+                  continue
+          else:
+              print('No compatible unused JPEG image; skipping')
+              raise SystemExit(0)
           url='https://skinandshade.shop/guides/'+slug
           image=p['image']
           caption=p['name']+' — '+p['benefit']+'\n\nBefore buying: '+p.get('check','Check size and current details.')+'\nExplore more at skinandshade.shop — check the link in bio. Affiliate disclosure: our website contains affiliate links. #SkinAndShade #WinterFashionIndia'

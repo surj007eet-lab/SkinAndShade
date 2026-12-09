@@ -31,7 +31,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
-          slot=day+('-pm' if os.getenv('PUBLISH_CRON')=='30 14 * * *' or (os.getenv('PUBLISH_EVENT')=='workflow_dispatch' and now.hour>=15) else '-am')
+          slot=day+('-pm' if os.getenv('PUBLISH_CRON')=='30 14 * * *' or (os.getenv('PUBLISH_EVENT') in ('workflow_dispatch','push') and now.hour>=15) else '-am')
           state=pathlib.Path('automation/instagram-state.json')
           history=json.loads(state.read_text()) if state.exists() else {}
           if slot in history or day in history:

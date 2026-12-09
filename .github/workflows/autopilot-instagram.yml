@@ -56,23 +56,26 @@ jobs:
           if not choices:
               print('No unused product image; skipping rather than repeating')
               raise SystemExit(0)
-          from PIL import Image
-          from io import BytesIO
-          for slug,p in choices:
-              try:
-                  response=requests.get(p['image'],timeout=12)
-                  response.raise_for_status()
-                  with Image.open(BytesIO(response.content)) as im:
-                      w,h=im.size
-                      if im.format=='JPEG' and 0.81 <= w/h <= 1.90 and len(response.content)<=8*1024*1024:
-                          break
-              except Exception:
-                  continue
-          else:
-              print('No compatible unused JPEG image; skipping')
-              raise SystemExit(0)
+          slug,p=choices[0]
           url='https://skinandshade.shop/guides/'+slug
           image=p['image']
+          from automation.social_creative import render
+          graphic=pathlib.Path('automation/creatives')/(slot+'.jpg')
+          graphic.parent.mkdir(parents=True,exist_ok=True)
+          render(p['name'],graphic,'instagram')
+          subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+          subprocess.run(['git','add',str(graphic)],check=True)
+          subprocess.run(['git','commit','-m','Prepare Instagram creative '+slot],check=True)
+          subprocess.run(['git','pull','--rebase'],check=True)
+          subprocess.run(['git','push'],check=True)
+          revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          graphic_url='https://raw.githubusercontent.com/surj007eet-lab/SkinAndShade/'+revision+'/'+str(graphic)
+          for i in range(6):
+              response=requests.get(graphic_url,timeout=15)
+              if response.ok and response.content==graphic.read_bytes(): break
+              time.sleep(5)
+          else: raise SystemExit('Generated graphic not publicly accessible; no plain photo fallback')
           caption=p['name']+' — '+p['benefit']+'\n\nBefore buying: '+p.get('check','Check size and current details.')+'\nExplore more at skinandshade.shop — check the link in bio. Affiliate disclosure: our website contains affiliate links. #SkinAndShade #WinterFashionIndia'
           def call(method,path,**kwargs):
               r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
@@ -93,7 +96,7 @@ jobs:
               subprocess.run(['git','commit','-m','Instagram '+status+' '+slot],check=True)
               subprocess.run(['git','pull','--rebase'],check=True)
               subprocess.run(['git','push'],check=True)
-          container=call('POST',account+'/media',data={'image_url':image,'caption':caption})['id']
+          container=call('POST',account+'/media',data={'image_url':graphic_url,'caption':caption})['id']
           for i in range(18):
               status=call('GET',container,params={'fields':'status_code'}).get('status_code')
               if status=='FINISHED': break

@@ -7,6 +7,8 @@ on:
   schedule:
     - cron: '30 5 * * *'
     - cron: '30 14 * * *'
+    - cron: '12 7 * * *'
+    - cron: '12 16 * * *'
 permissions:
   contents: write
 concurrency:
@@ -18,6 +20,9 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - run: pip install requests Pillow
       - name: Publish Instagram photo
         env:
@@ -31,7 +36,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
-          slot=day+('-pm' if os.getenv('PUBLISH_CRON')=='30 14 * * *' or (os.getenv('PUBLISH_EVENT') in ('workflow_dispatch','push') and now.hour>=15) else '-am')
+          slot=day+('-pm' if os.getenv('PUBLISH_CRON') in ('30 14 * * *','12 16 * * *') or (os.getenv('PUBLISH_EVENT') in ('workflow_dispatch','push') and now.hour>=15) else '-am')
           state=pathlib.Path('automation/instagram-state.json')
           history=json.loads(state.read_text()) if state.exists() else {}
           if slot in history or day in history:
@@ -56,7 +61,8 @@ jobs:
           if not choices:
               print('No unused product image; skipping rather than repeating')
               raise SystemExit(0)
-          slug,p=choices[0]
+          recent_articles=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
+          slug,p=min(choices,key=lambda item:recent_articles.count(item[0]))
           url='https://skinandshade.shop/guides/'+slug
           image=p['image']
           from automation.social_creative import render
@@ -67,8 +73,11 @@ jobs:
           subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
           subprocess.run(['git','add',str(graphic)],check=True)
           subprocess.run(['git','commit','-m','Prepare Instagram creative '+slot],check=True)
-          subprocess.run(['git','pull','--rebase'],check=True)
-          subprocess.run(['git','push'],check=True)
+          for attempt in range(6):
+              subprocess.run(['git','pull','--rebase'],check=True)
+              if subprocess.run(['git','push']).returncode==0: break
+              time.sleep(2+attempt*3)
+          else: raise RuntimeError('State push failed after retry; inspect before republishing')
           revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
           graphic_url='https://raw.githubusercontent.com/surj007eet-lab/SkinAndShade/'+revision+'/'+str(graphic)
           for i in range(6):
@@ -76,7 +85,7 @@ jobs:
               if response.ok and response.content==graphic.read_bytes(): break
               time.sleep(5)
           else: raise SystemExit('Generated graphic not publicly accessible; no plain photo fallback')
-          caption=p['name']+' — '+p['benefit']+'\n\nBefore buying: '+p.get('check','Check size and current details.')+'\nExplore more at skinandshade.shop — check the link in bio. Affiliate disclosure: our website contains affiliate links. #SkinAndShade #WinterFashionIndia'
+          caption=re.sub(r'\\s*\\([A-Z0-9-]{4,}\\)\\s*',' ',p['name']).strip()+' — '+p['benefit']+'\n\nBefore buying: '+p.get('check','Check size and current details.')+'\nExplore more at skinandshade.shop — check the link in bio. Affiliate disclosure: our website contains affiliate links. #SkinAndShade #WinterFashionIndia'
           def call(method,path,**kwargs):
               r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
               if not r.ok:
@@ -94,8 +103,11 @@ jobs:
               subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
               subprocess.run(['git','add',str(state)],check=True)
               subprocess.run(['git','commit','-m','Instagram '+status+' '+slot],check=True)
-              subprocess.run(['git','pull','--rebase'],check=True)
-              subprocess.run(['git','push'],check=True)
+              for attempt in range(6):
+                  subprocess.run(['git','pull','--rebase'],check=True)
+                  if subprocess.run(['git','push']).returncode==0: break
+                  time.sleep(2+attempt*3)
+              else: raise RuntimeError('State push failed after retry; inspect before republishing')
           container=call('POST',account+'/media',data={'image_url':graphic_url,'caption':caption})['id']
           for i in range(18):
               status=call('GET',container,params={'fields':'status_code'}).get('status_code')

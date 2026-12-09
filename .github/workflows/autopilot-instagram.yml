@@ -37,6 +37,9 @@ jobs:
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
           slot=day+('-pm' if os.getenv('PUBLISH_CRON') in ('30 14 * * *','12 16 * * *') or (os.getenv('PUBLISH_EVENT') in ('workflow_dispatch','push') and now.hour>=15) else '-am')
+          if os.getenv('PUBLISH_EVENT')=='push' and (now.hour*60+now.minute < (1200 if slot.endswith('-pm') else 660)):
+              print('Code update before publishing window; no publication')
+              raise SystemExit(0)
           state=pathlib.Path('automation/instagram-state.json')
           history=json.loads(state.read_text()) if state.exists() else {}
           if slot in history or day in history:
@@ -46,29 +49,23 @@ jobs:
           account=os.environ['INSTAGRAM_ACCOUNT_ID']
           headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
           source=pathlib.Path('src/data/guides.ts').read_text()
-          picks=[]
-          for section in re.split(r'(?=\{\s*"slug"\s*:)',source):
-              slug=re.search(r'"slug"\s*:\s*"([^"]+)"',section)
-              if not slug: continue
-              for match in re.finditer(r'\{\s*"name"\s*:[^{}]+\}',section):
-                  try: p=json.loads(match.group())
-                  except ValueError: continue
-                  if p.get('image','').startswith('https://') and p.get('benefit'):
-                      picks.append((slug.group(1),p))
-          used={v.get('image') for v in history.values()}
-          used.add('https://m.media-amazon.com/images/I/91VJJLrgohL.jpg')
-          choices=[(slug,p) for slug,p in picks if p['image'] not in used]
-          if not choices:
-              print('No unused product image; skipping rather than repeating')
-              raise SystemExit(0)
-          recent_articles=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
-          slug,p=min(choices,key=lambda item:recent_articles.count(item[0]))
-          url='https://skinandshade.shop/guides/'+slug
-          image=p['image']
-          from automation.social_creative import render
+          from automation.social_creative import render, topic
+          entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
+          recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
+          today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
+          candidates=sorted(entries,key=lambda item:(recent.count(item[0]),item[0]))
+          for slug,title in candidates:
+              if slug in today: continue
+              try: ids,label,headline,tip=topic(title)
+              except ValueError: continue
+              url='https://skinandshade.shop/guides/'+slug
+              response=requests.get(url,timeout=20)
+              if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
+          else: raise SystemExit('No distinct live article with a relevant editorial photo')
           graphic=pathlib.Path('automation/creatives')/(slot+'.jpg')
           graphic.parent.mkdir(parents=True,exist_ok=True)
-          render(p['name'],graphic,'instagram')
+          asset=render(title,graphic,'instagram')
+          image='https://www.pexels.com/photo/'+asset+'/'
           subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
           subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
           subprocess.run(['git','add',str(graphic)],check=True)
@@ -85,7 +82,7 @@ jobs:
               if response.ok and response.content==graphic.read_bytes(): break
               time.sleep(5)
           else: raise SystemExit('Generated graphic not publicly accessible; no plain photo fallback')
-          caption=re.sub(r'\\s*\\([A-Z0-9-]{4,}\\)\\s*',' ',p['name']).strip()+' — '+p['benefit']+'\n\nBefore buying: '+p.get('check','Check size and current details.')+'\nExplore more at skinandshade.shop — check the link in bio. Affiliate disclosure: our website contains affiliate links. #SkinAndShade #WinterFashionIndia'
+          caption=title+'\n\n'+tip+'. Explore the full guide at skinandshade.shop — check the link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'
           def call(method,path,**kwargs):
               r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
               if not r.ok:

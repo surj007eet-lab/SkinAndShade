@@ -1,6 +1,9 @@
 name: AutoPilot Instagram Publish
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/autopilot-instagram.yml']
   schedule:
     - cron: '30 5 * * *'
     - cron: '30 14 * * *'
@@ -18,6 +21,8 @@ jobs:
       - run: pip install requests Pillow
       - name: Publish Instagram photo
         env:
+          PUBLISH_EVENT: ${{ github.event_name }}
+          PUBLISH_CRON: ${{ github.event.schedule }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -26,7 +31,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
-          slot=day+('-am' if now.hour<15 else '-pm')
+          slot=day+('-pm' if os.getenv('PUBLISH_CRON')=='30 14 * * *' or (os.getenv('PUBLISH_EVENT')=='workflow_dispatch' and now.hour>=15) else '-am')
           state=pathlib.Path('automation/instagram-state.json')
           history=json.loads(state.read_text()) if state.exists() else {}
           if slot in history or day in history:
@@ -86,6 +91,7 @@ jobs:
               subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
               subprocess.run(['git','add',str(state)],check=True)
               subprocess.run(['git','commit','-m','Instagram '+status+' '+slot],check=True)
+              subprocess.run(['git','pull','--rebase'],check=True)
               subprocess.run(['git','push'],check=True)
           container=call('POST',account+'/media',data={'image_url':image,'caption':caption})['id']
           for i in range(18):

@@ -69,7 +69,8 @@ jobs:
           subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
           subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
           subprocess.run(['git','add',str(graphic)],check=True)
-          subprocess.run(['git','commit','-m','Prepare Instagram creative '+slot],check=True)
+          if subprocess.run(['git','diff','--cached','--quiet']).returncode!=0:
+              subprocess.run(['git','commit','-m','Prepare Instagram creative '+slot],check=True)
           for attempt in range(6):
               subprocess.run(['git','pull','--rebase'],check=True)
               if subprocess.run(['git','push']).returncode==0: break
@@ -92,8 +93,8 @@ jobs:
                   except Exception: print('Meta HTTP',r.status_code)
                   raise SystemExit(1)
               return r.json()
-          def save(status,media_id=''):
-              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image}
+          def save(status,media_id='',permalink=''):
+              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
@@ -114,6 +115,13 @@ jobs:
           else: raise SystemExit('Media processing timed out')
           save('attempted',container)
           media=call('POST',account+'/media_publish',data={'creation_id':container})['id']
+          print('Instagram publication ID:',media)
           save('published',media)
+          try:
+              response=requests.get(base+media,headers=headers,params={'fields':'permalink'},timeout=15)
+              if response.ok and response.json().get('permalink'):
+                  save('published',media,response.json()['permalink'])
+          except Exception:
+              print('Permalink retrieval unavailable; publication ID recorded')
           print('Instagram publication successful')
           PY

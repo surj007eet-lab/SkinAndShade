@@ -15,13 +15,13 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests
+      - run: pip install requests Pillow
       - name: Publish daily article
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
@@ -73,8 +73,18 @@ jobs:
                   subprocess.run(['git','commit','-m','Record LinkedIn '+status+' '+slot],check=True)
                   subprocess.run(['git','pull','--rebase'],check=True)
                   subprocess.run(['git','push'],check=True)
+              from automation.social_creative import render
+              render(title,'/tmp/linkedin-creative.jpg','linkedin')
+              registration=requests.post('https://api.linkedin.com/v2/assets?action=registerUpload',headers={**headers,'X-Restli-Protocol-Version':'2.0.0'},json={'registerUploadRequest':{'recipes':['urn:li:digitalmediaRecipe:feedshare-image'],'owner':author,'serviceRelationships':[{'relationshipType':'OWNER','identifier':'urn:li:userGeneratedContent'}]}},timeout=30)
+              if not registration.ok: raise RuntimeError('LinkedIn image registration HTTP '+str(registration.status_code))
+              value=registration.json()['value']
+              asset=value['asset']
+              upload=value['uploadMechanism']['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']['uploadUrl']
+              with open('/tmp/linkedin-creative.jpg','rb') as f:
+                  uploaded=requests.put(upload,headers={**headers,'Content-Type':'image/jpeg'},data=f,timeout=60)
+              if not uploaded.ok: raise RuntimeError('LinkedIn image upload HTTP '+str(uploaded.status_code))
               save('attempted')
-              payload={'author':author,'lifecycleState':'PUBLISHED','specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':caption},'shareMediaCategory':'NONE'}},'visibility':{'com.linkedin.ugc.MemberNetworkVisibility':'PUBLIC'}}
+              payload={'author':author,'lifecycleState':'PUBLISHED','specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':caption},'shareMediaCategory':'IMAGE','media':[{'status':'READY','media':asset,'title':{'text':title}}]}},'visibility':{'com.linkedin.ugc.MemberNetworkVisibility':'PUBLIC'}}
               r=requests.post('https://api.linkedin.com/v2/ugcPosts',headers={**headers,'X-Restli-Protocol-Version':'2.0.0'},json=payload,timeout=30)
               if r.status_code!=201: raise RuntimeError('LinkedIn publishing HTTP '+str(r.status_code)+'; inspect before retrying')
               save('published',r.headers.get('x-restli-id',''))

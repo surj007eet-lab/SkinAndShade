@@ -1,0 +1,105 @@
+name: Pinterest Sandbox approved Pin
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pinterest-sandbox-approved-48617698605
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: pinterest-connection-preview
+          run-id: 48617698605
+          github-token: ${{ github.token }}
+          path: approved-preview
+      - run: pip install requests Pillow
+      - name: Publish only the individually approved preview
+        env:
+          PINTEREST_SANDBOX_TOKEN: ${{ secrets.PINTEREST_SANDBOX_TOKEN }}
+        run: |
+          python - <<'PY'
+          import base64,datetime,hashlib,json,os,pathlib,subprocess,time
+          import requests
+          from PIL import Image
+          state=pathlib.Path('automation/pinterest-sandbox-48617698605.json')
+          if state.exists():
+              print('Prior attempt recorded; do not republish:',json.loads(state.read_text()).get('status'))
+              raise SystemExit(0)
+          p=pathlib.Path('approved-preview')
+          raw=(p/'pin.jpg').read_bytes()
+          digest=hashlib.sha256(raw).hexdigest()
+          if digest!='1b1ff6c30890e58a3eafec0271fb3a53bcab6cae84c054bb2320d2a3a4252e16':
+              raise SystemExit('Approved image digest differs; no publication')
+          with Image.open(p/'pin.jpg') as im:
+              assert im.size==(1000,1500) and im.format=='JPEG'
+          review=json.loads((p/'pin-review.json').read_text())
+          assert review['link']=='https://skinandshade.shop/guides/best-winter-jackets-for-women-india'
+          assert review['title'].startswith('8 Best Winter Jackets for Women in India')
+          s=requests.Session()
+          s.headers['Authorization']='Bearer '+os.environ['PINTEREST_SANDBOX_TOKEN']
+          base='https://api-sandbox.pinterest.com/v5/'
+          r=s.get(base+'user_account',timeout=30)
+          if not r.ok or r.json().get('username','').lower().lstrip('@')!='kskinandshade':
+              raise SystemExit('Account verification failed; no publication')
+          board_name='SkinAndShade - API Sandbox Test'
+          board=None
+          params={'page_size':250}
+          for _ in range(40):
+              r=s.get(base+'boards',params=params,timeout=30)
+              if not r.ok: raise SystemExit('Sandbox board list HTTP '+str(r.status_code))
+              data=r.json()
+              for b in data.get('items',[]):
+                  if b.get('name')==board_name:
+                      board=str(b['id'])
+                      break
+              if board or not data.get('bookmark'): break
+              params['bookmark']=data['bookmark']
+          else: raise SystemExit('Sandbox board pagination limit')
+          if not board:
+              r=s.post(base+'boards',json={'name':board_name,'description':'Creator-only API integration test'},timeout=30)
+              if r.status_code!=201: raise SystemExit('Sandbox board create HTTP '+str(r.status_code))
+              board=str(r.json().get('id',''))
+          if not board.isdigit(): raise SystemExit('Invalid Sandbox board ID')
+          print('Sandbox test board:',board)
+          record={'approval':'Owner explicitly approved preview in chat','preview_run':48617698605,'image_sha256':digest,'title':review['title'],'link':review['link'],'board_id':board,'access_tier':'trial','environment':'sandbox'}
+          def save(status,**fields):
+              record.update(fields,status=status,recorded_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+              state.parent.mkdir(exist_ok=True)
+              state.write_text(json.dumps(record,indent=2)+'\n')
+              subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+              subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+              subprocess.run(['git','add',str(state)],check=True)
+              subprocess.run(['git','commit','-m','Pinterest Sandbox trial '+status],check=True)
+              for attempt in range(6):
+                  subprocess.run(['git','pull','--rebase'],check=True)
+                  if subprocess.run(['git','push']).returncode==0: break
+                  time.sleep(2+attempt*3)
+              else: raise SystemExit('State persistence failed; do not retry blindly')
+          save('attempted')
+          payload={'board_id':board,'title':review['title'],'description':review['description'],'link':review['link'],'alt_text':'Winter style editorial image of a woman wearing a beige coat with SkinAndShade shopping guide headline.','media_source':{'source_type':'image_base64','content_type':'image/jpeg','data':base64.b64encode(raw).decode('ascii')}}
+          r=s.post(base+'pins',json=payload,timeout=60)
+          if r.status_code!=201:
+              print('Pinterest Sandbox create HTTP',r.status_code)
+              try: print('Pinterest error code:',r.json().get('code'))
+              except ValueError: pass
+              raise SystemExit('Pin creation not confirmed; inspect attempt before retry')
+          pin_id=str(r.json().get('id',''))
+          if not pin_id.isdigit(): raise SystemExit('Missing Pin ID; do not retry')
+          print('Pinterest Sandbox Pin created:',pin_id)
+          save('published',pin_id=pin_id)
+          check=s.get(base+'pins/'+pin_id,timeout=30)
+          print('Pinterest Pin readback HTTP:',check.status_code)
+          if check.ok and str(check.json().get('id'))==pin_id:
+              print('Pinterest Sandbox Pin verified:',pin_id)
+          else: print('Create confirmed; readback not verified')
+          PY

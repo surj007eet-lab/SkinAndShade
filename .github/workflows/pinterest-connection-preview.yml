@@ -1,0 +1,94 @@
+name: Pinterest connection and Pin preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pinterest-connection-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests Pillow
+      - name: Verify account and list boards (read only)
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_REFRESH_TOKEN: ${{ secrets.PINTEREST_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,pathlib,requests
+          for key in ('PINTEREST_APP_ID','PINTEREST_APP_SECRET','PINTEREST_ACCESS_TOKEN','PINTEREST_REFRESH_TOKEN'):
+              if not os.getenv(key): raise SystemExit('Missing secret: '+key)
+          session=requests.Session()
+          session.headers['Authorization']='Bearer '+os.environ['PINTEREST_ACCESS_TOKEN']
+          def get(path,params=None):
+              r=session.get('https://api.pinterest.com/v5/'+path,params=params,timeout=20)
+              if not r.ok:
+                  raise SystemExit('Pinterest read '+path+' HTTP '+str(r.status_code))
+              return r.json()
+          account=get('user_account')
+          print('Pinterest account verified:',account.get('username','unknown'))
+          if account.get('username','').lower().lstrip('@')!='kskinandshade':
+              raise SystemExit('Unexpected account; stop and verify owner')
+          boards=[]
+          params={'page_size':100}
+          for _ in range(20):
+              data=get('boards',params)
+              boards.extend({'id':str(b['id']),'name':b.get('name'),'privacy':b.get('privacy')} for b in data.get('items',[]))
+              if not data.get('bookmark'): break
+              params['bookmark']=data['bookmark']
+          else: raise SystemExit('Board pagination exceeded safety limit')
+          print('Board count:',len(boards))
+          for b in boards: print(json.dumps(b,ensure_ascii=True))
+          p=pathlib.Path('pinterest-preview')
+          p.mkdir(exist_ok=True)
+          (p/'boards.json').write_text(json.dumps(boards,indent=2))
+          print('Read-only connection successful. No token rotation or Pin creation performed.')
+          PY
+      - name: Generate sample Pin for individual approval
+        run: |
+          python - <<'PY'
+          import pathlib,json,re,requests
+          from PIL import Image,ImageOps,ImageDraw,ImageFont
+          from automation.social_creative import render
+          source=pathlib.Path('src/data/guides.ts').read_text()
+          entries=dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source))
+          slug='best-winter-jackets-for-women-india'
+          if slug not in entries: raise SystemExit('Sample article missing')
+          title=entries[slug]
+          url='https://skinandshade.shop/guides/'+slug
+          response=requests.get(url,timeout=20)
+          if not response.ok or slug not in response.text or re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I):
+              raise SystemExit('Sample article not verified live')
+          p=pathlib.Path('pinterest-preview')
+          asset=render(title,p/'base.jpg','pinterest')
+          with Image.open(p/'base.jpg') as im:
+              base=ImageOps.contain(im.convert('RGB'),(1000,1250))
+          canvas=Image.new('RGB',(1000,1500),'#F8EEE7')
+          canvas.paste(base,(0,0))
+          d=ImageDraw.Draw(canvas)
+          d.rectangle((0,1250,1000,1500),fill='#85254F')
+          f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',42)
+          d.text((500,1320),'8 WINTER JACKET IDEAS',font=f,fill='white',anchor='mm')
+          d.text((500,1420),'Explore the shopping guide',font=f,fill='white',anchor='mm')
+          canvas.save(p/'pin.jpg',quality=92,optimize=True)
+          (p/'base.jpg').unlink()
+          payload={'title':title[:100],'description':'Looking for winter jackets for women in India? Explore eight jacket ideas and practical shopping tips on SkinAndShade. Editorial inspiration, not a product photograph. Our website contains affiliate links.','link':url,'photo_source':'https://www.pexels.com/photo/'+asset+'/','approval':'pending','board_id':None}
+          (p/'pin-review.json').write_text(json.dumps(payload,indent=2))
+          print('Sample Pin prepared:',title)
+          print('Approval pending; no publication.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinterest-connection-preview
+          path: pinterest-preview/
+          retention-days: 7

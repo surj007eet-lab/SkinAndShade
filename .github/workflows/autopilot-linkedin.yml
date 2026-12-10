@@ -32,6 +32,8 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python - <<'PY'
@@ -40,9 +42,18 @@ jobs:
           def main():
               now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
               day=now.date()
-              slot=str(day)+('-pm' if os.getenv('PUBLISH_CRON') in ('43 12 * * *','23 15 * * *') or (os.getenv('PUBLISH_EVENT') in ('workflow_dispatch','push') and now.hour>=15) else '-am')
-              if os.getenv('PUBLISH_EVENT')=='push' and now.hour*60+now.minute < (1093 if slot.endswith('-pm') else 587):
-                  print('Code update before publishing window; no publication')
+              event=os.getenv('PUBLISH_EVENT')
+              cron=os.getenv('PUBLISH_CRON')
+              if event=='schedule':
+                  suffix='am' if cron in ["17 4 * * *","23 6 * * *"] else 'pm' if cron in ["43 12 * * *","23 15 * * *"] else ''
+              else:
+                  suffix=os.getenv('RECOVERY_SLOT','')
+              if suffix not in ('am','pm') or (event!='schedule' and os.getenv('RECOVERY_DATE')!=str(day)):
+                  print('No explicit valid slot; skip')
+                  return
+              slot=str(day)+'-'+suffix
+              if now.hour*60+now.minute < (1093 if suffix=='pm' else 587):
+                  print('Before intended publishing time; skip')
                   return
               state=pathlib.Path('automation/linkedin-state.json')
               history=json.loads(state.read_text()) if state.exists() else {}

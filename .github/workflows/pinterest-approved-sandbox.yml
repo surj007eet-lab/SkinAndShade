@@ -1,6 +1,9 @@
 name: Pinterest Sandbox approved Pin
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pinterest-approved-sandbox.yml']
 permissions:
   contents: write
   actions: read
@@ -46,11 +49,12 @@ jobs:
           assert review['link']=='https://skinandshade.shop/guides/best-winter-jackets-for-women-india'
           assert review['title'].startswith('8 Best Winter Jackets for Women in India')
           s=requests.Session()
+          if not os.getenv('PINTEREST_SANDBOX_TOKEN'): raise SystemExit('Sandbox secret missing')
           s.headers['Authorization']='Bearer '+os.environ['PINTEREST_SANDBOX_TOKEN']
           base='https://api-sandbox.pinterest.com/v5/'
           r=s.get(base+'user_account',timeout=30)
           if not r.ok or r.json().get('username','').lower().lstrip('@')!='kskinandshade':
-              raise SystemExit('Account verification failed; no publication')
+              raise SystemExit('Sandbox account verification failed; HTTP '+str(r.status_code)+'; no publication')
           board_name='SkinAndShade - API Sandbox Test'
           board=None
           params={'page_size':250}

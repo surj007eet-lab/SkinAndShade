@@ -6,6 +6,7 @@ on:
     paths: ['.github/workflows/facebook-publish-test.yml']
   schedule:
     - cron: '0 13 * * *'
+    - cron: '18 15 * * *'
 permissions:
   contents: write
 concurrency:
@@ -17,20 +18,33 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Page and publish one test post
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify Page and publish daily guide
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
+          PUBLISH_CRON: ${{ github.event.schedule }}
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
         run: |
           python3 - <<'PY'
-          import os, json, urllib.request, urllib.parse, urllib.error, pathlib, datetime, re, subprocess
+          import os, json, urllib.request, urllib.parse, urllib.error, pathlib, datetime, re, subprocess, time
           from zoneinfo import ZoneInfo
-          day=str(datetime.datetime.now(ZoneInfo('Asia/Kolkata')).date())
+          now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
+          day=str(now.date())
           state=pathlib.Path('automation/facebook-state.json')
           history=json.loads(state.read_text()) if state.exists() else {'2026-12-08':{'slug':'winter-office-outfits-for-women-india','status':'published'}}
-          slot=day+('-am' if os.getenv('PUBLISH_EVENT')=='push' else '-pm')
-          if slot in history or day in history: raise SystemExit('Already attempted today')
+          slot=day+'-pm'
+          if any(k in history for k in (day,day+'-am',slot)):
+              print('Already attempted daily Facebook post; no duplicate')
+              raise SystemExit(0)
+          # Schedule and routine code edits must not consume a future slot.
+          # The dated, one-time recovery below is explicitly authorized by the Page owner.
+          recovery=os.getenv('PUBLISH_EVENT')=='push' and day=='2026-12-10'
+          if not recovery and (now.hour*60+now.minute<1110):
+              print('Before daily 18:30 IST window; no publication')
+              raise SystemExit(0)
           page = os.environ['PAGE_ID']
           token = os.environ['PAGE_TOKEN']
           assert page.isdigit() and token, 'Missing Facebook secrets'
@@ -47,24 +61,27 @@ jobs:
           assert identity.get('id') == page, 'Token is not for the intended Page'
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
-          used={v.get('slug') for v in history.values()}
-          choices=[(slug,title) for slug,title in entries if slug not in used]
-          if not choices: raise SystemExit('No unused guide; skipping')
+          used=[v.get('slug') for v in history.values()]
+          choices=sorted(dict(entries).items(),key=lambda item:used.count(item[0]))
+          if not choices: raise SystemExit('No guide; skipping')
           slug,title=choices[0]
           url='https://skinandshade.shop/guides/'+slug
           def save(status,post_id=''):
-              history[slot]={'slug':slug,'status':status,'post_id':post_id}
+              history[slot]={'slug':slug,'title':title,'status':status,'post_id':post_id,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
               subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
               subprocess.run(['git','add',str(state)],check=True)
               subprocess.run(['git','commit','-m','Facebook '+status+' '+slot],check=True)
-              subprocess.run(['git','pull','--rebase'],check=True)
-              subprocess.run(['git','push'],check=True)
+              for attempt in range(6):
+                  subprocess.run(['git','pull','--rebase'],check=True)
+                  if subprocess.run(['git','push']).returncode==0: break
+                  time.sleep(2+attempt*3)
+              else: raise SystemExit('State push failed; inspect before republishing')
           save('attempted')
           result=call(page+'/feed',{'message':title+'\n\nExplore practical shopping tips at skinandshade.shop.\nOur website contains affiliate links. #SkinAndShade #ShoppingGuide','link':url})
           assert result.get('id'), 'No post ID returned'
-          save('published',result['id'])
           print('Facebook post published:',result['id'])
+          save('published',result['id'])
           PY

@@ -68,7 +68,7 @@ jobs:
               entries=list(dict(entries).items())
               if not entries: raise RuntimeError('No article entries found')
               used=[v.get('slug') for v in history.values()]
-              candidates=sorted(entries,key=lambda x:(used.count(x[0]),x[0]))
+              candidates=sorted(entries,key=lambda x:(0 if x[0]=='best-body-lotions-for-dry-skin-in-winter-india' and x[0] not in used else 1,used.count(x[0]),x[0]))
               for slug,title in candidates:
                   url='https://skinandshade.shop/guides/'+slug
                   r=requests.get(url,timeout=20)
@@ -79,6 +79,7 @@ jobs:
               if not r.ok: raise RuntimeError('LinkedIn identity HTTP '+str(r.status_code))
               author='urn:li:person:'+r.json()['sub']
               prompt='Write a concise useful LinkedIn caption for an Indian women fashion and beauty affiliate website article titled '+title+'. Use a practical hook, general advice, no invented claims, prices or URLs. Plain text, under 700 characters.'
+              if slug=='best-body-lotions-for-dry-skin-in-winter-india': prompt+=' Highlight NIVEA Nourishing Body Milk 600ml as the featured comparison option; no personal testing or performance claims.'
               r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},json={'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'maxOutputTokens':512}},timeout=60)
               if not r.ok: raise RuntimeError('Gemini HTTP '+str(r.status_code))
               candidate=r.json()['candidates'][0]

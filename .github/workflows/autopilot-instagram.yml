@@ -67,7 +67,7 @@ jobs:
           entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
           recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
           today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
-          candidates=sorted(entries,key=lambda item:(recent.count(item[0]),item[0]))
+          candidates=sorted(entries,key=lambda item:(0 if item[0]=='best-body-lotions-for-dry-skin-in-winter-india' and item[0] not in recent else 1,recent.count(item[0]),item[0]))
           for slug,title in candidates:
               if slug in today: continue
               try: ids,label,headline,tip=topic(title)
@@ -98,6 +98,8 @@ jobs:
               time.sleep(5)
           else: raise SystemExit('Generated graphic not publicly accessible; no plain photo fallback')
           caption=title+'\n\n'+tip+'. Explore the full guide at skinandshade.shop — check the link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'
+          if slug=='best-body-lotions-for-dry-skin-in-winter-india':
+              caption='Dry winter skin? Start by comparing NIVEA Nourishing Body Milk 600ml with four other body lotions. Check ingredients, texture and cost per 100ml before buying. Explore the complete guide at skinandshade.shop — link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #WinterSkincare #BodyLotion'
           def call(method,path,**kwargs):
               r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
               if not r.ok:

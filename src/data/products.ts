@@ -53,6 +53,11 @@ export const amazonUrl = (asin: string) =>
 const img = (id: string) => `https://m.media-amazon.com/images/I/${id}._AC_UL640_.jpg`;
 
 export const products: Product[] = [
+  {"asin":"B0CBKLKPSV","brand":"Vaseline","title":"Intensive Care Deep Moisture Body Lotion, 600ml × 2","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Twin pack of daily body lotion for dry skin; check current formula and bottle size.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Family-sized daily body care","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"Compare the price per 100ml against a single bottle.","affiliateUrl":"https://link.amazon/B02yYPEVS","image":"https://m.media-amazon.com/images/I/41Mhjes1xmL.jpg"},
+  {"asin":"B0CL43S318","brand":"Parachute Advansed","title":"Deep Nourish Coconut Milk Body Lotion, 400ml × 2","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Coconut-milk body lotion listed as two 400ml bottles for dry skin.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Daily winter body care","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"A twin pack may be useful for regular use; compare total quantity and price.","affiliateUrl":"https://link.amazon/B003AnHgi","image":"https://www.dealsspy.in/image/deal/parachute-advansed-deep-nourish-bodylotion-po2-l-I50xChx.webp"},
+  {"asin":"B0H99LJM4X","brand":"NIVEA","title":"Moisture Hydration Nourishing Body Lotion","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Nourishing moisturiser listing supplied for comparison; exact variant, volume and ingredients have not been independently confirmed.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Comparing NIVEA moisturisers","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"Compare the label and price with the 600ml Nourishing Body Milk before ordering.","affiliateUrl":"https://link.amazon/B09djhJtg"},
+  {"asin":"B07VV5R3FB","brand":"BoroPlus","title":"Doodh Kesar Body Lotion, 400ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Milk cream, almond and saffron body lotion listed for normal to dry skin.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Everyday body moisturising","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"A single-bottle alternative if you prefer to try a lotion before buying a multipack.","affiliateUrl":"https://link.amazon/B0cF2NgVE","image":"https://m.media-amazon.com/images/I/31aEn7iGyKL.jpg"},
+
   {
     asin: "B08M4QF7V9",
     brand: "Vaseline",
@@ -639,7 +644,7 @@ export const products: Product[] = [
     title: "Nourishing Body Milk 600ml with Hyaluronic Acid",
     category: "Personal Care",
     concerns: ["Dry Skin"],
-    price: 400,
+    price: null,
     mrp: null,
     description:
       "Body lotion listed in a 600ml bottle; confirm the variant and ingredients on Amazon.",
@@ -649,6 +654,7 @@ export const products: Product[] = [
     whyConsider: "A larger body-milk format may suit shoppers who moisturise frequently.",
     image: img("31g-kdcdSeL"),
     trending: true,
+    affiliateUrl: "https://link.amazon/B02S2GTfA",
   },
   {
     asin: "B0H6MC7DGG",

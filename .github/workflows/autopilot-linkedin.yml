@@ -9,6 +9,7 @@ on:
     - cron: '43 12 * * *'
     - cron: '23 6 * * *'
     - cron: '23 15 * * *'
+    - cron: '17 5,7,8,13,14,16 * * *'
 permissions:
   contents: write
 concurrency:
@@ -32,8 +33,8 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'am'
-          RECOVERY_DATE: '2026-12-11'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python - <<'PY'
@@ -45,7 +46,9 @@ jobs:
               event=os.getenv('PUBLISH_EVENT')
               cron=os.getenv('PUBLISH_CRON')
               if event=='schedule':
-                  suffix='am' if cron in ["17 4 * * *","23 6 * * *"] else 'pm' if cron in ["43 12 * * *","23 15 * * *"] else ''
+                  # Choose only a currently due slot using IST, not a possibly mismatched cron label.
+                  minute=now.hour*60+now.minute
+                  suffix='pm' if minute>=1093 else 'am' if minute>=587 else ''
               else:
                   suffix=os.getenv('RECOVERY_SLOT','')
               if suffix not in ('am','pm') or (event!='schedule' and os.getenv('RECOVERY_DATE')!=str(day)):

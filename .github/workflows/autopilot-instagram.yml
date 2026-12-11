@@ -9,6 +9,7 @@ on:
     - cron: '30 14 * * *'
     - cron: '12 7 * * *'
     - cron: '12 16 * * *'
+    - cron: '30 6,8,9,15,17 * * *'
 permissions:
   contents: write
 concurrency:
@@ -28,8 +29,8 @@ jobs:
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'am'
-          RECOVERY_DATE: '2026-12-11'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -41,7 +42,9 @@ jobs:
           event=os.getenv('PUBLISH_EVENT')
           cron=os.getenv('PUBLISH_CRON')
           if event=='schedule':
-              suffix='am' if cron in ["30 5 * * *","12 7 * * *"] else 'pm' if cron in ["30 14 * * *","12 16 * * *"] else ''
+              # Choose only a currently due slot using IST, not a possibly mismatched cron label.
+              minute=now.hour*60+now.minute
+              suffix='pm' if minute>=1200 else 'am' if minute>=660 else ''
           else:
               suffix=os.getenv('RECOVERY_SLOT','')
           if suffix not in ('am','pm') or (event!='schedule' and os.getenv('RECOVERY_DATE')!=str(day)):

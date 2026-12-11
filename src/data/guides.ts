@@ -8,6 +8,73 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "best-body-lotions-for-dry-skin-in-winter-india",
+  "title": "5 Best Body Lotions for Dry Skin in Winter in India (2026): A Buying Guide",
+  "excerpt": "Dry, rough or tight skin in winter? Compare five body lotions from NIVEA, Vaseline, Parachute Advansed and BoroPlus, with practical buying tips for Indian winters.",
+  "kind": "beauty",
+  "updated": "2026-12-11",
+  "readTime": "6 min read",
+  "productAsins": [
+    "B07VKM2HR5",
+    "B0CBKLKPSV",
+    "B0CL43S318",
+    "B0H99LJM4X",
+    "B07VV5R3FB"
+  ],
+  "related": [
+    "dry-skin-simple-moisturising-routine",
+    "simple-skincare-routine-under-1000",
+    "dry-lips-everyday-care"
+  ],
+  "sources": [
+    {
+      "title": "American Academy of Dermatology: Dermatologists' top tips for relieving dry skin",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "Does your skin feel tight after a morning shower, or do your elbows and legs become rough when the temperature drops? Cold weather, low humidity, indoor heating and hot showers can make dry skin more noticeable, especially during northern Indian winters. You do not need an expensive routine to start: a gentle cleanser, a suitable body moisturiser and regular application are a practical foundation. This guide compares five shopping options by everyday needs, pack format and things to check before ordering. These are editorial selections, not products personally tested or ranked by sales."
+    },
+    {
+      "heading": "How to choose the best body lotion for winter",
+      "body": "Start with your skin rather than the brand. A lotion is convenient for large areas, but a thick fragrance-free cream or ointment may work better if your skin is very dry. Look for moisturising ingredients such as glycerin and emollients, and check the full ingredient list if you are sensitive to fragrances or botanical extracts. Consider texture, bottle size and how often you will actually use it. If a product is new to you, buying one smaller bottle can be more sensible than stocking up."
+    },
+    {
+      "heading": "1. NIVEA Nourishing Body Milk 600ml",
+      "body": "Consider this body milk if your arms and legs regularly feel dry and you prefer a larger bottle. The 600ml listing identifies hyaluronic acid and almond oil; check the current label because formulations and packaging may change. A larger bottle makes sense for regular use, but it may not suit someone who prefers a lighter feel or is sensitive to fragrance. Compare the current cost per 100ml before choosing. The matching Amazon button appears in the product cards below."
+    },
+    {
+      "heading": "2. Vaseline Intensive Care Deep Moisture Body Lotion",
+      "body": "This listing is a pack of two 600ml bottles rather than a single bottle. It is an option for households that use body lotion frequently. The listing describes glycerin and Vaseline Jelly; check the label for the current formula. The total purchase price may be higher than a single bottle, so compare unit cost and do not assume that a twin pack is automatically cheaper. If you have not used the formula before, consider trying a single bottle first."
+    },
+    {
+      "heading": "3. Parachute Advansed Deep Nourish Coconut Milk Body Lotion",
+      "body": "This option is listed as two 400ml bottles and is marketed for dry skin. It is worth comparing if you enjoy a coconut-themed body care routine and use lotion daily. Check the ingredients, fragrance and total quantity before buying. A multipack may be convenient for two family members or for keeping one bottle at home and another elsewhere, but choose it only if you know you tolerate the formula."
+    },
+    {
+      "heading": "4. NIVEA Moisture Hydration Nourishing Body Lotion",
+      "body": "This second NIVEA listing gives shoppers another nourishing moisturiser option to compare. Its exact variant, pack size and formula could not be independently verified, so check the product page and label before ordering. Do not assume it is the cocoa variant or identical to the 600ml body milk above. If both listings turn out to contain the same formulation, choose one based on quantity, ingredients and total delivered cost rather than buying both."
+    },
+    {
+      "heading": "5. BoroPlus Doodh Kesar Body Lotion 400ml",
+      "body": "This single 400ml bottle is an alternative for shoppers who prefer to buy one bottle instead of a multipack. Listing information identifies milk cream, almond and saffron ingredients. If you have sensitive skin or known ingredient allergies, check the label carefully and consider a fragrance-free option instead. Compare the price per 100ml with the other lotions rather than relying on advertised percentage discounts."
+    },
+    {
+      "heading": "Can you buy a good winter body lotion under ₹500?",
+      "body": "A ₹500 budget is a useful starting point, but prices and delivery charges change. Check each selected bottle or pack on Amazon before ordering. For a fair comparison, divide the final price by the total millilitres and multiply by 100. A small bottle may cost less upfront, while a larger bottle may offer better value per 100ml. We do not claim that all five products are currently under ₹500."
+    },
+    {
+      "heading": "Simple winter body care routine",
+      "body": "Use lukewarm rather than very hot water, keep showers short, pat skin gently with a towel and apply moisturiser while skin is still slightly damp. Pay attention to dry areas such as elbows, knees, hands and lower legs. Reapply as needed. Body lotion is intended for body skin; use a separate suitable face moisturiser if needed. If dryness persists, becomes painful, bleeds or is accompanied by a rash, seek advice from a dermatologist."
+    },
+    {
+      "heading": "Which body lotion should you choose?",
+      "body": "For a larger single bottle, start by comparing the NIVEA 600ml option. For household use, compare the Vaseline and Parachute twin packs. For a single 400ml format, compare BoroPlus. If your skin is particularly sensitive, prioritise a fragrance-free product you tolerate over any of these branded options. Read the latest listing details and customer feedback before buying. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
+    }
+  ]
+},
+{
   "slug": "winter-office-outfits-for-women-india",
   "title": "Winter Office Wear for Women in India: 5 Stylish Outfit Ideas for 2026",
   "excerpt": "Wondering what to wear to the office in winter? Discover five practical winter workwear outfits for women, with cardigan, coat and jacket shopping links, styling tips and buying advice.",

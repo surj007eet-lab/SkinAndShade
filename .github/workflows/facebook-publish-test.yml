@@ -7,6 +7,7 @@ on:
   schedule:
     - cron: '0 13 * * *'
     - cron: '18 15 * * *'
+    - cron: '19 14,16,17 * * *'
 permissions:
   contents: write
 concurrency:
@@ -15,13 +16,15 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Verify Page and publish daily guide
+      - run: pip install requests Pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Verify Page and publish daily Reel
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
@@ -41,8 +44,7 @@ jobs:
               raise SystemExit(0)
           # Schedule and routine code edits must not consume a future slot.
           # The dated, one-time recovery below is explicitly authorized by the Page owner.
-          recovery=os.getenv('PUBLISH_EVENT')=='push' and day=='2026-12-10'
-          if not recovery and (now.hour*60+now.minute<1110):
+          if now.hour*60+now.minute<1110:
               print('Before daily 18:30 IST window; no publication')
               raise SystemExit(0)
           page = os.environ['PAGE_ID']
@@ -59,15 +61,24 @@ jobs:
                   raise SystemExit('Meta API error: code %s, subcode %s' % (err.get('code'), err.get('error_subcode')))
           identity = call('me?fields=id,name')
           assert identity.get('id') == page, 'Token is not for the intended Page'
+          import requests
+          from automation.social_creative import topic
+          from automation.social_reel import render_reel
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
           used=[v.get('slug') for v in history.values()]
           choices=sorted(dict(entries).items(),key=lambda item:used.count(item[0]))
-          if not choices: raise SystemExit('No guide; skipping')
-          slug,title=choices[0]
-          url='https://skinandshade.shop/guides/'+slug
+          for slug,title in choices:
+              try: topic(title)
+              except ValueError: continue
+              url='https://skinandshade.shop/guides/'+slug
+              response=requests.get(url,timeout=20)
+              if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
+          else: raise SystemExit('No live guide with relevant editorial photos')
+          video=pathlib.Path('/tmp/facebook-reel.mp4')
+          sources=render_reel(title,video,'facebook',slot)
           def save(status,post_id=''):
-              history[slot]={'slug':slug,'title':title,'status':status,'post_id':post_id,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+              history[slot]={'slug':slug,'title':title,'status':status,'post_id':post_id,'format':'reel','photo_sources':sources,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
@@ -79,9 +90,28 @@ jobs:
                   if subprocess.run(['git','push']).returncode==0: break
                   time.sleep(2+attempt*3)
               else: raise SystemExit('State push failed; inspect before republishing')
-          save('attempted')
-          result=call(page+'/feed',{'message':title+'\n\nExplore practical shopping tips at skinandshade.shop.\nOur website contains affiliate links. #SkinAndShade #ShoppingGuide','link':url})
-          assert result.get('id'), 'No post ID returned'
-          print('Facebook post published:',result['id'])
-          save('published',result['id'])
+          start=call(page+'/video_reels',{'upload_phase':'start'})
+          video_id=str(start['video_id'])
+          upload_url=start['upload_url']
+          target=urllib.parse.urlparse(upload_url)
+          if not video_id.isdigit() or target.scheme!='https' or target.netloc!='rupload.facebook.com' or not target.path.startswith('/video-upload/'):
+              raise SystemExit('Unexpected Facebook upload destination')
+          with video.open('rb') as stream:
+              transfer=requests.post(upload_url,headers={'Authorization':'OAuth '+token,'offset':'0','file_size':str(video.stat().st_size),'Content-Type':'application/octet-stream'},data=stream,timeout=120,allow_redirects=False)
+          if not transfer.ok or not transfer.json().get('success'):
+              raise SystemExit('Facebook Reel transfer HTTP '+str(transfer.status_code))
+          save('attempted',video_id)
+          result=call(page+'/video_reels',{'upload_phase':'finish','video_id':video_id,'video_state':'PUBLISHED','title':title,'description':title+'\n\nRead the guide: '+url+'?utm_source=facebook&utm_medium=organic_social&utm_campaign=reels\nEditorial inspiration. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'})
+          if not result.get('success'): raise SystemExit('Facebook finish not confirmed; inspect video ID')
+          for i in range(30):
+              status=call(video_id+'?fields=status').get('status',{})
+              phase=status.get('publishing_phase',{})
+              if phase.get('status')=='complete' and phase.get('publish_status')=='published':
+                  save('published',video_id)
+                  print('Facebook Reel published:',video_id)
+                  break
+              if status.get('video_status')=='error' or phase.get('status')=='error':
+                  raise SystemExit('Facebook Reel processing failed; inspect video ID')
+              time.sleep(10)
+          else: raise SystemExit('Facebook Reel accepted but publication not verified; inspect video ID')
           PY

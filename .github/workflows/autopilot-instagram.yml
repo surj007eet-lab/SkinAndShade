@@ -29,8 +29,8 @@ jobs:
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: ''
-          RECOVERY_DATE: ''
+          RECOVERY_SLOT: 'am'
+          RECOVERY_DATE: '2026-12-12'
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |

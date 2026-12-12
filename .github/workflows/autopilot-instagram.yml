@@ -18,19 +18,20 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
       - run: pip install requests Pillow
-      - name: Publish Instagram photo
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Publish Instagram Reel
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'am'
-          RECOVERY_DATE: '2026-12-12'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -63,7 +64,8 @@ jobs:
           account=os.environ['INSTAGRAM_ACCOUNT_ID']
           headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
           source=pathlib.Path('src/data/guides.ts').read_text()
-          from automation.social_creative import render, topic
+          from automation.social_creative import topic
+          from automation.social_reel import render_reel
           entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
           recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
           today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
@@ -76,27 +78,9 @@ jobs:
               response=requests.get(url,timeout=20)
               if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
           else: raise SystemExit('No distinct live article with a relevant editorial photo')
-          graphic=pathlib.Path('automation/creatives')/(slot+'.jpg')
-          graphic.parent.mkdir(parents=True,exist_ok=True)
-          asset=render(title,graphic,'instagram')
-          image='https://www.pexels.com/photo/'+asset+'/'
-          subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
-          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
-          subprocess.run(['git','add',str(graphic)],check=True)
-          if subprocess.run(['git','diff','--cached','--quiet']).returncode!=0:
-              subprocess.run(['git','commit','-m','Prepare Instagram creative '+slot],check=True)
-          for attempt in range(6):
-              subprocess.run(['git','pull','--rebase'],check=True)
-              if subprocess.run(['git','push']).returncode==0: break
-              time.sleep(2+attempt*3)
-          else: raise RuntimeError('State push failed after retry; inspect before republishing')
-          revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-          graphic_url='https://raw.githubusercontent.com/surj007eet-lab/SkinAndShade/'+revision+'/'+str(graphic)
-          for i in range(6):
-              response=requests.get(graphic_url,timeout=15)
-              if response.ok and response.content==graphic.read_bytes(): break
-              time.sleep(5)
-          else: raise SystemExit('Generated graphic not publicly accessible; no plain photo fallback')
+          graphic=pathlib.Path('/tmp/instagram-reel.mp4')
+          sources=render_reel(title,graphic,'instagram',slot)
+          image=sources[0]
           caption=title+'\n\n'+tip+'. Explore the full guide at skinandshade.shop — check the link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'
           if slug=='best-body-lotions-for-dry-skin-in-winter-india':
               caption='Dry winter skin? Start by comparing NIVEA Nourishing Body Milk 600ml with four other body lotions. Check ingredients, texture and cost per 100ml before buying. Explore the complete guide at skinandshade.shop — link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #WinterSkincare #BodyLotion'
@@ -110,7 +94,7 @@ jobs:
                   raise SystemExit(1)
               return r.json()
           def save(status,media_id='',permalink=''):
-              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
@@ -122,8 +106,19 @@ jobs:
                   if subprocess.run(['git','push']).returncode==0: break
                   time.sleep(2+attempt*3)
               else: raise RuntimeError('State push failed after retry; inspect before republishing')
-          container=call('POST',account+'/media',data={'image_url':graphic_url,'caption':caption})['id']
-          for i in range(18):
+          upload=call('POST',account+'/media',data={'media_type':'REELS','upload_type':'resumable','caption':caption,'share_to_feed':'true'})
+          container=upload['id']
+          upload_url=upload['uri']
+          from urllib.parse import urlparse
+          target=urlparse(upload_url)
+          if target.scheme!='https' or target.netloc!='rupload.facebook.com' or not target.path.startswith('/ig-api-upload/'):
+              raise SystemExit('Unexpected Instagram upload destination')
+          with graphic.open('rb') as stream:
+              transfer=requests.post(upload_url,headers={'Authorization':'OAuth '+os.environ['INSTAGRAM_ACCESS_TOKEN'],'offset':'0','file_size':str(graphic.stat().st_size),'Content-Type':'application/octet-stream'},data=stream,timeout=120,allow_redirects=False)
+          if not transfer.ok or not transfer.json().get('success'):
+              raise SystemExit('Instagram Reel transfer HTTP '+str(transfer.status_code))
+          print('Instagram Reel video uploaded')
+          for i in range(30):
               status=call('GET',container,params={'fields':'status_code'}).get('status_code')
               if status=='FINISHED': break
               if status in ('ERROR','EXPIRED'): raise SystemExit('Media container '+status)
@@ -139,5 +134,5 @@ jobs:
                   save('published',media,response.json()['permalink'])
           except Exception:
               print('Permalink retrieval unavailable; publication ID recorded')
-          print('Instagram publication successful')
+          print('Instagram publication successful (Reel)')
           PY

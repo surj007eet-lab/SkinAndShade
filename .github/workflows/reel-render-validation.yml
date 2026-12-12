@@ -1,0 +1,38 @@
+name: Reel render validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/reel-render-validation.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests Pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - name: Compile production publishing scripts and render sample
+        run: |
+          python - <<'PY'
+          import pathlib,re,textwrap
+          from automation.social_reel import render_reel
+          for name in ('autopilot-instagram.yml','facebook-publish-test.yml'):
+              source=(pathlib.Path('.github/workflows')/name).read_text()
+              script=re.search(r"python3? - <<'PY'\n(.*?)\n          PY",source,re.S)
+              assert script, name
+              compile(textwrap.dedent(script.group(1)),name,'exec')
+              print('Production script syntax verified:',name)
+          render_reel('5 Best Body Lotions for Dry Skin in Winter in India (2026): A Buying Guide','preview/reel.mp4','instagram','validation')
+          print('Render-only test completed; no publication.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-preview
+          path: preview/reel.mp4
+          retention-days: 7

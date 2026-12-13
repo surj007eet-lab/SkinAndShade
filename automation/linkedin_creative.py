@@ -8,6 +8,7 @@ from automation.social_creative import topic
 # Each entry is grounded in the corresponding published guide. No claimed testing,
 # current prices, discounts or guaranteed results. Unknown articles fail closed.
 COPY = {
+'best-thermal-wear-for-women-india': ('Cold commute? Warm office?', 'Start with the right thermal layer.', 'Compare six thermal options from Bodycare, Boldfit, Jockey, Lux Cottswool, Symbol and Celary. Choose sleeve length and coverage for your daily routine.', 'Compare 6 thermal options', 'ThermalWear WinterFashion IndiaShopping'),
 'best-body-lotions-for-dry-skin-in-winter-india': ('Buying NIVEA this winter?', 'Compare 5 body lotions first.', 'NIVEA, Vaseline, Parachute and BoroPlus: compare texture, ingredients and cost per 100 ml.', 'See the 5 lotion comparisons', 'WinterSkincare BodyLotion'),
 'winter-office-outfits-for-women-india': ('Freezing commute. Warm office?', '5 outfits that solve the layering dilemma', 'A removable cardigan or coat can make changing temperatures easier. Explore five workwear combinations and what to check before buying.', 'Explore 5 office looks', 'OfficeWear WinterFashion'),
 'best-winter-jackets-for-women-india': ('Puffer, fleece or long coat?', '8 winter picks to compare', 'A stylish jacket is not necessarily warm enough for your commute. Compare lining, fit and everyday use before choosing.', 'Compare the 8 picks', 'WinterJackets WomenFashion'),

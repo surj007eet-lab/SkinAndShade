@@ -188,20 +188,21 @@ export const guides: Guide[] = [
 },
 {
   "slug": "winter-office-outfits-for-women-india",
-  "title": "Winter Office Wear for Women in India: 5 Stylish Outfit Ideas for 2026",
-  "excerpt": "Wondering what to wear to the office in winter? Discover five practical winter workwear outfits for women, with cardigan, coat and jacket shopping links, styling tips and buying advice.",
+  "title": "Winter Office Wear for Women in India (2026): 5 Stylish Outfit Ideas & Shopping Guide",
+  "excerpt": "Dress for chilly commutes and warm offices with five practical outfit ideas, plus eight new workwear finds: cardigans, blazers, smart-casual tops and winter clothing.",
   "kind": "fashion",
-  "updated": "2026-12-07",
-  "readTime": "6 min read",
+  "updated": "2026-12-13",
+  "readTime": "9 min read",
   "productAsins": [],
   "related": [
     "winter-layering-without-bulk",
-    "best-winter-jackets-for-women-india"
+    "best-winter-jackets-for-women-india",
+    "best-thermal-wear-for-women-india"
   ],
   "sources": [],
   "blocks": [
     {
-      "body": "Cold mornings, crowded commutes and warm office interiors can make winter dressing frustrating. You want to look professional without carrying a wardrobe of heavy clothes. The solution is to build a few repeatable outfits around removable layers. Here are five winter office wear ideas for women in India, with shopping options from our existing catalogue. "
+      "body": "Cold mornings and warmer offices make winter dressing tricky. Build a few repeatable outfits around removable layers, and choose the right pieces for your dress code. Explore five practical outfit ideas for Indian workplaces and eight additional shopping finds for winter office wear."
     },
     {
       "heading": "1. A structured coat with formal trousers",
@@ -222,6 +223,42 @@ export const guides: Guide[] = [
     {
       "heading": "5. A belted trench with Indian or western workwear",
       "body": "A beige longline trench can bring structure to a simple kurta and straight pants or a monochrome shirt-and-trouser outfit. Tie the belt loosely or leave the coat open indoors when appropriate. Pair it with closed flats or ankle boots and a compact bag. A trench is not automatically insulated: check its lining and fabric, and add a thin thermal or knit underneath when the weather requires it. Choose a length that lets you climb stairs and sit comfortably."
+    },
+    {
+      "heading": "8 additional winter office wear finds to compare",
+      "body": "Choose a cardigan for chilly desks, a structured blazer for meetings, and coordinated winter clothing for easier everyday dressing. A sweatshirt suits relaxed dress codes rather than formal meetings. These additional options complement the five outfit ideas above."
+    },
+    {
+      "heading": "Ladywillington — Rainbow Cardigan with Pockets",
+      "body": "A colourful cardigan for layering over understated shirts or kurtas. Pair with neutral trousers for a smart-casual office; check knit composition, length and pocket details."
+    },
+    {
+      "heading": "ROCKSY — Yellow Smart Casual Formal Blazer",
+      "body": "Regular-fit yellow blazer for smart-casual or formal styling. Keep the remaining outfit neutral; check shoulder fit over a thin knit."
+    },
+    {
+      "heading": "FYLTR — Contrast-Collared Sweatshirt",
+      "body": "Contrast-collared sweatshirt for a layered smart-casual look. Pair with straight trousers on relaxed workdays; check sleeve fit, fabric and dress code."
+    },
+    {
+      "heading": "GREENVERSE — Printed Winter Co-ord Set",
+      "body": "Printed winter outfit in a coordinated ethnic style. Wear with closed shoes and a simple bag; check included garments and fabric composition."
+    },
+    {
+      "heading": "TrendArco — Tailored Business Blazer",
+      "body": "Tailored blazer option for professional outfits and meetings. Style with a shirt and trousers; check pocket construction, lining and measurements."
+    },
+    {
+      "heading": "Symbol Premium — Beige Blazer",
+      "body": "Beige blazer that coordinates with dark trousers and neutral shirts. Check shoulder room, closure and lining; layer a thermal underneath if needed."
+    },
+    {
+      "heading": "Kvetoo — Daffodil Winter Wear",
+      "body": "Kvetoo winter clothing option in the Daffodil range. Check the exact garment type, length, fit and fabric on the listing before choosing an office outfit."
+    },
+    {
+      "heading": "Pivl — Full Sleeve Cardigan Sweater",
+      "body": "Button-front cardigan with full sleeves, based on the supplied product description. Layer over a shirt or kurta; check neckline, size and care instructions."
     },
     {
       "heading": "How to build a winter workwear capsule on a budget",
@@ -279,6 +316,62 @@ export const guides: Guide[] = [
       "check": "Confirm size, fabric, lining, current price and returns.",
       "url": "https://link.amazon/B08NCMJhp",
       "image": "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg"
+    },
+    {
+      "name": "Ladywillington Women's Rainbow Cardigan with Pockets",
+      "benefit": "A colourful cardigan for layering over understated shirts or kurtas. Pair with neutral trousers for a smart-casual office; check knit composition, length and pocket details.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B05KPxCnv",
+      "image": "https://m.media-amazon.com/images/I/616p5bHWIcL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "ROCKSY Women's Yellow Smart Casual Formal Blazer",
+      "benefit": "Regular-fit yellow blazer for smart-casual or formal styling. Keep the remaining outfit neutral; check shoulder fit over a thin knit.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B07pPNByz",
+      "image": "https://m.media-amazon.com/images/I/61vsEskgFkL._AC_AIweblab1392912,T3_FMavif_SF979.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "FYLTR Women's Contrast-Collared Sweatshirt",
+      "benefit": "Contrast-collared sweatshirt for a layered smart-casual look. Pair with straight trousers on relaxed workdays; check sleeve fit, fabric and dress code.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B0fXORzfr",
+      "image": "https://m.media-amazon.com/images/I/81LRWfjV7lL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "GREENVERSE Women's Printed Winter Co-ord Set",
+      "benefit": "Printed winter outfit in a coordinated ethnic style. Wear with closed shoes and a simple bag; check included garments and fabric composition.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B0ir3mucT",
+      "image": "https://m.media-amazon.com/images/I/51uoMEY2w+L._AC_AIweblab1392912,T3_FMavif_SF799.5,1200.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "TrendArco Women's Tailored Business Blazer",
+      "benefit": "Tailored blazer option for professional outfits and meetings. Style with a shirt and trousers; check pocket construction, lining and measurements.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B0gN9g35T",
+      "image": "https://m.media-amazon.com/images/I/51nWNVlu2uL._AC_AIweblab1392912,T3_FMavif_SF879.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Symbol Premium Women's Beige Blazer",
+      "benefit": "Beige blazer that coordinates with dark trousers and neutral shirts. Check shoulder room, closure and lining; layer a thermal underneath if needed.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B0buaKb2P",
+      "image": "https://m.media-amazon.com/images/I/71ZgEBi6R5L._AC_AIweblab1392912,T3_FMavif_SF1014.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Kvetoo Daffodil Winter Wear",
+      "benefit": "Kvetoo winter clothing option in the Daffodil range. Check the exact garment type, length, fit and fabric on the listing before choosing an office outfit.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B0guPjqrp",
+      "image": "https://m.media-amazon.com/images/I/A1hK+kya5PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Pivl Women's Full Sleeve Cardigan Sweater",
+      "benefit": "Button-front cardigan with full sleeves, based on the supplied product description. Layer over a shirt or kurta; check neckline, size and care instructions.",
+      "check": "Compare the exact product specifications, size chart, current price and returns on Amazon.",
+      "url": "https://link.amazon/B0gZcuKS0",
+      "image": "https://m.media-amazon.com/images/I/91PrOBdzQEL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
     }
   ]
 },

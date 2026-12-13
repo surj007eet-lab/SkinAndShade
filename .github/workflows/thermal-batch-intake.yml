@@ -1,0 +1,55 @@
+name: Thermal batch intake
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/thermal-batch-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth requests
+      - name: Retrieve only owner-approved thermal product links
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+        run: |
+          python - <<'PY'
+          import os,json,re
+          from urllib.parse import urlparse,unquote
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+          try:
+              c=service_account.Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']),scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
+              s=AuthorizedSession(c)
+              r=s.get('https://sheets.googleapis.com/v4/spreadsheets/'+os.environ['GOOGLE_SHEET_ID']+'/values/Products!A1:K',timeout=25)
+              if not r.ok: raise RuntimeError('Sheets request failed')
+              rows=r.json().get('values',[])
+              if not rows or rows[0][:11]!=['ASIN','Product Name','Brand','Category','Subcategory','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']: raise RuntimeError('Header mismatch')
+              selected=[]
+              for row in rows[1:]:
+                  a,b,c,d,e,f,g,h,i,j,k=(row+['']*11)[:11]
+                  if str(i).strip().lower() not in ('','pending'): continue
+                  if not re.search(r'thermal|cottswool|innerwear|heat.?max|long.?john',unquote(' '.join(map(str,[a,b,d,e]))),re.I): continue
+                  match=re.search(r'/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?#]|$)',str(a),re.I)
+                  asin=match.group(1).upper() if match else str(a).upper().strip()
+                  if not re.fullmatch('[A-Z0-9]{10}',asin): continue
+                  aff=urlparse(str(f)); img=urlparse(str(g))
+                  if aff.scheme!='https' or aff.hostname not in ('amazon.in','www.amazon.in','link.amazon','amzn.in','amzn.to'): continue
+                  if img.scheme!='https' or img.hostname not in ('m.media-amazon.com','images-na.ssl-images-amazon.com','images-eu.ssl-images-amazon.com'): continue
+                  if any(p['asin']==asin for p in selected): continue
+                  selected.append({'asin':asin,'product_url':'https://www.amazon.in/dp/'+asin,'name_hint':unquote(urlparse(str(a)).path.split('/dp/')[0].strip('/')).replace('-',' ')[:220] if match else '', 'affiliate':str(f),'image':str(g)})
+              print('Matching complete distinct thermal rows:',len(selected))
+              if len(selected)!=6: raise RuntimeError('Expected precisely six thermal rows; no product links emitted')
+              # Only these six owner-approved public product links are exported, not the sheet or credentials.
+              for p in selected: print('THERMAL_PRODUCT '+json.dumps(p,ensure_ascii=True))
+          except Exception as e:
+              print('Intake stopped:',type(e).__name__)
+              raise SystemExit(1)
+          PY

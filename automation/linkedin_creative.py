@@ -41,7 +41,11 @@ def caption_for(slug, url, slot):
 
 def render_linkedin(slug,title,path,slot):
     first,second,value,cta,tags=copy_for(slug)
-    ids,label,_,_=topic(title)
+    try:
+        ids,label,_,_=topic(title)
+    except ValueError:
+        if slug not in ('what-to-wear-to-a-job-interview','choosing-fabrics-for-indian-summers','building-a-versatile-everyday-wardrobe'): raise
+        ids,label=[7222947,18512526,10815475] if 'interview' in slug else [28917076,8989483,8368060,14271734], 'STYLE GUIDE'
     # Prefer beauty imagery over winter clothing for skincare titles.
     if 'skin' in slug and 'winter' in slug and 'body-lotions' not in slug:
         ids=[8101520,6167442,8102135,8015466,7691110,6167446]
@@ -66,7 +70,7 @@ def render_linkedin(slug,title,path,slot):
         return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',n)
     def wrapped(t,rect,size,color,bold=True):
         x,y,w,h=rect
-        while size>=27:
+        while size>=20:
             f=font(size,bold); lines=[]; line=''
             for word in t.split():
                 test=(line+' '+word).strip()

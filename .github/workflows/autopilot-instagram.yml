@@ -82,6 +82,16 @@ jobs:
           else: raise SystemExit('No distinct live article with a relevant editorial photo')
           graphic=pathlib.Path('/tmp/instagram-reel.mp4')
           sources=render_reel(title,graphic,'instagram',slot,slug=slug)
+          # Normalize the concatenated animation to a single Instagram-compatible encode.
+          normalized=graphic.with_name('instagram-compatible.mp4')
+          subprocess.run(['ffmpeg','-v','error','-y','-i',str(graphic),'-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','veryfast','-profile:v','high','-level:v','4.1','-pix_fmt','yuv420p','-r','30','-g','60','-keyint_min','60','-sc_threshold','0','-flags','+cgop','-crf','23','-maxrate','8M','-bufsize','16M','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-movflags','+faststart',str(normalized)],check=True)
+          graphic=normalized
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(graphic)],text=True))
+          v=next(s for s in probe['streams'] if s['codec_type']=='video')
+          a=next(s for s in probe['streams'] if s['codec_type']=='audio')
+          if (v['width'],v['height'],v['codec_name'],v['pix_fmt'],a['codec_name'])!=(1080,1920,'h264','yuv420p','aac') or not 19<=float(probe['format']['duration'])<=22 or graphic.stat().st_size>40_000_000:
+              raise SystemExit('Instagram normalized video validation failed')
+          print('Instagram normalized video:',v.get('profile'),v.get('level'),v.get('avg_frame_rate'),'bytes',graphic.stat().st_size)
           image=sources[0]
           hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
           caption=hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+' — skinandshade.shop (link in bio).\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #'+tags.replace(' ',' #')
@@ -116,8 +126,23 @@ jobs:
               raise SystemExit('Unexpected Instagram upload destination')
           with graphic.open('rb') as stream:
               transfer=requests.post(upload_url,headers={'Authorization':'OAuth '+os.environ['INSTAGRAM_ACCESS_TOKEN'],'offset':'0','file_size':str(graphic.stat().st_size),'Content-Type':'application/octet-stream'},data=stream,timeout=120,allow_redirects=False)
-          if not transfer.ok or not transfer.json().get('success'):
-              raise SystemExit('Instagram Reel transfer HTTP '+str(transfer.status_code))
+          try:
+              payload=transfer.json()
+          except ValueError:
+              payload={}
+          if not transfer.ok or not payload.get('success'):
+              err=payload.get('error',payload)
+              if not isinstance(err,dict): err={}
+              # Only log whitelisted diagnostic fields, never response headers or credentials.
+              print('Instagram upload diagnostic HTTP',transfer.status_code,'code',err.get('code'),'subcode',err.get('error_subcode'))
+              for key in ('message','error_user_msg','debug_info'):
+                  value=err.get(key)
+                  if isinstance(value,str):
+                      value=value.replace(os.environ['INSTAGRAM_ACCESS_TOKEN'],'[redacted]').replace(account,'[account]')
+                      value=re.sub(r'https?://\S+','[url]',value)
+                      value=re.sub(r'[A-Za-z0-9_\-]{32,}','[redacted]',value)
+                      print(key,repr(value[:400]))
+              raise SystemExit('Instagram Reel transfer rejected')
           print('Instagram Reel video uploaded')
           for i in range(30):
               status=call('GET',container,params={'fields':'status_code'}).get('status_code')

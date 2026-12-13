@@ -8,6 +8,118 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "best-thermal-wear-for-women-india",
+  "title": "6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",
+  "excerpt": "Cold mornings and chilly commutes? Compare six women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.",
+  "kind": "fashion",
+  "updated": "2026-12-13",
+  "readTime": "6 min read",
+  "productAsins": [],
+  "related": [
+    "winter-office-outfits-for-women-india",
+    "winter-layering-without-bulk",
+    "best-winter-jackets-for-women-india"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Getting ready for work or college on a chilly December morning can feel like a choice between staying warm and looking neat. A thermal base layer helps you build an outfit with fewer bulky pieces. The trick is to match sleeve length, coverage and fit to your routine. These six shopping options cover different needs, from everyday tops to a complete thermal set."
+    },
+    {
+      "heading": "How to choose thermal innerwear for Indian winters",
+      "body": "Think about your commute, indoor temperature and outer clothing. For Delhi and other northern cities, a full-sleeve base layer with a sweater and jacket can be useful on cold mornings. For mild winters or heated offices, a thinner layer may be enough. Check the fabric blend, size chart and neckline. A close fit should still allow you to move freely. A thermal is not a substitute for a wind-resistant outer layer."
+    },
+    {
+      "heading": "1. Bodycare Insider Women's Round Neck Full Sleeve Thermal Vest",
+      "body": "Full-sleeve quilted thermal vest with a round neck; useful under sweaters and closed-neck tops. For colder commutes, wear under a knit and wind-resistant outer layer. Check the current fabric composition, neckline and measurements."
+    },
+    {
+      "heading": "2. Boldfit Women's Cotton-Viscose Thermal Wear",
+      "body": "Thermal innerwear for everyday winter layering; confirm exact garment type and composition on the listing. Choose a close but comfortable fit under everyday clothes. Check the selected style, fabric and coverage before ordering."
+    },
+    {
+      "heading": "3. Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
+      "body": "Cotton-rich, low-neck thermal top in the 2503 style; three-quarter sleeves suit layering beneath many work outfits. Pair with a kurta or office shirt when you want less visible sleeve coverage. Check your bust measurement, sleeve length and colour."
+    },
+    {
+      "heading": "4. Lux Cottswool Women's Full Sleeve V-Neck Thermal Top",
+      "body": "Full-sleeve V-neck thermal upper, listed as a single top in a cotton-polyester blend. Layer under a sweater or V-neck knit; add separate bottoms if needed. This is a top, not a two-piece set; confirm size and material."
+    },
+    {
+      "heading": "5. Amazon Brand – Symbol Women's Slim Fit Three-Quarter Sleeve Thermal Top",
+      "body": "Snug-fit thermal top with three-quarter sleeves and side vents for layering. Consider for milder winter days beneath a shirt or light cardigan. Check size availability, neckline and room for movement."
+    },
+    {
+      "heading": "6. Celary Women's Full Sleeve Thermal Innerwear Set",
+      "body": "Cotton-blend base-layer set with full-sleeve top and bottoms. Use both pieces under trousers and a sweater for cold mornings. Confirm both pieces are included and compare waist and bust sizes."
+    },
+    {
+      "heading": "Thermal top or full thermal set: which should you buy?",
+      "body": "Choose a top if your upper body feels cold or you already own warm trousers. Choose a top-and-bottom set if your legs also need a base layer, especially for early morning commutes or outdoor travel. Three-quarter sleeves can be convenient under kurtas and shirts; full sleeves offer more arm coverage. Compare the exact contents, since a product described as thermal wear does not necessarily include bottoms."
+    },
+    {
+      "heading": "How to wear thermals under office clothes and kurtas",
+      "body": "Start with a low-neck thermal that stays hidden beneath the outer garment. Add a shirt or kurta and a removable cardigan or coat. For trousers, choose a base layer that does not bunch at the knees or waistband. Try sitting and walking before leaving home. Read our winter office outfit guide for more styling ideas."
+    },
+    {
+      "heading": "Can you find women's thermal wear under ₹1,000?",
+      "body": "Use ₹1,000 as a shopping budget rather than a guaranteed price. Compare the cost of a single upper against a complete set, including delivery. Size and colour can affect the price. Check current prices on Amazon using the product buttons below."
+    },
+    {
+      "heading": "How should you wash thermal innerwear?",
+      "body": "Follow the garment's care label, particularly for washing temperature, drying and ironing. Avoid stretching the fabric when wet and allow each piece to dry fully before storing it. Buying fewer well-fitting layers can be more practical than buying several unsuitable ones."
+    },
+    {
+      "heading": "Our final buying advice",
+      "body": "Compare Bodycare and Lux Cottswool for full-sleeve layering, Jockey and Symbol for three-quarter sleeve options, Boldfit for another everyday thermal choice, and Celary if you want a coordinated top and bottom. Match the garment to your local weather and wardrobe rather than relying on warmth slogans. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Bodycare Insider Women's Round Neck Full Sleeve Thermal Vest",
+      "benefit": "Full-sleeve quilted thermal vest with a round neck; useful under sweaters and closed-neck tops. For colder commutes, wear under a knit and wind-resistant outer layer.",
+      "check": "Check the current fabric composition, neckline and measurements.",
+      "url": "https://link.amazon/B0eox1rCR",
+      "image": "https://m.media-amazon.com/images/I/91+OnvZo09L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Boldfit Women's Cotton-Viscose Thermal Wear",
+      "benefit": "Thermal innerwear for everyday winter layering; confirm exact garment type and composition on the listing. Choose a close but comfortable fit under everyday clothes.",
+      "check": "Check the selected style, fabric and coverage before ordering.",
+      "url": "https://link.amazon/B0bEJyTfN",
+      "image": "https://m.media-amazon.com/images/I/71QlTUDIn4L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
+      "benefit": "Cotton-rich, low-neck thermal top in the 2503 style; three-quarter sleeves suit layering beneath many work outfits. Pair with a kurta or office shirt when you want less visible sleeve coverage.",
+      "check": "Check your bust measurement, sleeve length and colour.",
+      "url": "https://link.amazon/B0gRUmFny",
+      "image": "https://m.media-amazon.com/images/I/A1GgmyiNTXL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Lux Cottswool Women's Full Sleeve V-Neck Thermal Top",
+      "benefit": "Full-sleeve V-neck thermal upper, listed as a single top in a cotton-polyester blend. Layer under a sweater or V-neck knit; add separate bottoms if needed.",
+      "check": "This is a top, not a two-piece set; confirm size and material.",
+      "url": "https://link.amazon/B0erRvcxb",
+      "image": "https://m.media-amazon.com/images/I/81PB2fxKxQL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Amazon Brand – Symbol Women's Slim Fit Three-Quarter Sleeve Thermal Top",
+      "benefit": "Snug-fit thermal top with three-quarter sleeves and side vents for layering. Consider for milder winter days beneath a shirt or light cardigan.",
+      "check": "Check size availability, neckline and room for movement.",
+      "url": "https://link.amazon/B048G5jpk",
+      "image": "https://m.media-amazon.com/images/I/A13dOwJgejL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Celary Women's Full Sleeve Thermal Innerwear Set",
+      "benefit": "Cotton-blend base-layer set with full-sleeve top and bottoms. Use both pieces under trousers and a sweater for cold mornings.",
+      "check": "Confirm both pieces are included and compare waist and bust sizes.",
+      "url": "https://link.amazon/B09tPJYQO",
+      "image": "https://m.media-amazon.com/images/I/41MTwymZhFL._AC_AIweblab1392912,T3_FMavif_SF823.5,1201.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    }
+  ]
+},
+{
   "slug": "best-body-lotions-for-dry-skin-in-winter-india",
   "title": "5 Best Body Lotions for Dry Skin in Winter in India (2026): A Buying Guide",
   "excerpt": "Dry, rough or tight skin in winter? Compare five body lotions from NIVEA, Vaseline, Parachute Advansed and BoroPlus, with practical buying tips for Indian winters.",

@@ -70,7 +70,8 @@ jobs:
           entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
           recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
           today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
-          candidates=sorted(entries,key=lambda item:(0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1,recent.count(item[0]),item[0]))
+          office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
+          candidates=sorted(entries,key=lambda item:(0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2,recent.count(item[0]),item[0]))
           for slug,title in candidates:
               if slug in today: continue
               try: ids,label,headline,tip=topic(title)
@@ -94,7 +95,7 @@ jobs:
                   raise SystemExit(1)
               return r.json()
           def save(status,media_id='',permalink=''):
-              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+              history[slot]={'campaign_revision':('winter-office-2026-12-13' if slug=='winter-office-outfits-for-women-india' else ''),'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)

@@ -25,13 +25,13 @@ jobs:
           ref: main
           fetch-depth: 0
       - run: pip install requests Pillow
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Publish Instagram Reel
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'pm'
-          RECOVERY_DATE: '2026-12-12'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -65,7 +65,8 @@ jobs:
           headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
           source=pathlib.Path('src/data/guides.ts').read_text()
           from automation.social_creative import topic
-          from automation.social_reel import render_reel
+          from automation.social_reel import render_reel, CREATIVE_VERSION
+          from automation.linkedin_creative import COPY
           entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
           recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
           today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
@@ -79,11 +80,10 @@ jobs:
               if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
           else: raise SystemExit('No distinct live article with a relevant editorial photo')
           graphic=pathlib.Path('/tmp/instagram-reel.mp4')
-          sources=render_reel(title,graphic,'instagram',slot)
+          sources=render_reel(title,graphic,'instagram',slot,slug=slug)
           image=sources[0]
-          caption=title+'\n\n'+tip+'. Explore the full guide at skinandshade.shop — check the link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'
-          if slug=='best-body-lotions-for-dry-skin-in-winter-india':
-              caption='Dry winter skin? Start by comparing NIVEA Nourishing Body Milk 600ml with four other body lotions. Check ingredients, texture and cost per 100ml before buying. Explore the complete guide at skinandshade.shop — link in bio.\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #WinterSkincare #BodyLotion'
+          hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
+          caption=hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+' — skinandshade.shop (link in bio).\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #'+tags.replace(' ',' #')
           def call(method,path,**kwargs):
               r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
               if not r.ok:
@@ -94,7 +94,7 @@ jobs:
                   raise SystemExit(1)
               return r.json()
           def save(status,media_id='',permalink=''):
-              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+              history[slot]={'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)

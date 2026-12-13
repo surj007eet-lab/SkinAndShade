@@ -71,7 +71,7 @@ jobs:
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
           used=[v.get('slug') for v in history.values()]
-          choices=sorted(dict(entries).items(),key=lambda item:used.count(item[0]))
+          choices=sorted(dict(entries).items(),key=lambda item:(0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in used else 1,used.count(item[0])))
           for slug,title in choices:
               try: topic(title)
               except ValueError: continue

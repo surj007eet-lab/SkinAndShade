@@ -24,7 +24,7 @@ DETAIL = {
     'best-thermal-wear-for-women-india': ('Compare sleeve length', 'Top or complete set?', 'Compare 6 thermal options', 'Jockey, Lux, Bodycare & more'),
     'best-winter-jackets-for-women-india': ('Check lining & warmth', 'Leave room for layers', 'Compare 8 jacket ideas', 'Puffer, fleece, long coat & more'),
     '16-winter-jackets-coats-for-women': ('Check lining & warmth', 'Check fit over your sweater', 'Compare 16 winter styles', 'Puffer, quilted & trench coats'),
-    'winter-office-outfits-for-women-india': ('Choose removable layers', 'Check fit over your sweater', 'Explore 5 office outfits', 'Cardigans, coats & workwear'),
+    'winter-office-outfits-for-women-india': ('ROCKSY, TrendArco & Symbol blazers', 'Ladywillington & Pivl cardigans', '8 new workwear finds', 'FYLTR, GREENVERSE & Kvetoo'),
     'affordable-winter-outfits-for-women-in-india': ('Dress for your local winter', 'Choose versatile layers', 'Explore 8 outfit ideas', 'Sweaters, cardigans & co-ords'),
     'best-body-lotions-for-dry-skin-in-winter-india': ('Compare texture & ingredients', 'Check cost per 100 ml', 'Compare 5 body lotions', 'NIVEA, Vaseline & more'),
     'budget-serums-that-actually-work': ('Start with your skincare goal', 'Compare the actual formula', 'Compare serum options', 'Vitamin C or niacinamide?'),

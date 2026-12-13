@@ -1,0 +1,50 @@
+name: LinkedIn conversion creative validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linkedin-creative-validation.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests Pillow
+      - name: Validate copy coverage and render three previews
+        run: |
+          python - <<'PY'
+          import pathlib,re,textwrap
+          from automation.linkedin_creative import COPY,caption_for,render_linkedin
+          s=pathlib.Path('.github/workflows/autopilot-linkedin.yml').read_text()
+          script=re.search(r"python - <<'PY'\n(.*?)\n          PY",s,re.S)
+          compile(textwrap.dedent(script.group(1)),'linkedin-workflow','exec')
+          source=pathlib.Path('src/data/guides.ts').read_text()
+          sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
+          entries={}
+          for section in sections:
+              m=re.match(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"',section)
+              t=re.search(r'(?:"title"|\btitle)\s*:\s*"([^"\n]+)"',section)
+              if m and t: entries[m[1]]=t[1]
+          assert set(entries)<=set(COPY),set(entries)-set(COPY)
+          print('Article-specific hooks covered:',len(entries))
+          p=pathlib.Path('preview');p.mkdir()
+          for slug in ('dandruff-or-dry-scalp','best-body-lotions-for-dry-skin-in-winter-india','budget-serums-that-actually-work'):
+              url='https://skinandshade.shop/guides/'+slug
+              caption=caption_for(slug,url,'2026-12-13-preview')
+              assert 'utm_source=linkedin' in caption and 'Affiliate disclosure' in caption
+              (p/(slug+'.txt')).write_text(caption)
+              render_linkedin(slug,entries[slug],p/(slug+'.jpg'),'2026-12-13-preview')
+              print('Preview:',slug)
+          print('Preview only; no publication')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linkedin-conversion-previews
+          path: preview/
+          retention-days: 7

@@ -33,9 +33,8 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'pm'
-          RECOVERY_DATE: '2026-12-12'
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
         run: |
           python - <<'PY'
           import os, re, json, requests, datetime, pathlib, subprocess, time
@@ -64,7 +63,13 @@ jobs:
                   print('Already attempted today; skip to prevent duplicate')
                   return
               source=pathlib.Path('src/data/guides.ts').read_text()
-              entries=re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)
+              from automation.linkedin_creative import COPY, caption_for, render_linkedin
+              sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
+              entries=[]
+              for section in sections:
+                  match=re.match(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"',section)
+                  title_match=re.search(r'(?:"title"|\btitle)\s*:\s*"([^"\n]+)"',section)
+                  if match and title_match and match[1] in COPY: entries.append((match[1],title_match[1]))
               entries=list(dict(entries).items())
               if not entries: raise RuntimeError('No article entries found')
               used=[v.get('slug') for v in history.values()]
@@ -78,16 +83,10 @@ jobs:
               r=requests.get('https://api.linkedin.com/v2/userinfo',headers=headers,timeout=20)
               if not r.ok: raise RuntimeError('LinkedIn identity HTTP '+str(r.status_code))
               author='urn:li:person:'+r.json()['sub']
-              prompt='Write a concise useful LinkedIn caption for an Indian women fashion and beauty affiliate website article titled '+title+'. Use a practical hook, general advice, no invented claims, prices or URLs. Plain text, under 700 characters.'
-              if slug=='best-body-lotions-for-dry-skin-in-winter-india': prompt+=' Highlight NIVEA Nourishing Body Milk 600ml as the featured comparison option; no personal testing or performance claims.'
-              r=requests.post('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',headers={'x-goog-api-key':os.environ['GEMINI_API_KEY']},json={'contents':[{'parts':[{'text':prompt}]}],'generationConfig':{'maxOutputTokens':512}},timeout=60)
-              if not r.ok: raise RuntimeError('Gemini HTTP '+str(r.status_code))
-              candidate=r.json()['candidates'][0]
-              caption=' '.join(p.get('text','') for p in candidate['content']['parts'] if not p.get('thought')).strip()
-              if candidate.get('finishReason')!='STOP' or not caption or len(caption)>1500 or re.search(r'https?://',caption): raise RuntimeError('Caption validation failed')
-              caption+='\n\nRead the guide: '+url+'\n\nAffiliate disclosure: The website contains affiliate links.\n#SkinAndShade #ShoppingGuide'
+              caption=caption_for(slug,url,slot)
+              print('Quality hook:',COPY[slug][0],COPY[slug][1])
               def save(status,post_id=''):
-                  history[slot]={'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+                  history[slot]={'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'hook':COPY[slug][0]+' '+COPY[slug][1],'creative_version':'conversion-v2','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
                   state.parent.mkdir(exist_ok=True)
                   state.write_text(json.dumps(history,indent=2)+'\n')
                   subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
@@ -99,8 +98,7 @@ jobs:
                       if subprocess.run(['git','push']).returncode==0: break
                       time.sleep(2+attempt*3)
                   else: raise RuntimeError('State push failed after retry; inspect before republishing')
-              from automation.social_creative import render
-              photo_id=render(title,'/tmp/linkedin-creative.jpg','linkedin')
+              photo_id=render_linkedin(slug,title,'/tmp/linkedin-creative.jpg',slot)
               registration=requests.post('https://api.linkedin.com/v2/assets?action=registerUpload',headers={**headers,'X-Restli-Protocol-Version':'2.0.0'},json={'registerUploadRequest':{'recipes':['urn:li:digitalmediaRecipe:feedshare-image'],'owner':author,'serviceRelationships':[{'relationshipType':'OWNER','identifier':'urn:li:userGeneratedContent'}]}},timeout=30)
               if not registration.ok: raise RuntimeError('LinkedIn image registration HTTP '+str(registration.status_code))
               value=registration.json()['value']

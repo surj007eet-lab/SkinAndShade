@@ -12,6 +12,7 @@ const sections = [
 ] as const;
 
 const plannedGuides = [
+  {"title":"Winter Office Wear for Women in India (2026): 5 Stylish Outfit Ideas & Shopping Guide","detail":"Five practical office outfit ideas with cardigans, blazers and winter layering options.","slug":"winter-office-outfits-for-women-india"},
   {"title":"6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers","detail":"Cold mornings and chilly commutes? Compare six women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.","slug":"best-thermal-wear-for-women-india"},
   { title: "8 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks", detail: "Compare eight winter wear options for office, commuting and casual layering, with Amazon shopping links.", slug: "best-winter-jackets-for-women-india" },
   { title: "16 Stylish Winter Jackets & Coats for Women: Office, Party & Everyday Winter Fashion 2026", detail: "Explore 16 puffer jackets, quilted jackets, long coats, trench coats and denim jackets with individual Amazon shopping links.", slug: "16-winter-jackets-coats-for-women" },

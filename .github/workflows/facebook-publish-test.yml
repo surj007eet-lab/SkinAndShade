@@ -23,7 +23,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - run: pip install requests Pillow
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Verify Page and publish daily Reel
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
@@ -63,7 +63,8 @@ jobs:
           assert identity.get('id') == page, 'Token is not for the intended Page'
           import requests
           from automation.social_creative import topic
-          from automation.social_reel import render_reel
+          from automation.social_reel import render_reel, CREATIVE_VERSION
+          from automation.linkedin_creative import COPY
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
           used=[v.get('slug') for v in history.values()]
@@ -76,9 +77,9 @@ jobs:
               if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
           else: raise SystemExit('No live guide with relevant editorial photos')
           video=pathlib.Path('/tmp/facebook-reel.mp4')
-          sources=render_reel(title,video,'facebook',slot)
+          sources=render_reel(title,video,'facebook',slot,slug=slug)
           def save(status,post_id=''):
-              history[slot]={'slug':slug,'title':title,'status':status,'post_id':post_id,'format':'reel','photo_sources':sources,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+              history[slot]={'slug':slug,'title':title,'status':status,'post_id':post_id,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'photo_sources':sources,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
@@ -90,6 +91,7 @@ jobs:
                   if subprocess.run(['git','push']).returncode==0: break
                   time.sleep(2+attempt*3)
               else: raise SystemExit('State push failed; inspect before republishing')
+          hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',title,'Read the guide','ShoppingGuide'))
           start=call(page+'/video_reels',{'upload_phase':'start'})
           video_id=str(start['video_id'])
           upload_url=start['upload_url']
@@ -101,7 +103,7 @@ jobs:
           if not transfer.ok or not transfer.json().get('success'):
               raise SystemExit('Facebook Reel transfer HTTP '+str(transfer.status_code))
           save('attempted',video_id)
-          result=call(page+'/video_reels',{'upload_phase':'finish','video_id':video_id,'video_state':'PUBLISHED','title':title,'description':title+'\n\nRead the guide: '+url+'?utm_source=facebook&utm_medium=organic_social&utm_campaign=reels\nEditorial inspiration. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'})
+          result=call(page+'/video_reels',{'upload_phase':'finish','video_id':video_id,'video_state':'PUBLISHED','title':title,'description':hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+': '+url+'?utm_source=facebook&utm_medium=organic_social&utm_campaign=reels\nEditorial inspiration. Our website contains affiliate links. #SkinAndShade #ShoppingGuide'})
           if not result.get('success'): raise SystemExit('Facebook finish not confirmed; inspect video ID')
           for i in range(30):
               status=call(video_id+'?fields=status').get('status',{})

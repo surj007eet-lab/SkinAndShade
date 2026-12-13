@@ -21,6 +21,7 @@ TIPS = {
 }
 # Article-specific details and value frames; only claims supported by the guides.
 DETAIL = {
+    'best-thermal-wear-for-women-india': ('Compare sleeve length', 'Top or complete set?', 'Compare 6 thermal options', 'Jockey, Lux, Bodycare & more'),
     'best-winter-jackets-for-women-india': ('Check lining & warmth', 'Leave room for layers', 'Compare 8 jacket ideas', 'Puffer, fleece, long coat & more'),
     '16-winter-jackets-coats-for-women': ('Check lining & warmth', 'Check fit over your sweater', 'Compare 16 winter styles', 'Puffer, quilted & trench coats'),
     'winter-office-outfits-for-women-india': ('Choose removable layers', 'Check fit over your sweater', 'Explore 5 office outfits', 'Cardigans, coats & workwear'),

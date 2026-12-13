@@ -73,7 +73,8 @@ jobs:
               entries=list(dict(entries).items())
               if not entries: raise RuntimeError('No article entries found')
               used=[v.get('slug') for v in history.values()]
-              candidates=sorted(entries,key=lambda x:(0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1,used.count(x[0]),x[0]))
+              office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
+              candidates=sorted(entries,key=lambda x:(0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1 if x[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2,used.count(x[0]),x[0]))
               for slug,title in candidates:
                   url='https://skinandshade.shop/guides/'+slug
                   r=requests.get(url,timeout=20)
@@ -86,7 +87,7 @@ jobs:
               caption=caption_for(slug,url,slot)
               print('Quality hook:',COPY[slug][0],COPY[slug][1])
               def save(status,post_id=''):
-                  history[slot]={'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'hook':COPY[slug][0]+' '+COPY[slug][1],'creative_version':'conversion-v2','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+                  history[slot]={'campaign_revision':('winter-office-2026-12-13' if slug=='winter-office-outfits-for-women-india' else ''),'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'hook':COPY[slug][0]+' '+COPY[slug][1],'creative_version':'conversion-v2','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
                   state.parent.mkdir(exist_ok=True)
                   state.write_text(json.dumps(history,indent=2)+'\n')
                   subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)

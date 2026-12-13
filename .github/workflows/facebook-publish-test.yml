@@ -47,6 +47,9 @@ jobs:
           if now.hour*60+now.minute<1110:
               print('Before daily 18:30 IST window; no publication')
               raise SystemExit(0)
+          # Known expired Page token (190/463); owner must renew and explicitly remove this lock.
+          print('Facebook publishing paused: Page token renewal required; no API request')
+          raise SystemExit(0)
           page = os.environ['PAGE_ID']
           token = os.environ['PAGE_TOKEN']
           assert page.isdigit() and token, 'Missing Facebook secrets'

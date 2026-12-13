@@ -73,7 +73,7 @@ jobs:
               entries=list(dict(entries).items())
               if not entries: raise RuntimeError('No article entries found')
               used=[v.get('slug') for v in history.values()]
-              candidates=sorted(entries,key=lambda x:(0 if x[0]=='best-body-lotions-for-dry-skin-in-winter-india' and x[0] not in used else 1,used.count(x[0]),x[0]))
+              candidates=sorted(entries,key=lambda x:(0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1,used.count(x[0]),x[0]))
               for slug,title in candidates:
                   url='https://skinandshade.shop/guides/'+slug
                   r=requests.get(url,timeout=20)

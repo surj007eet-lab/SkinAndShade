@@ -23,7 +23,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Check saved Page connection without publishing
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.event.head_commit.message != 'Recover only missed Facebook 2026-12-13 PM Reel'
         env:
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
@@ -44,12 +44,12 @@ jobs:
               raise SystemExit('Facebook token belongs to a different Page')
           print('Saved Facebook token authenticated the intended Page; no post requested.')
           PY
-      - if: github.event_name != 'push'
+      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-13 PM Reel'
         run: pip install requests Pillow
-      - if: github.event_name != 'push'
+      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-13 PM Reel'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Verify Page and publish daily Reel
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-13 PM Reel'
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
@@ -61,6 +61,9 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
+          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-13':
+              print('Recovery date expired; skip')
+              raise SystemExit(0)
           state=pathlib.Path('automation/facebook-state.json')
           history=json.loads(state.read_text()) if state.exists() else {'2026-12-08':{'slug':'winter-office-outfits-for-women-india','status':'published'}}
           slot=day+'-pm'
@@ -84,6 +87,10 @@ jobs:
               except urllib.error.HTTPError as e:
                   err = json.load(e).get('error', {})
                   raise SystemExit('Meta API error: code %s, subcode %s' % (err.get('code'), err.get('error_subcode')))
+          lock=pathlib.Path('automation/facebook-token-blocked.json')
+          if lock.exists():
+              print('Facebook credential lockout; owner renewal required')
+              raise SystemExit(0)
           identity = call('me?fields=id,name')
           assert identity.get('id') == page, 'Token is not for the intended Page'
           import requests

@@ -70,7 +70,7 @@ jobs:
           entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
           recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
           today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
-          candidates=sorted(entries,key=lambda item:(0 if item[0]=='best-body-lotions-for-dry-skin-in-winter-india' and item[0] not in recent else 1,recent.count(item[0]),item[0]))
+          candidates=sorted(entries,key=lambda item:(0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1,recent.count(item[0]),item[0]))
           for slug,title in candidates:
               if slug in today: continue
               try: ids,label,headline,tip=topic(title)

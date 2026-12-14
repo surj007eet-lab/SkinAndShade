@@ -30,8 +30,8 @@ jobs:
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'pm'
-          RECOVERY_DATE: '2026-12-13'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -84,11 +84,12 @@ jobs:
           sources=render_reel(title,graphic,'instagram',slot,slug=slug)
           # Normalize the concatenated animation to a single Instagram-compatible encode.
           normalized=graphic.with_name('instagram-compatible.mp4')
-          subprocess.run(['ffmpeg','-v','error','-y','-i',str(graphic),'-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','veryfast','-profile:v','high','-level:v','4.1','-pix_fmt','yuv420p','-r','30','-g','60','-keyint_min','60','-sc_threshold','0','-flags','+cgop','-crf','23','-maxrate','8M','-bufsize','16M','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-movflags','+faststart',str(normalized)],check=True)
+          subprocess.run(['ffmpeg','-v','error','-y','-i',str(graphic),'-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','veryfast','-profile:v','high','-level:v','4.1','-pix_fmt','yuv420p','-r','30','-fps_mode','cfr','-t','20','-g','60','-keyint_min','60','-sc_threshold','0','-flags','+cgop','-crf','23','-maxrate','8M','-bufsize','16M','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-movflags','+faststart',str(normalized)],check=True)
           graphic=normalized
           probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(graphic)],text=True))
           v=next(s for s in probe['streams'] if s['codec_type']=='video')
           a=next(s for s in probe['streams'] if s['codec_type']=='audio')
+          print('Normalized probe:',json.dumps({'width':v.get('width'),'height':v.get('height'),'video_codec':v.get('codec_name'),'pixel_format':v.get('pix_fmt'),'audio_codec':a.get('codec_name'),'duration':probe['format'].get('duration'),'bytes':graphic.stat().st_size,'fps':v.get('avg_frame_rate'),'level':v.get('level')}),flush=True)
           if (v['width'],v['height'],v['codec_name'],v['pix_fmt'],a['codec_name'])!=(1080,1920,'h264','yuv420p','aac') or not 19<=float(probe['format']['duration'])<=22 or graphic.stat().st_size>40_000_000:
               raise SystemExit('Instagram normalized video validation failed')
           print('Instagram normalized video:',v.get('profile'),v.get('level'),v.get('avg_frame_rate'),'bytes',graphic.stat().st_size)

@@ -21,6 +21,7 @@ TIPS = {
 }
 # Article-specific details and value frames; only claims supported by the guides.
 DETAIL = {
+    'best-face-moisturizers-for-dry-skin-winter-india': ('Cream or gel? Compare textures', 'Check ingredients and pack size', '6 face moisturizers to compare', 'Cetaphil, CeraVe, Dot & Key & more'),
     'best-thermal-wear-for-women-india': ('Compare sleeve length', 'Top or complete set?', 'Compare 6 thermal options', 'Jockey, Lux, Bodycare & more'),
     'best-winter-jackets-for-women-india': ('Check lining & warmth', 'Leave room for layers', 'Compare 8 jacket ideas', 'Puffer, fleece, long coat & more'),
     '16-winter-jackets-coats-for-women': ('Check lining & warmth', 'Check fit over your sweater', 'Compare 16 winter styles', 'Puffer, quilted & trench coats'),

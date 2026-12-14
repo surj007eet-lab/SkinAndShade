@@ -19,6 +19,8 @@ export const Route = createFileRoute("/guides/$slug")({
 });
 function GuidePage() {
   const guide = Route.useLoaderData();
+  const inlineAsins = new Set(guide.blocks.map(block => block.productAsin).filter(Boolean));
+  const remainingAsins = guide.productAsins.filter(asin => !inlineAsins.has(asin));
   return <main id="main-content" className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
     <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-primary"><Link to="/">Home</Link><span aria-hidden>/</span><Link to={guide.kind === "fashion" ? "/fashion" : "/guides"}>{guide.kind === "fashion" ? "Fashion" : "Beauty guides"}</Link><span aria-hidden>/</span><span className="text-muted-foreground">{guide.title}</span></nav>
     <article>
@@ -43,11 +45,13 @@ function GuidePage() {
       <div className="mt-10 max-w-3xl space-y-9">
         {guide.blocks.map((block, i) => {
           const inlinePick = guide.slug === "winter-office-outfits-for-women-india" && block.heading ? guide.fashionPicks?.[Number(block.heading.match(/^([1-5])\.\s/)?.[1] ?? 0) - 1] : guide.slug === "16-winter-jackets-coats-for-women" && block.heading ? guide.fashionPicks?.find(p => block.heading?.replace(/^\d+\.\s*/, "") === p.name) : undefined;
+          const inlineProduct = block.productAsin ? products.find(p => p.asin === block.productAsin) : undefined;
           const headingId = block.heading?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
           return (
             <section key={i} aria-labelledby={headingId}>
               {block.heading && <h2 id={headingId} className="mb-3 scroll-mt-24 text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{block.heading}</h2>}
               <p className="text-[15px] leading-8 text-muted-foreground">{block.body}</p>
+              {inlineProduct && <div className="mt-5 max-w-md"><ProductCard product={inlineProduct}/></div>}
               {inlinePick?.image && <img src={inlinePick.image} alt={inlinePick.name} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="mt-4 max-h-96 w-full rounded-xl bg-white object-contain" />}
               {inlinePick && <a href={inlinePick.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Check price on Amazon ↗</a>}
             </section>
@@ -67,7 +71,7 @@ function GuidePage() {
           </article>)}
         </div>
       </section>}
-      {!guide.fashionPicks && <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Catalogue options for this guide</h2><p className="mt-3 text-sm text-muted-foreground">Compare the ingredients, product details and current price on Amazon before buying.</p><div className="mt-4"><AffiliateNotice /></div><div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-2">{guide.productAsins.map(asin => { const p = products.find(p => p.asin === asin); return p ? <ProductCard key={asin} product={p}/> : null; })}</div></section>}
+      {!guide.fashionPicks && remainingAsins.length > 0 && <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Catalogue options for this guide</h2><p className="mt-3 text-sm text-muted-foreground">Compare the ingredients, product details and current price on Amazon before buying.</p><div className="mt-4"><AffiliateNotice /></div><div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-2">{remainingAsins.map(asin => { const p = products.find(p => p.asin === asin); return p ? <ProductCard key={asin} product={p}/> : null; })}</div></section>}
       {!guide.fashionPicks && guide.sources.length > 0 && <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Sources and scope</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Sources support general skincare and sun-safety advice, not these products' efficacy. This is buying information, not medical advice.</p><ul className="mt-4 space-y-3">{guide.sources.map(s => <li key={s.url}><a href={s.url} rel="noopener" target="_blank" className="text-primary underline">{s.title} <span className="text-xs">(external source)</span></a></li>)}</ul><p className="mt-4"><Link to="/editorial-policy" className="text-primary underline">Our editorial policy</Link> · <Link to="/editorial-policy" className="text-primary underline">Report a correction</Link></p></section>}
     </article>
     <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Continue reading</h2><ul className="mt-4 space-y-3">{guide.related.map(slug => { const related = guides.find(g => g.slug === slug); return related ? <li key={slug}><Link to="/guides/$slug" params={{slug}} className="text-primary underline">{related.title}</Link></li> : null; })}</ul>{guide.kind === "fashion" ? <p className="mt-5"><Link to="/fashion" className="text-primary underline">Explore fashion collections</Link> · <Link to="/fashion/ethnic" className="text-primary underline">Ethnic wear</Link> · <Link to="/fashion/western" className="text-primary underline">Western wear</Link></p> : <p className="mt-5"><Link to="/skincare" className="text-primary underline">Skincare</Link> · <Link to="/sunscreen" className="text-primary underline">Sunscreen</Link> · <Link to="/serums" className="text-primary underline">Serums</Link> · <Link to="/moisturizers" className="text-primary underline">Moisturizers</Link></p>}</section>

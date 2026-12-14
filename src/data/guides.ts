@@ -1,4 +1,4 @@
-export interface GuideBlock { heading?: string; body: string }
+export interface GuideBlock { heading?: string; body: string; productAsin?: string }
 export interface Guide {
   slug: string; title: string; excerpt: string; readTime: string; kind?: "beauty" | "fashion";
   updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string }[];
@@ -7,6 +7,104 @@ export interface Guide {
 const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" };
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
+{
+  "slug": "best-face-moisturizers-for-dry-skin-winter-india",
+  "title": "6 Best Face Moisturizers for Dry Skin in Winter in India (2026): Buying Guide",
+  "excerpt": "Compare six winter face moisturizers in India, from rich creams and ceramide moisturizers to lighter gels. Find a suitable texture, ingredients and pack size for your dry-skin routine.",
+  "kind": "beauty",
+  "updated": "2026-12-14",
+  "readTime": "7 min read",
+  "productAsins": [
+    "B01HMLB0LW",
+    "B0BDVG99J5",
+    "B07HQDXKW2",
+    "B0HBWXCGQS",
+    "B09ND6NT2C",
+    "B0FNN5KGC5"
+  ],
+  "related": [
+    "dry-skin-simple-moisturising-routine",
+    "best-body-lotions-for-dry-skin-in-winter-india",
+    "simple-skincare-routine-under-1000"
+  ],
+  "sources": [
+    {
+      "title": "American Academy of Dermatology: Dermatologists' top tips for relieving dry skin",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin"
+    },
+    {
+      "title": "Cetaphil India: Moisturising Cream",
+      "url": "https://www.cetaphil.in/products-1/moisturising-cream/8906005273437-1.html"
+    },
+    {
+      "title": "Minimalist: Marula Oil 5% Moisturiser",
+      "url": "https://beminimalist.co/products/marula-05-moisturizer"
+    },
+    {
+      "title": "Dot & Key: Barrier Repair Moisturizer",
+      "url": "https://www.dotandkey.com/products/dot-key-ceramides-hyaluronic-hydrating-face-cream-i-repairs-skin-barrier-intense-moisturization-sensitive-dry-skin-fragrance-free"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "Does your face feel tight after washing, or does makeup cling to dry patches during winter? Cold, dry air, hot water and harsh cleansing can contribute to dryness. Instead of buying a long skincare routine, start with a gentle cleanser and a moisturizer that feels comfortable on your skin. This buying guide compares six options available through Amazon India, including rich creams, barrier-focused moisturizers and a lighter gel."
+    },
+    {
+      "heading": "How to choose a winter face moisturizer for dry skin",
+      "body": "Look at texture and ingredients together. Humectants such as glycerin and hyaluronic acid help attract water; emollients help soften skin; occlusive ingredients help reduce water loss. Ceramides are lipids found in the skin barrier. A rich cream may be more comfortable for very dry skin than a light gel, while a lighter texture may suit someone who dislikes a heavy finish. If skin is sensitive, consider fragrance-free products and check the full ingredient list."
+    },
+    {
+      "heading": "1. Cetaphil Moisturising Cream for Dry & Sensitive Skin",
+      "body": "Rich face and body cream marketed for dry or sensitive skin. Pack size varies across listings; check the current selection. A richer cream for skin that feels tight after cleansing. Consider it for dry skin and a simple cream-based routine. Compare the current pack, ingredient list, price and seller before ordering.",
+      "productAsin": "B01HMLB0LW"
+    },
+    {
+      "heading": "2. Dot & Key Barrier Repair Moisturizer for Normal to Dry Skin",
+      "body": "Ceramide and hyaluronic acid cream option marketed for normal to dry skin; check the existing listing's selected pack and current formula. Compare a barrier-focused cream if you prefer a simple moisturizing routine. Consider it for barrier-focused dry-skin care. Compare the current pack, ingredient list, price and seller before ordering.",
+      "productAsin": "B0BDVG99J5"
+    },
+    {
+      "heading": "3. CeraVe Moisturizing Cream for Dry to Very Dry Skin, 177ml",
+      "body": "Cream containing ceramides and hyaluronic acid, marketed for dry to very dry skin. Compare this cream if a light lotion feels insufficient during winter. Consider it for very dry skin and richer cream textures. Compare the current pack, ingredient list, price and seller before ordering.",
+      "productAsin": "B07HQDXKW2"
+    },
+    {
+      "heading": "4. NIVEA Soft Hydration+ Serum Infused Gel Moisturizer, 300ml",
+      "body": "Gel moisturizer with hyaluronic acid and niacinamide; a lighter-texture alternative to thicker creams. Choose for texture preference rather than assuming a gel is enough for very dry skin. Consider it for lightweight daily moisturising. Compare the current pack, ingredient list, price and seller before ordering.",
+      "productAsin": "B0HBWXCGQS"
+    },
+    {
+      "heading": "5. Bioderma Atoderm Crème Ultra Nourishing Moisturizer",
+      "body": "Face and body moisturizing cream marketed for normal to dry skin, with niacinamide. Compare the selected pack size and cost per unit for regular face and body use. Consider it for daily face and body moisturising. Compare the current pack, ingredient list, price and seller before ordering.",
+      "productAsin": "B09ND6NT2C"
+    },
+    {
+      "heading": "6. Minimalist Marula Oil 5% Face Moisturizer, 30g",
+      "body": "Face moisturizer with 5% marula oil and hyaluronic acid, listed for dry skin. A smaller cream option for shoppers comparing emollient-rich formulas. Consider it for dry skin and trial-sized moisturiser. Compare the current pack, ingredient list, price and seller before ordering.",
+      "productAsin": "B0FNN5KGC5"
+    },
+    {
+      "heading": "Cream versus gel: which is better for winter?",
+      "body": "A cream is a sensible starting point for persistent tightness and flaking, especially in dry weather. A gel can be convenient under makeup or sunscreen if your skin tolerates it, but you may prefer a richer texture at night. Choose based on your own comfort rather than a guaranteed hydration claim."
+    },
+    {
+      "heading": "How to use moisturizer in your winter skincare routine",
+      "body": "In the morning, cleanse gently, apply moisturizer while skin is slightly damp, and finish with broad-spectrum SPF 30 or higher sunscreen. At night, remove makeup and sunscreen with a gentle cleanser and moisturize again. Introduce one new product at a time; stop if irritation develops."
+    },
+    {
+      "heading": "How to find an affordable moisturizer for dry skin in India",
+      "body": "Compare the current price per gram or millilitre within the same type of pack. Small packs can help you decide whether a texture suits you before purchasing a larger one. Face and body formats may be useful if the label supports both uses. Avoid choosing solely on promotional discounts or an ingredient percentage."
+    },
+    {
+      "heading": "Which moisturizer is best for sensitive or very dry skin?",
+      "body": "No single product suits everyone. Compare Cetaphil and CeraVe if you prefer rich creams, Dot & Key for a barrier-focused option, Bioderma for a face-and-body format, Minimalist for a marula-oil cream and NIVEA for a lighter gel. Check fragrance and your own tolerances. Seek a dermatologist's advice for persistent, painful, cracked or inflamed skin."
+    },
+    {
+      "heading": "Final buying checklist",
+      "body": "Check your skin needs, formula, pack size and current price, then select one product that fits your routine. Consistent gentle care is more useful than buying many overlapping moisturizers. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
+    }
+  ]
+},
 {
   "slug": "best-thermal-wear-for-women-india",
   "title": "6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",

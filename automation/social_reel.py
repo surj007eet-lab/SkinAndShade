@@ -138,15 +138,15 @@ def render_reel(title, path, platform, slot, slug=None):
             filters=(f"[0:v]{zoom}[bg];[1:v]format=rgba,fade=t=in:st=0:d=0.24:alpha=1,fade=t=out:st={duration-.22}:d=0.22:alpha=1[card];"
                      f"[bg][card]overlay=x='if(lt(t,0.42),{direction}*170*pow(1-t/0.42,3),0)':y='if(lt(t,0.42),45*pow(1-t/0.42,3),0)':shortest=1,"
                      f"fade=t=in:st=0:d=0.14,fade=t=out:st={duration-.14}:d=0.14,format=yuv420p[v]")
-            subprocess.run(['ffmpeg','-v','error','-y','-i',str(bgfile),'-loop','1','-framerate','30','-i',str(layerfile),'-filter_complex_threads','2','-filter_complex',filters,'-map','[v]','-an','-t',str(duration),'-c:v','libx264','-preset','veryfast','-crf','23','-threads','2',str(clip)],check=True)
+            subprocess.run(['ffmpeg','-v','error','-y','-i',str(bgfile),'-loop','1','-framerate','30','-i',str(layerfile),'-filter_complex_threads','2','-filter_complex',filters,'-map','[v]','-an','-t',str(duration),'-c:v','libx264','-pix_fmt','yuv420p','-profile:v','high','-level:v','4.1','-preset','veryfast','-crf','23','-threads','2',str(clip)],check=True)
             clips.append(clip)
         manifest=root/'concat.txt';manifest.write_text(''.join("file '"+str(c)+"'\n" for c in clips))
         # A silent AAC track provides compatibility without narration or music.
-        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(manifest),'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','96k','-shortest','-movflags','+faststart',str(path)],check=True)
+        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(manifest),'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0','-c:v','libx264','-pix_fmt','yuv420p','-profile:v','high','-level:v','4.1','-preset','veryfast','-crf','23','-threads','2','-r','30','-g','60','-c:a','aac','-b:a','96k','-shortest','-movflags','+faststart',str(path)],check=True)
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)],text=True))
     video=next(s for s in info['streams'] if s['codec_type']=='video')
     audio=next(s for s in info['streams'] if s['codec_type']=='audio')
-    if (video['width'],video['height'],video['codec_name'],audio['codec_name'])!=(1080,1920,'h264','aac') or not 19<=float(info['format']['duration'])<=22 or path.stat().st_size>40_000_000:
+    if (video['width'],video['height'],video['codec_name'],audio['codec_name'])!=(1080,1920,'h264','aac') or video.get('pix_fmt')!='yuv420p' or not 19<=float(info['format']['duration'])<=22 or path.stat().st_size>40_000_000:
         raise RuntimeError('Reel technical validation failed')
     volume=subprocess.run(['ffmpeg','-hide_banner','-i',str(path),'-vn','-af','volumedetect','-f','null','-'],capture_output=True,text=True,check=True).stderr
     if not any(x in volume for x in ('max_volume: -91.0 dB','max_volume: -inf dB')):

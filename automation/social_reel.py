@@ -142,7 +142,7 @@ def render_reel(title, path, platform, slot, slug=None):
             clips.append(clip)
         manifest=root/'concat.txt';manifest.write_text(''.join("file '"+str(c)+"'\n" for c in clips))
         # A silent AAC track provides compatibility without narration or music.
-        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(manifest),'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0','-c:v','libx264','-pix_fmt','yuv420p','-profile:v','high','-level:v','4.1','-preset','veryfast','-crf','23','-threads','2','-r','30','-g','60','-c:a','aac','-b:a','96k','-shortest','-movflags','+faststart',str(path)],check=True)
+        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(manifest),'-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0','-vf','scale=in_range=auto:out_range=tv,format=yuv420p','-c:v','libx264','-pix_fmt','yuv420p','-color_range','tv','-profile:v','high','-level:v','4.1','-preset','veryfast','-crf','23','-threads','2','-r','30','-g','60','-c:a','aac','-b:a','96k','-shortest','-movflags','+faststart',str(path)],check=True)
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)],text=True))
     video=next(s for s in info['streams'] if s['codec_type']=='video')
     audio=next(s for s in info['streams'] if s['codec_type']=='audio')

@@ -88,5 +88,16 @@
     "hook": "Dry skin again after washing? Cream or gel? Compare 6 moisturizers first.",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-14T22:28:34.831183+05:30"
+  },
+  "2026-12-15-am": {
+    "campaign_revision": "",
+    "slug": "choosing-fabrics-for-indian-summers",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Choosing Fabrics for Indian Summers",
+    "photo_id": "14271734",
+    "hook": "Cotton or linen? Read the label before you buy",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-15T13:56:53.543116+05:30"
   }
 }

@@ -1,5 +1,7 @@
+import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shirt, ArrowUpRight } from "lucide-react";
+import { Shirt } from "lucide-react";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 const ethnicProducts = [
@@ -28,34 +30,21 @@ export const Route = createFileRoute("/fashion/ethnic")({
 
 function EthnicWearPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6">
       <Link to="/fashion" className="text-sm font-semibold text-primary underline underline-offset-4">← All Fashion categories</Link>
-      <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Fashion / Ethnic Wear</p>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Fashion / Ethnic Wear</p>
       <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">Kurta Sets & Ethnic Wear for Women</h1>
-      <section id="ethnic-products" className="mt-14 scroll-mt-24" aria-labelledby="ethnic-products-heading">
+      <section id="ethnic-products" className="mt-6 scroll-mt-24" aria-labelledby="ethnic-products-heading">
         <h2 id="ethnic-products-heading" className="text-2xl font-semibold text-primary">Explore kurtas, suits and festive outfits</h2>
         <p className="mt-2 text-sm text-muted-foreground">A kurta set can make getting dressed for a family lunch or office celebration feel a little easier. Start with the occasion: a printed cotton-style outfit may suit a casual day, while embroidery or a flowing Anarkali silhouette can feel more dressed up. If you want something you can wear often, think about how it will pair with the sandals, earrings and bags you already own. Neutral colours are easy to mix, but a favourite bright print can work just as well. Before you buy, look closely at the listing: does the set include trousers and a dupatta, or only the kurta? Check the fabric composition, measurements, sleeve length and washing instructions, especially when choosing between similar styles. Our outfit suggestions are ideas to help you compare looks, not reports from personal product testing. You can browse the styles below and check the current variants, seller and price on Amazon before deciding.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ethnicProducts.map((product) => (
-            <article key={product.asin} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="flex aspect-[4/3] items-center justify-center bg-white p-3">
-                {product.image ? <img src={product.image} alt={`${product.brand} ${product.title}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" width={679} height={850} className="h-full w-full object-contain" /> : <div className="text-center text-muted-foreground"><Shirt className="mx-auto h-9 w-9" aria-hidden /><p className="mt-2 text-xs">Photo awaiting Amazon image link</p></div>}
-              </div>
-              <div className="p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-accent">{product.brand}</p>
-                <h3 className="mt-2 text-lg font-semibold text-primary">{product.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{product.detail}</p>
-                <p className="mt-3 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Best for:</strong> {product.consider}</p>
-                <p className="mt-2 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Style tip:</strong> {product.styleTip}</p>
-                <p className="mt-2 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Why consider it:</strong> {product.whyConsider}</p>
-                <a href={product.affiliate} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">View on Amazon <ArrowUpRight className="h-4 w-4" /></a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <AffiliateNotice compact/>
+        <ShoppingGrid>
+          {ethnicProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.consider} check={product.detail+" "+product.styleTip+" "+product.whyConsider} url={product.affiliate} image={product.image}/>) }
+        </ShoppingGrid>
       </section>
 
       <p className="mt-10 text-xs text-muted-foreground">Some links are affiliate links. We may earn a commission from qualifying purchases. Verify details on Amazon.</p>
     </main>
   );
 }
+

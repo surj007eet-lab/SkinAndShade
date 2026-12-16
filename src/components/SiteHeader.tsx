@@ -1,5 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Moon, Sun } from "lucide-react";
+import { ChevronDown, Moon, Sun, Menu, Search, X } from "lucide-react";
+import { guides } from "@/data/guides";
+import { collections } from "@/data/collections";
+import { products } from "@/data/products";
 import { useEffect, useRef, useState } from "react";
 
 const NAV = [
@@ -16,6 +19,18 @@ export const CATEGORY_NAV = [
 
 export function SiteHeader() {
   const [dark, setDark] = useState(false);
+  const [mobileOpen,setMobileOpen]=useState(false);
+  const [searchOpen,setSearchOpen]=useState(false);
+  const [query,setQuery]=useState("");
+  const searchRef=useRef<HTMLInputElement>(null);
+  const results = query.trim() ? [
+    ...collections.map(c=>({name:c.title, text:c.description, href:"/"+c.slug, type:"Collection"})),
+    ...["winter","formal","everyday","ethnic","western","accessories"].map(c=>({name:c+" fashion",text:c==="winter"?"jackets coats sweater thermals office wear":"",href:"/fashion/"+c,type:"Collection"})),
+    ...guides.map(g=>({name:g.title,text:g.excerpt,href:"/guides/"+g.slug,type:"Guide"})),
+    ...products.flatMap(p=>{const c=collections.find(c=>c.matches(p));return c?[{name:p.brand+" "+p.title,text:p.bestFor,href:"/"+c.slug,type:"Product in "+c.title}]:[]}),
+    ...guides.flatMap(g=>(g.fashionPicks??[]).map(p=>({name:p.name,text:p.benefit,href:"/guides/"+g.slug,type:"Product in guide"})))
+  ].filter(p=>(p.name+" "+p.text).toLowerCase().includes(query.trim().toLowerCase())).slice(0,12) : [];
+  useEffect(()=>{if(searchOpen)searchRef.current?.focus()},[searchOpen]);
   const fashionMenu = useRef<HTMLDetailsElement>(null);
   const beautyMenu = useRef<HTMLDetailsElement>(null);
   const guidesMenu = useRef<HTMLDetailsElement>(null);
@@ -29,6 +44,7 @@ export function SiteHeader() {
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        setMobileOpen(false); setSearchOpen(false);
         fashionMenu.current?.removeAttribute("open");
         beautyMenu.current?.removeAttribute("open");
         guidesMenu.current?.removeAttribute("open");
@@ -55,11 +71,12 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+      <div className="shopping-header mx-auto max-w-[1260px] px-4 sm:px-6">
+        <button className="shopping-mobile-menu" aria-label={mobileOpen?"Close menu":"Open menu"} aria-expanded={mobileOpen} onClick={()=>{setMobileOpen(v=>!v);setSearchOpen(false)}}>{mobileOpen?<X size={22}/>:<Menu size={22}/>}</button>
         <Link to="/" className="font-display text-2xl font-semibold tracking-tight text-primary">
           Skin<span className="italic text-accent">And</span>Shade
         </Link>
-        <nav className="flex max-w-full flex-wrap items-center justify-center gap-1 sm:gap-2" aria-label="Main">
+        <nav className={`shopping-nav ${mobileOpen?"shopping-nav-open":""}`} aria-label="Main" onClick={e=>{if((e.target as HTMLElement).closest("a"))setMobileOpen(false)}}>
           {NAV.map((item) => (
             <Link
               key={item.to}
@@ -118,6 +135,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </details>
+          <Link to="/fashion/$category" params={{category:"winter"}} className="shrink-0 rounded-full px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring">Winter wear</Link>
           <button
             type="button"
             onClick={toggle}
@@ -127,7 +145,10 @@ export function SiteHeader() {
             {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
         </nav>
+        <button className="shopping-search-toggle" aria-label={searchOpen?"Close search":"Search products and guides"} aria-expanded={searchOpen} onClick={()=>{setSearchOpen(v=>!v);setMobileOpen(false)}}><Search size={19}/><span>Search products and guides</span></button>
       </div>
+      {searchOpen && <div className="shopping-search-panel"><label htmlFor="site-search" className="sr-only">Search products and guides</label><input id="site-search" ref={searchRef} type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search products, brands and guides" className="w-full min-h-11 rounded-lg border border-border bg-background px-3"/><div role="status" className="text-sm text-muted-foreground my-2">{query.trim()?results.length?"Matching products and pages":"No matches. Try another term.":"Try jackets, moisturizers or office wear."}</div><ul>{results.map((r,i)=><li key={r.href+r.name+i}><a href={r.href} className="block rounded p-2 hover:bg-secondary" onClick={()=>{setSearchOpen(false);setQuery("")}}>{r.name}<small className="block text-muted-foreground">{r.type}</small></a></li>)}</ul></div>}
     </header>
   );
 }
+

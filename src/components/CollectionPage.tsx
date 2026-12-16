@@ -33,36 +33,21 @@ export function CollectionPage({ slug }: { slug: string }) {
   if (!collection) return null;
   const hasActiveFilters = query.trim().length > 0 || concern !== "All" || sort !== "featured";
 
-  return <main id="main-content" className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+  return <main id="main-content" className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
     <nav aria-label="Breadcrumb" className="text-sm text-primary">
       <Link to="/">Home</Link> <span aria-hidden>/</span> <span className="text-muted-foreground">{collection.title}</span>
     </nav>
 
-    <header className="mt-8 max-w-3xl">
+    <header className="mt-4 rounded-xl bg-secondary p-4">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">SkinAndShade collection</p>
-      <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">{collection.title}: options to compare</h1>
-      <p className="mt-5 text-base leading-8 text-muted-foreground">{collection.introduction}</p>
-      <p className="mt-3 text-sm text-muted-foreground">
-        Take your time comparing the details that matter to you. Check the latest product information with the seller before buying.
-      </p>
+      <h1 className="mt-1 text-2xl font-semibold text-primary sm:text-4xl">{collection.title}: options to compare</h1>
+      
+
     </header>
 
-    <div className="mt-5"><AffiliateNotice /></div>
+    <div className="mt-5"><AffiliateNotice compact /></div>
 
-    {collection.guideSlugs.length > 0 && (
-      <section className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="collection-guides-heading">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Shopping help</p>
-        <h2 id="collection-guides-heading" className="mt-2 text-xl font-semibold text-primary">Read before you buy</h2>
-        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
-          {collection.guideSlugs.map(guideSlug => {
-            const guide = guides.find(item => item.slug === guideSlug);
-            return guide ? <li key={guideSlug}><Link to="/guides/$slug" params={{slug: guideSlug}} className="text-sm font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-primary">{guide.title} →</Link></li> : null;
-          })}
-        </ul>
-      </section>
-    )}
-
-    <section className="mt-10" aria-labelledby="catalogue-heading">
+    <section className="mt-5" aria-labelledby="catalogue-heading">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="catalogue-heading" className="text-2xl font-semibold text-primary">Explore the catalogue</h2>
@@ -73,7 +58,7 @@ export function CollectionPage({ slug }: { slug: string }) {
         </p>
       </div>
 
-      <div className="mt-5 grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-2 lg:grid-cols-3">
+      <details className="mt-3 rounded-xl border border-border bg-card p-3"><summary className="cursor-pointer font-semibold text-primary min-h-8">Search &amp; filters</summary><div className="grid gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-sm font-medium text-foreground">
           Search this collection
           <input value={query} onChange={event => setQuery(event.target.value)} type="search" placeholder="Try a brand or product name" className="mt-2 w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm font-normal text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring" />
@@ -100,10 +85,10 @@ export function CollectionPage({ slug }: { slug: string }) {
             </button>
           </div>
         )}
-      </div>
+      </div></details>
 
       {visibleProducts.length > 0 ? (
-        <div className="mt-6 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="shopping-grid">
           {visibleProducts.map(product => <ProductCard key={product.asin} product={product} />)}
         </div>
       ) : (
@@ -117,6 +102,20 @@ export function CollectionPage({ slug }: { slug: string }) {
       )}
     </section>
 
+    {collection.guideSlugs.length > 0 && (
+      <section className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="collection-guides-heading">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Shopping help</p>
+        <h2 id="collection-guides-heading" className="mt-2 text-xl font-semibold text-primary">Read before you buy</h2>
+        <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+          {collection.guideSlugs.map(guideSlug => {
+            const guide = guides.find(item => item.slug === guideSlug);
+            return guide ? <li key={guideSlug}><Link to="/guides/$slug" params={{slug: guideSlug}} className="text-sm font-medium text-primary underline decoration-border underline-offset-4 hover:decoration-primary">{guide.title} →</Link></li> : null;
+          })}
+        </ul>
+      </section>
+    )}
+
+    <section className="mt-8 max-w-3xl"><h2 className="text-xl font-semibold text-primary">Buying tips</h2><p className="mt-2 text-sm text-muted-foreground">{collection.introduction}</p><p className="mt-3 text-sm text-muted-foreground">Take your time comparing the details that matter to you. Check the latest product information with the seller before buying.</p></section>
     <section className="mt-14 border-t border-border pt-8">
       <h2 className="text-lg font-semibold text-primary">Explore other collections</h2>
       <nav aria-label="Other product categories" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm text-primary">
@@ -129,3 +128,4 @@ export function CollectionPage({ slug }: { slug: string }) {
     </section>
   </main>;
 }
+

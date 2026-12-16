@@ -1,3 +1,5 @@
+import { guides } from "@/data/guides";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shirt, BookOpen } from "lucide-react";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
@@ -47,13 +49,14 @@ function FashionPage() {
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
+        <AffiliateNotice compact/>
         <a href="https://link.amazon/A0aNtzL4K" target="_blank" rel="sponsored noopener noreferrer" className="rounded-full border border-primary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Explore More Fashion on Amazon ↗</a>
       </div>
       <section id="fashion-articles" className="mt-16 scroll-mt-24" aria-labelledby="fashion-guides">
         <div className="flex items-center gap-3"><BookOpen className="h-6 w-6 text-accent" aria-hidden /><h2 id="fashion-guides" className="text-2xl font-semibold text-primary">Fashion & Occasion Guides</h2></div>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Read simple, practical guides for work, celebrations, summer weather and everyday outfits. Each article includes shopping considerations and optional Amazon product links.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {plannedGuides.map((guide) => (
+          {[...plannedGuides,...guides.filter(g=>g.kind==="fashion" && !plannedGuides.some(p=>p.slug===g.slug)).map(g=>({title:g.title,detail:g.excerpt,slug:g.slug}))].map((guide) => (
             <Link key={guide.title} to="/guides/$slug" params={{ slug: guide.slug }} className="block rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring">
               <p className="text-xs font-semibold uppercase tracking-wider text-accent">Read the guide</p>
               <h3 className="mt-2 text-lg font-semibold text-primary">{guide.title}</h3>
@@ -68,3 +71,4 @@ function FashionPage() {
     </main>
   );
 }
+

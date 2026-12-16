@@ -135,6 +135,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </details>
+          <Link to="/fashion/$category" params={{category:"winter"}} className="shrink-0 rounded-full px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring">Winter wear</Link>
           <button
             type="button"
             onClick={toggle}

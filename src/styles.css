@@ -183,7 +183,7 @@
 .shopping-search-toggle { display:flex; align-items:center; gap:8px; min-height:44px; border:1px solid var(--border); border-radius:30px; padding:8px 14px; color:var(--foreground); font-size:.8rem; }
 .shopping-search-panel { width:min(92%,640px); margin:0 auto 12px; padding:12px; max-height:60vh; overflow:auto; border:1px solid var(--border); border-radius:10px; background:var(--card); }
 @media(max-width:1000px){ .shopping-search-toggle span{display:none;} }
-@media(max-width:767px){ .shopping-header{min-height:58px; position:relative; gap:6px;} .shopping-mobile-menu{display:grid; place-items:center; min-width:44px; min-height:44px;} .shopping-search-toggle{border:0;padding:10px;} .shopping-nav{display:none; position:absolute; top:100%; left:0; right:0; background:var(--background); border-bottom:1px solid var(--border); padding:12px; flex-wrap:wrap; justify-content:center;} .shopping-nav-open{display:flex;} .shopping-nav details ul{position:fixed; left:12px; right:12px; width:auto;} }
+@media(max-width:1000px){ .shopping-header{min-height:58px; position:relative; gap:6px;} .shopping-mobile-menu{display:grid; place-items:center; min-width:44px; min-height:44px;} .shopping-search-toggle{border:0;padding:10px;} .shopping-nav{display:none; position:absolute; top:100%; left:0; right:0; background:var(--background); border-bottom:1px solid var(--border); padding:12px; flex-wrap:wrap; justify-content:center;} .shopping-nav-open{display:flex;} .shopping-nav details ul{position:fixed; left:12px; right:12px; width:auto;} }
 .shopping-hero { min-height: 164px; }
 .shopping-hero-image { max-height: 174px; }
 .shopping-hero-copy { padding: 16px 24px; }
@@ -193,3 +193,5 @@
 .shopping-hero-art { position:relative; min-height:100%; overflow:hidden; }
 .shopping-hero-art .shopping-hero-image { height:100%; max-height:none; position:absolute; inset:0; object-fit:cover; object-position:50% center; }
 .shopping-hero-art span { position:absolute; right:5px; bottom:5px; color:white; background:#332628c9; font-size:10px; padding:2px 5px; border-radius:3px; }
+
+@media(max-width:767px){ .shopping-collection-hero {padding:12px;} .shopping-filters {padding:3px 2px;} .shopping-grid{margin:10px 0 14px;} }

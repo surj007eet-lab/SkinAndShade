@@ -138,8 +138,8 @@
   },
   "2026-12-16-pm": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17958757923345191",
+    "status": "published",
+    "media_id": "18048014267844724",
     "article": "https://skinandshade.shop/guides/dandruff-or-dry-scalp",
     "image": "https://www.pexels.com/photo/8467970/",
     "photo_sources": [
@@ -152,6 +152,6 @@
     "voiceover": false,
     "title": "Flakes on Your Scalp? Know What to Check Before Buying Shampoo",
     "permalink": "",
-    "recorded_at": "2026-12-16T21:46:25.770938+05:30"
+    "recorded_at": "2026-12-16T21:46:37.103401+05:30"
   }
 }

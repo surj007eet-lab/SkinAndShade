@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
@@ -178,6 +181,11 @@ export const Route = createFileRoute("/fashion/$category")({
 
 function FashionCategoryPage() {
   const { category } = Route.useParams();
+  return <FashionCategoryContent key={category} category={category}/>;
+}
+function FashionCategoryContent({category}: {category:string}) {
+  const [query,setQuery]=useState("");
+  const [groupFilter,setGroupFilter]=useState("all");
   const details = categories[category];
   if (!details) {
     return <main className="mx-auto max-w-6xl px-4 py-16"><h1 className="text-3xl font-semibold text-primary">Category not found</h1><Link to="/fashion" className="mt-6 inline-block underline">Browse Fashion categories</Link></main>;
@@ -210,46 +218,42 @@ function FashionCategoryPage() {
     const groups = isWinter
       ? ["Winter Jackets & Coats for Women", "Sweaters, Cardigans & Sweatshirts", "Thermal Wear & Base Layers", "Other Winter Essentials"].map((title, index) => ({
           title, products: currentProducts.filter(p => winterGroup(p.title) === index),
-        })).filter(group => group.products.length > 0)
+        }))
       : [{ title: details.title + " Picks", products: currentProducts }];
+    const activeFilter = isWinter ? groupFilter : "all";
+    const filteredGroups = groups.map((group,index)=>({...group,index,products:group.products.filter(p=>(activeFilter==="all" || activeFilter===String(index)) && `${p.brand} ${p.title}`.toLowerCase().includes(query.trim().toLowerCase()))}));
+    const visibleCount=filteredGroups.reduce((n,g)=>n+g.products.length,0);
     return (
-    <main className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6">
+    <main key={category} className="mx-auto max-w-[1260px] px-4 pb-16 pt-4 sm:px-6">
       <Link to="/fashion" className="text-sm font-semibold text-primary underline">← All Fashion categories</Link>
-      <p className="mt-8 text-xs font-semibold uppercase tracking-widest text-accent">Fashion / {isFormal ? "Formal Wear" : isWinter ? "Winter Wear" : isAccessories ? "Fashion Accessories" : "Everyday Fashion"}</p>
-      <h1 className="mt-3 text-4xl font-semibold text-primary">{isWinter ? "Winter Wear for Women in India" : isFormal ? "Office & Formal Wear for Women" : details.title}</h1>
-      <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore office wear for women, including formal shirts, blazers and trousers. For winter office outfits, layer a knit top or coat over your workwear. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter wear for women in India, from puffer jackets and long coats to sweaters, cardigans and thermal layers. For cold mornings, layer a thermal base with knitwear and a jacket; for milder days, a cardigan or sweatshirt may be enough. For office outfits, try a tailored coat over trousers and a knit top. Compare fabric, lining, measurements and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
+      <div className="shopping-collection-hero">      <p className="mt-0 text-xs font-semibold uppercase tracking-widest text-accent">Fashion / {isFormal ? "Formal Wear" : isWinter ? "Winter Wear" : isAccessories ? "Fashion Accessories" : "Everyday Fashion"}</p>
+      <h1 className="mt-3 text-2xl sm:text-4xl font-semibold text-primary">{isWinter ? "Winter Wear for Women in India" : isFormal ? "Office & Formal Wear for Women" : details.title}</h1>
+</div>
+      <section className="mt-4" aria-label={isFormal ? "Formal Wear Picks" : isWinter ? "Winter Wear Picks" : isAccessories ? "Fashion Accessories Picks" : "Everyday Fashion Picks"}>
+        <div className="shopping-heading"><h2 className="text-2xl font-semibold text-primary">{isWinter ? "Women's Winter Wear Collection" : details.title + " Picks"}</h2><span role="status" className="text-sm text-primary">{visibleCount} of {currentProducts.length} items</span></div>
+        {isWinter && <div className="shopping-filters" aria-label="Winter wear filters">{["All","Jackets & coats","Knitwear","Thermals","Other"].map((label,i)=><button type="button" key={label} aria-pressed={activeFilter===(i===0?"all":String(i-1))} onClick={()=>setGroupFilter(i===0?"all":String(i-1))}>{label}</button>)}</div>}
+        <div className="flex flex-wrap items-center gap-2 my-3"><label className="sr-only" htmlFor="fashion-search">Search this collection</label><input id="fashion-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search products or brands" className="min-h-11 flex-1 min-w-0 rounded-lg border border-border bg-background px-3"/>{(query || activeFilter!=="all") && <button className="shopping-more min-h-11" onClick={()=>{setQuery("");setGroupFilter("all")}}>Clear filters</button>}</div>
+        <AffiliateNotice compact/>
+        {visibleCount===0 && <p className="my-4">No matching products. Try clearing filters.</p>}
+        {filteredGroups.map((group) => (
+          <div key={group.title} id={isWinter ? `winter-group-${group.index}` : undefined} className="mt-5 scroll-mt-24" hidden={!group.products.length}>
+            {isWinter && <h3 className="text-xl font-semibold text-primary">{group.title}</h3>}
+            <ShoppingGrid>{group.products.slice(0,4).map(p=><ShoppingPick key={p.asin} headingLevel={isWinter?4:3} name={p.brand && p.brand!=="Unspecified" ? p.brand+" "+p.title : p.title} benefit={bestFor(p.title)} check={p.tip+" "+p.detail} url={p.affiliate} image={p.image}/>)}</ShoppingGrid>
+            {isWinter && group.index===0 && activeFilter==="all" && !query && <div className="grid gap-2 md:grid-cols-3 mb-4"><Link to="/guides/$slug" params={{slug:"winter-office-outfits-for-women-india"}} className="shopping-guide-link">Winter office outfits →</Link><Link to="/guides/$slug" params={{slug:"best-thermal-wear-for-women-india"}} className="shopping-guide-link">Thermal wear guide →</Link><Link to="/guides/$slug" params={{slug:"16-winter-jackets-coats-for-women"}} className="shopping-guide-link">Winter jackets and coats →</Link></div>}
+            {group.products.length>4 && <ShoppingGrid>{group.products.slice(4).map(p=><ShoppingPick key={p.asin} headingLevel={isWinter?4:3} name={p.brand && p.brand!=="Unspecified" ? p.brand+" "+p.title : p.title} benefit={bestFor(p.title)} check={p.tip+" "+p.detail} url={p.affiliate} image={p.image}/>)}</ShoppingGrid>}
+          </div>
+        ))}
+      </section>
+      <section className="mt-8 max-w-3xl">      <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore office wear for women, including formal shirts, blazers and trousers. For winter office outfits, layer a knit top or coat over your workwear. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter wear for women in India, from puffer jackets and long coats to sweaters, cardigans and thermal layers. For cold mornings, layer a thermal base with knitwear and a jacket; for milder days, a cardigan or sweatshirt may be enough. For office outfits, try a tailored coat over trousers and a knit top. Compare fabric, lining, measurements and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
       {(isFormal || isWinter) && <p className="mt-6"><Link to="/guides/$slug" params={{ slug: "winter-office-outfits-for-women-india" }} className="font-semibold text-primary underline">Explore winter office wear ideas and shopping picks</Link></p>}
       {isWinter && <p className="mt-6"><Link to="/guides/$slug" params={{ slug: "best-thermal-wear-for-women-india" }} className="font-semibold text-primary underline">Compare 6 thermal wear options for women</Link></p>}
       {isWinter && <Link to="/guides/$slug" params={{ slug: "16-winter-jackets-coats-for-women" }} className="mt-6 inline-block font-semibold text-primary underline">Read our guide to 16 winter jackets and coats</Link>}
-      <section className="mt-12" aria-label={isFormal ? "Formal Wear Picks" : isWinter ? "Winter Wear Picks" : isAccessories ? "Fashion Accessories Picks" : "Everyday Fashion Picks"}>
-        <h2 className="text-2xl font-semibold text-primary">{isWinter ? "Women's Winter Wear Collection" : details.title + " Picks"}</h2>
-        {isWinter && <nav aria-label="Winter collection sections" className="mt-4 flex flex-wrap gap-3">{groups.map((group, index) => <a key={group.title} href={`#winter-group-${index}`} className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary underline">{group.title}</a>)}</nav>}
-        {groups.map((group, index) => (
-        <div key={group.title} id={isWinter ? `winter-group-${index}` : undefined} className="mt-6 scroll-mt-24">
-        {isWinter && <h3 className="mb-4 text-xl font-semibold text-primary">{group.title}</h3>}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {group.products.map(p => (
-            <article key={p.asin} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="flex aspect-[4/3] items-center justify-center bg-white p-3">{p.image ? <img src={p.image} alt={p.title} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain" /> : <span className="text-sm text-muted-foreground">View product photos on Amazon</span>}</div>
-              <div className="p-5">
-                {p.brand && !isWinter && <p className="text-xs font-semibold uppercase text-accent">{p.brand}</p>}
-                {isWinter ? <h4 className="mt-2 text-lg font-semibold text-primary">{p.title}</h4> : <h3 className="mt-2 text-lg font-semibold text-primary">{p.title}</h3>}
-                <p className="mt-3 text-sm text-muted-foreground"><strong className="text-foreground">Best for:</strong> {bestFor(p.title)}</p>
-                <p className="mt-2 text-sm text-muted-foreground"><strong className="text-foreground">Style tip:</strong> {p.tip}</p>
-                <p className="mt-2 text-sm text-muted-foreground"><strong className="text-foreground">Why consider it:</strong> {p.detail}</p>
-                <a href={p.affiliate} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">View on Amazon ↗</a>
-              </div>
-            </article>
-          ))}
-        </div>
-        </div>
-        ))}
-      </section>
+</section>
       {isWinter && <section className="mt-12 max-w-3xl space-y-4" aria-labelledby="winter-buying-tips">
         <h2 id="winter-buying-tips" className="text-2xl font-semibold text-primary">How to choose winter wear for women</h2>
         <p className="text-muted-foreground"><strong>Jackets and coats:</strong> Compare lining, closures and room for layers. A long coat can work with office trousers, while a puffer jacket is a casual layering option.</p>
         <p className="text-muted-foreground"><strong>Sweaters and thermals:</strong> Check fabric composition, care instructions and size charts. Choose layers according to your local weather and daily activities.</p>
-        <p className="text-muted-foreground">For more outfit ideas, explore our <Link to="/fashion/formal" className="font-semibold text-primary underline">formal wear collection</Link> and <Link to="/fashion/everyday" className="font-semibold text-primary underline">everyday fashion picks</Link>.</p>
+        <p className="text-muted-foreground">For more outfit ideas, explore our <Link to="/fashion/$category" params={{category:"formal"}} className="font-semibold text-primary underline">formal wear collection</Link> and <Link to="/fashion/$category" params={{category:"everyday"}} className="font-semibold text-primary underline">everyday fashion picks</Link>.</p>
       </section>}
       <p className="mt-10 text-xs text-muted-foreground">Some links are affiliate links. We may earn a commission from qualifying purchases. Confirm details on Amazon.</p>
     </main>
@@ -268,3 +272,4 @@ function FashionCategoryPage() {
     </main>
   );
 }
+

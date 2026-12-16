@@ -1,5 +1,6 @@
+import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 
 const westernProducts = [
@@ -28,35 +29,22 @@ export const Route = createFileRoute("/fashion/western")({
 
 function WesternWearPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6">
       <Link to="/fashion" className="text-sm font-semibold text-primary underline underline-offset-4">← All Fashion categories</Link>
-      <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Fashion / Western Wear</p>
+      <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Fashion / Western Wear</p>
       <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">Western Wear</h1>
       <p className="mt-4 max-w-3xl text-muted-foreground">Explore dresses, tops and Western outfits with practical styling suggestions. More Western Wear products will be added as the collection grows.</p>
-      <section id="western-products" className="mt-14 scroll-mt-24" aria-labelledby="western-products-heading">
+      <section id="western-products" className="mt-6 scroll-mt-24" aria-labelledby="western-products-heading">
         <h2 id="western-products-heading" className="text-2xl font-semibold text-primary">Western Wear Picks</h2>
         <p className="mt-2 text-sm text-muted-foreground">15 of 15 Western Wear picks added with supplied product image URLs and affiliate links. Styling suggestions are editorial ideas, not customer testimonials. Confirm sizes, materials and variants on Amazon before ordering.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {westernProducts.map((product) => (
-            <article key={product.asin} className="overflow-hidden rounded-2xl border border-border bg-card">
-              <div className="flex aspect-[4/3] items-center justify-center bg-white p-3">
-                <img src={product.image} alt={`${product.brand} ${product.title}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-contain" />
-              </div>
-              <div className="p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-accent">{product.brand}</p>
-                <h3 className="mt-2 text-lg font-semibold text-primary">{product.title}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{product.detail}</p>
-                <p className="mt-3 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Best for:</strong> {product.consider}</p>
-                <p className="mt-2 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Style tip:</strong> {product.styleTip}</p>
-                <p className="mt-2 text-sm text-muted-foreground"><strong className="font-semibold text-foreground">Why consider it:</strong> {product.whyConsider}</p>
-                <a href={product.affiliate} target="_blank" rel="sponsored noopener noreferrer" className="mt-5 inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90">View on Amazon <ArrowUpRight className="h-4 w-4" /></a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <AffiliateNotice compact/>
+        <ShoppingGrid>
+          {westernProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.consider} check={product.detail+" "+product.styleTip+" "+product.whyConsider} url={product.affiliate} image={product.image}/>) }
+        </ShoppingGrid>
       </section>
 
       <p className="mt-10 text-xs text-muted-foreground">Some links on this page are affiliate links. We may earn a commission from qualifying purchases. Verify product details, size and availability on Amazon.</p>
     </main>
   );
 }
+

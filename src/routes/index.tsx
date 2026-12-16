@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Heart, ShieldCheck } from "lucide-react";
 import { products } from "@/data/products";
+import { guides } from "@/data/guides";
+import { AffiliateNotice } from "@/components/AffiliateNotice";
+import { ShoppingPick, ShoppingGrid } from "@/components/ShoppingPick";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -28,41 +31,6 @@ const fashion = [
   { title: "Accessories", subtitle: "Small details, a fresh look", href: "/fashion/accessories", image: "https://m.media-amazon.com/images/I/71okMzeZh6L._SY695_.jpg" },
 ] as const;
 
-const heroFashion = [
-  {
-    title: "Formal Wear",
-    href: "/fashion/formal",
-    image: "https://m.media-amazon.com/images/I/41sClR5soBL._AC_AIweblab1392912,T3_FMavif_SF702.0,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
-    alt: "Pink blazer and matching formal trousers",
-    width: 211,
-    height: 610,
-    tileClass: "bg-[#f2e6df]",
-    imageClass: "object-cover object-[center_23%]",
-  },
-  {
-    title: "Winter looks",
-    href: "/fashion/winter",
-    image: "https://m.media-amazon.com/images/I/81vJBqU364L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
-    alt: "Cream puffer jacket for winter",
-    width: 1018,
-    height: 849,
-    tileClass: "bg-[#eee1d8]",
-    imageClass: "object-contain p-2",
-  },
-  {
-    title: "Accessories",
-    href: "/fashion/accessories",
-    image: "https://m.media-amazon.com/images/I/71lMO8W0KhL._AC_AIweblab1392912,T3_FMavif_SF1042.5,868.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
-    alt: "Pink flower pendant necklace",
-    width: 1041,
-    height: 868,
-    tileClass: "bg-[#f4e8eb]",
-    imageClass: "object-contain p-2 pb-9 sm:pb-10",
-  },
-] as const;
-
-const heroLabelClass = "absolute bottom-2 left-2 rounded-full bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-primary shadow-sm sm:bottom-3 sm:left-3 sm:px-3";
-
 const beautyCategories = [
   { title: "Skincare", subtitle: "A little care, every day", href: "/skincare", image: "" },
   { title: "Hair Care", subtitle: "For your wash-day routine", href: "/haircare", image: "" },
@@ -87,37 +55,30 @@ const stories = [
 
 function Home() {
   const beautyPicks = beautyAsins.map(asin => products.find(p => p.asin === asin)).filter((p): p is (typeof products)[number] => Boolean(p));
+  const winterGuides = ["winter-office-outfits-for-women-india", "best-thermal-wear-for-women-india", "16-winter-jackets-coats-for-women"].flatMap(slug => guides.filter(g => g.slug === slug));
+  const picks = winterGuides.flatMap(g=>g.fashionPicks ?? []).filter(p=>p.image);
+  const seasonalPicks = [...new Map([/puffer/i,/coat/i,/sweater|cardigan|knit/i,/thermal/i].flatMap(pattern=>picks.find(p=>pattern.test(p.name)) ?? []).concat(picks).map(p=>[p.url,p])).values()].slice(0,4);
   return (
     <main className="pb-20">
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-[#f8e9eb] via-[#fff9f7] to-[#f4e9d8]">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-12 sm:px-6 md:grid-cols-[1.05fr_.95fr] md:py-20">
-          <div className="relative z-10">
-            <p className="text-xs font-semibold uppercase tracking-[.25em] text-primary">Fashion • Beauty • Your everyday style</p>
-            <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.1] text-primary sm:text-5xl lg:text-6xl">Women’s Fashion &amp; Beauty <em className="text-accent">Finds in India.</em></h1>
-            <p className="mt-5 max-w-lg text-base leading-8 text-foreground/75">Some mornings, choosing what to wear takes longer than getting ready. On others, your skin feels dry or your hair has a mind of its own. SkinAndShade brings everyday fashion ideas and beauty essentials together, so you can start with what you actually need. Browse kurta sets for family gatherings, comfortable office wear, casual outfits for weekends and winter wear for women. In beauty, explore skincare, hair care, fragrance and personal-care options without feeling that you need to buy everything at once. Our guides explain common questions in simple language, from choosing a moisturiser to building an outfit around clothes you already own. We share product details and styling ideas to help you compare options, not promises that every item will work for everyone. When something catches your eye, open its Amazon listing to check the current price, size, ingredients, seller and reviews before you decide.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/fashion" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">Explore fashion <ArrowRight size={17}/></Link>
-              <Link to="/guides" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-primary px-6 py-3 text-sm font-semibold text-primary hover:bg-primary/5">Read beauty guides <ArrowRight size={17}/></Link>
-            </div>
-          </div>
-          <div className="grid h-[400px] grid-cols-2 grid-rows-1 gap-2 sm:h-[450px] sm:gap-3">
-            <a href="/fashion/everyday" className="group relative grid min-h-0 grid-rows-2 gap-1 overflow-hidden rounded-[2rem] bg-[#f0dedc]">
-              <img src="https://m.media-amazon.com/images/I/71Gqdg+LZmL._SX679_.jpg" alt="Blue striped shirt worn with blue jeans" fetchPriority="high" loading="eager" decoding="async" width={679} height={566} className="h-full min-h-0 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-              <img src="https://m.media-amazon.com/images/I/81i0qvJAmsL._SX679_.jpg" alt="Cream printed co-ord set with wide-leg trousers" loading="lazy" decoding="async" width={679} height={566} className="h-full min-h-0 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-              <span className={heroLabelClass}>Everyday <span aria-hidden="true">↗</span></span>
-            </a>
-            <div className="grid min-h-0 grid-rows-3 gap-2 sm:gap-3">
-              {heroFashion.map(({ title, href, image, alt, width, height, tileClass, imageClass }) => (
-                <a key={href} href={href} className={`group relative min-h-0 overflow-hidden rounded-[1.5rem] ${tileClass}`}>
-                  <img src={image} alt={alt} loading="lazy" decoding="async" width={width} height={height} className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${imageClass}`} />
-                  <span className={heroLabelClass}>{title} <span aria-hidden="true">↗</span></span>
-                </a>
-              ))}
-            </div>
+      <section className="shopping-hero mx-auto mt-4 max-w-[1260px]">
+        <div className="shopping-hero-copy">
+          <h1 className="text-primary">Women’s Fashion &amp; Beauty <em>Finds in India.</em></h1>
+          <div className="flex flex-wrap gap-2 mt-3">
+            <Link to="/fashion/$category" params={{category:"winter"}} className="shopping-button">Explore winter wear <ArrowRight size={16}/></Link>
+            <Link to="/skincare" className="shopping-button shopping-secondary">Skincare <ArrowRight size={16}/></Link>
           </div>
         </div>
+        <div className="shopping-hero-art"><img src="/winter-style-inspiration.jpg" alt="Illustrative winter outfit inspiration" fetchPriority="high" width={620} height={150} className="shopping-hero-image"/><span>Style inspiration</span></div>
       </section>
-
+      <section className="shopping-section" aria-labelledby="seasonal-heading">
+        <div className="shopping-heading"><h2 id="seasonal-heading">Winter picks</h2><Link to="/fashion/$category" params={{category:"winter"}} className="shopping-more">View all →</Link></div>
+        <AffiliateNotice compact />
+        <ShoppingGrid>{seasonalPicks.map(p => <ShoppingPick key={p.url} {...p}/>)}</ShoppingGrid>
+      </section>
+      <section className="shopping-section" aria-labelledby="winter-guides">
+        <div className="shopping-heading"><h2 id="winter-guides">Winter buying guides</h2><a href="/fashion#fashion-articles" className="shopping-more">All guides →</a></div>
+        <div className="grid gap-3 md:grid-cols-3">{winterGuides.map(g => <Link key={g.slug} to="/guides/$slug" params={{slug:g.slug}} className="shopping-guide-link">{g.fashionPicks?.find(p=>p.image)?.image && <img src={g.fashionPicks.find(p=>p.image)?.image} alt="" width={96} height={96} loading="lazy"/>}<span>{g.title}<small>Read guide →</small></span></Link>)}</div>
+      </section>
       <section className="mx-auto max-w-6xl px-5 pt-16 sm:px-6" aria-labelledby="fashion-heading">
         <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-primary">Find your look</p><h2 id="fashion-heading" className="mt-2 text-3xl font-semibold text-primary sm:text-4xl">What are you dressing for?</h2><p className="mt-3 max-w-2xl text-muted-foreground">A family function, a workday or a quiet weekend? Start with what feels right for you.</p></div><Link to="/fashion" className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">See all fashion <ArrowRight size={16}/></Link></div>
         <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">
@@ -151,7 +112,8 @@ function Home() {
         <div className="mt-7 grid gap-5 md:grid-cols-3">{stories.map(s => <a key={s.href} href={s.href} className="group rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-lg"><div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary"><BookOpen size={15}/>{s.tag}</div><h3 className="mt-4 text-xl font-semibold leading-snug text-primary">{s.title}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{s.intro}</p><span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary">Read the guide <ArrowRight size={16}/></span></a>)}</div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 sm:px-6"><div className="grid gap-6 rounded-3xl border border-border bg-card p-7 sm:grid-cols-[auto_1fr] sm:p-9"><Heart className="h-8 w-8 text-accent"/><div><h2 className="text-2xl font-semibold text-primary">A thoughtful way to shop</h2><p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">We bring outfit ideas, product information and simple buying tips together so you can choose what works for you. We don't personally test every item, and prices, sizes and availability may change. Always check the latest details with the seller before ordering.</p><p className="mt-3 flex items-start gap-2 text-sm leading-7 text-muted-foreground"><ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-accent"/>Some links are affiliate links. As an Amazon Associate, we earn from qualifying purchases, at no extra cost to you.</p><Link to="/editorial-policy" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">How we choose what to share <ArrowRight size={15}/></Link></div></div></section>
+      <section className="mx-auto max-w-6xl px-5 sm:px-6"><p className="mb-6 text-sm leading-7 text-muted-foreground">Some mornings, choosing what to wear takes longer than getting ready. On others, your skin feels dry or your hair has a mind of its own. SkinAndShade brings everyday fashion ideas and beauty essentials together, so you can start with what you actually need. Browse kurta sets for family gatherings, comfortable office wear, casual outfits for weekends and winter wear for women. In beauty, explore skincare, hair care, fragrance and personal-care options without feeling that you need to buy everything at once. Our guides explain common questions in simple language, from choosing a moisturiser to building an outfit around clothes you already own. We share product details and styling ideas to help you compare options, not promises that every item will work for everyone. When something catches your eye, open its Amazon listing to check the current price, size, ingredients, seller and reviews before you decide.</p><div className="grid gap-6 rounded-3xl border border-border bg-card p-7 sm:grid-cols-[auto_1fr] sm:p-9"><Heart className="h-8 w-8 text-accent"/><div><h2 className="text-2xl font-semibold text-primary">A thoughtful way to shop</h2><p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">We bring outfit ideas, product information and simple buying tips together so you can choose what works for you. We don't personally test every item, and prices, sizes and availability may change. Always check the latest details with the seller before ordering.</p><p className="mt-3 flex items-start gap-2 text-sm leading-7 text-muted-foreground"><ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-accent"/>Some links are affiliate links. As an Amazon Associate, we earn from qualifying purchases, at no extra cost to you.</p><Link to="/editorial-policy" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">How we choose what to share <ArrowRight size={15}/></Link></div></div></section>
     </main>
   );
 }
+

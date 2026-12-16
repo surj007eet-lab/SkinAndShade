@@ -1,6 +1,7 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { guides } from "@/data/guides";
 import { products } from "@/data/products";
+import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { ProductCard } from "@/components/ProductCard";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { breadcrumbSchema, jsonLd, pageHead, pageUrl, SITE_URL } from "@/lib/seo";
@@ -21,13 +22,18 @@ function GuidePage() {
   const guide = Route.useLoaderData();
   const inlineAsins = new Set(guide.blocks.map(block => block.productAsin).filter(Boolean));
   const remainingAsins = guide.productAsins.filter(asin => !inlineAsins.has(asin));
-  return <main id="main-content" className="mx-auto max-w-4xl px-4 pt-10 sm:px-6">
+  return <main id="main-content" className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
     <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-primary"><Link to="/">Home</Link><span aria-hidden>/</span><Link to={guide.kind === "fashion" ? "/fashion" : "/guides"}>{guide.kind === "fashion" ? "Fashion" : "Beauty guides"}</Link><span aria-hidden>/</span><span className="text-muted-foreground">{guide.title}</span></nav>
     <article>
-      <p className="mt-8 text-xs text-muted-foreground">Editorially updated <time dateTime={guide.updated}>{new Date(guide.updated + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · {guide.readTime}</p>
-      <h1 className="mt-3 text-4xl font-semibold leading-tight text-primary sm:text-5xl">{guide.title}</h1>
-      <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.excerpt}</p>
-      <div className="mt-5"><AffiliateNotice /></div>
+      <p className="mt-4 text-xs text-muted-foreground">Editorially updated <time dateTime={guide.updated}>{new Date(guide.updated + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · {guide.readTime}</p>
+      <h1 className="mt-3 text-2xl font-semibold leading-tight text-primary sm:text-4xl">{guide.title}</h1>
+      <p className="mt-2 text-sm leading-relaxed sm:text-base text-muted-foreground">{guide.excerpt}</p>
+      <div className="mt-5"><AffiliateNotice compact /></div>
+      {(guide.fashionPicks?.length || guide.productAsins.length || inlineAsins.size) ? <section className="mt-5" aria-labelledby="quick-picks">
+        <h2 id="quick-picks" className="text-2xl font-semibold text-primary">Products at a glance</h2>
+        <ShoppingGrid>{guide.fashionPicks?.length ? [...new Map(guide.fashionPicks.map(p=>[p.url,p])).values()].slice(0,4).map(p=><ShoppingPick key={p.url} {...p}/>) : [...new Set([...guide.productAsins,...inlineAsins])].flatMap(asin=>products.filter(p=>p.asin===asin)).slice(0,4).map(p=><ProductCard key={p.asin} product={p}/>)}</ShoppingGrid>
+        <a href="#guide-details" className="shopping-more">Read the full guide ↓</a>
+      </section> : null}
       {guide.blocks.some(block => block.heading) && (
         <nav aria-label="On this page" className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-6">
           <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">On this page</h2>
@@ -42,7 +48,7 @@ function GuidePage() {
           </ol>
         </nav>
       )}
-      <div className="mt-10 max-w-3xl space-y-9">
+      <div id="guide-details" className="mt-10 max-w-3xl space-y-9 scroll-mt-24">
         {guide.blocks.map((block, i) => {
           const inlinePick = guide.slug === "winter-office-outfits-for-women-india" && block.heading ? guide.fashionPicks?.[Number(block.heading.match(/^([1-5])\.\s/)?.[1] ?? 0) - 1] : guide.slug === "16-winter-jackets-coats-for-women" && block.heading ? guide.fashionPicks?.find(p => block.heading?.replace(/^\d+\.\s*/, "") === p.name) : undefined;
           const inlineProduct = block.productAsin ? products.find(p => p.asin === block.productAsin) : undefined;
@@ -77,3 +83,4 @@ function GuidePage() {
     <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Continue reading</h2><ul className="mt-4 space-y-3">{guide.related.map(slug => { const related = guides.find(g => g.slug === slug); return related ? <li key={slug}><Link to="/guides/$slug" params={{slug}} className="text-primary underline">{related.title}</Link></li> : null; })}</ul>{guide.kind === "fashion" ? <p className="mt-5"><Link to="/fashion" className="text-primary underline">Explore fashion collections</Link> · <Link to="/fashion/ethnic" className="text-primary underline">Ethnic wear</Link> · <Link to="/fashion/western" className="text-primary underline">Western wear</Link></p> : <p className="mt-5"><Link to="/skincare" className="text-primary underline">Skincare</Link> · <Link to="/sunscreen" className="text-primary underline">Sunscreen</Link> · <Link to="/serums" className="text-primary underline">Serums</Link> · <Link to="/moisturizers" className="text-primary underline">Moisturizers</Link></p>}</section>
   </main>;
 }
+

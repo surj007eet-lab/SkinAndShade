@@ -19,6 +19,7 @@
 - [x] Add the two new Everyday outfit photos to the homepage hero's Everyday style panel and place the white-shirt photo as its own Everyday essentials panel in the hero.
 
 ## Phase 2 — Fashion expansion and site improvements
+- Implement the approved screenshot-aligned browsing redesign on `ui-redesign-preview`; keep catalogue, guide content, SEO, links and publishing automation unchanged.
 - Add Fashion menu and homepage subcategory discovery blocks below Beauty; link to the user-supplied Amazon Fashion affiliate URL `https://link.amazon/A0aNtzL4K`.
 - Improve homepage branding, category presentation, typography and mobile navigation using FindsVault as design inspiration, without copying its content.
 - Verify all 60 existing beauty product images, exact product identities, affiliate links and descriptions.

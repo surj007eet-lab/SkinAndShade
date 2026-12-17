@@ -132,5 +132,16 @@
     "hook": "What to wear to the next wedding? 7 looks beyond the usual outfit",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-16T20:55:43.415036+05:30"
+  },
+  "2026-12-17-am": {
+    "campaign_revision": "",
+    "slug": "frizzy-hair-after-washing",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Hair Gets Frizzy After Washing? Try These Small Changes",
+    "photo_id": "8467970",
+    "hook": "Frizzy after every hair wash? Check your towel before your serum",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-17T14:05:35.653690+05:30"
   }
 }

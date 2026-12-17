@@ -648,82 +648,91 @@ export const guides: Guide[] = [
   },
 {
   "slug": "elegant-wedding-guest-outfits",
-  "title": "7 Elegant Wedding Guest Outfit Ideas for Women in India",
-  "excerpt": "Confused about what to wear to your next wedding? Explore seven traditional and contemporary outfit ideas, with styling tips and shopping considerations.",
+  "title": "Winter Wedding Outfits for Women in India: 7 Guest Looks",
+  "excerpt": "What to wear to a winter wedding in India, from daytime pheras to an outdoor sangeet. Compare seven outfit and layering picks, including a velvet sharara, an Anarkali and an embroidered shawl.",
   "kind": "fashion",
-  "updated": "2026-11-27",
+  "updated": "2026-12-17",
   "readTime": "5 min read",
   "productAsins": [],
   "related": [
-    "what-to-wear-to-an-indian-wedding"
+    "what-to-wear-to-an-indian-wedding",
+    "best-thermal-wear-for-women-india"
   ],
   "sources": [],
   "blocks": [
     {
-      "body": "A wedding invitation often brings one big question: what should I wear? From a colourful mehendi to an evening reception, each function calls for a slightly different look. You do not need a completely new wardrobe for every celebration. Start with the occasion, your comfort and the accessories you already own. Here are seven outfit ideas to explore."
+      "body": "A daytime wedding and an outdoor reception can feel like two different seasons. Start with the coldest part of the event, not just the invitation photo. These seven winter wedding outfit ideas cover everything from a simple kurta to a dressier lehenga, plus one layer that works with clothes you already own."
     },
     {
-      "heading": "Choosing a look for the occasion",
-      "body": "For daytime functions, consider colourful prints or lighter-looking ethnic styles. For evening celebrations, embroidery, deeper colours and contemporary silhouettes can work well. Check the invitation and venue before choosing."
+      "heading": "Daytime pheras: keep the layers easy to remove",
+      "body": "A straight kurta with trousers or a Banarasi-style saree works when you’ll be moving between sun and shade. Carry an embroidered shawl if the ceremony may continue after sunset. Try the whole outfit with your shoes before deciding whether you need an alteration."
     },
     {
-      "heading": "Shopping on a budget",
-      "body": "Set a budget for the complete outfit, including alterations, footwear and accessories. Check the current Amazon price for your selected size and colour; prices are not verified here. Compare measurements, fabric, included pieces, delivery dates and return terms."
+      "heading": "Outdoor sangeet: velvet sharara or a layered Anarkali?",
+      "body": "Pick the velvet sharara if you want room to dance and prefer a separate top and bottom. Pick the Anarkali if you want a simpler silhouette and a base layer underneath. Fit and lining matter more than the product photo. For a grassy venue, choose flats or block heels rather than narrow heels."
     },
     {
-      "heading": "Frequently asked questions",
-      "body": "Can I wear Western wear to an Indian wedding? Yes, where the dress code and occasion allow it. What should I wear to a daytime wedding? A saree, kurta set or Anarkali can be a good starting point. How can I avoid overspending? Reuse accessories and compare the full cost before ordering."
+      "heading": "Evening reception: style a saree or lehenga for the cold",
+      "body": "Try a sleeved blouse under a saree or a cropped layer over the lehenga. Put the shawl on before you leave home and check that it doesn’t catch on embroidery. If you already own a dressy outfit, buy or borrow the layer first rather than starting over."
+    },
+    {
+      "heading": "What to check before buying",
+      "body": "Check the actual fabric, included pieces, measurements and delivery to your PIN code. Leave time to try the outfit on and arrange alterations. Compare the total cost with shoes and accessories you already own; the Amazon price and availability can change by size and colour."
+    },
+    {
+      "heading": "Can I wear an outfit I already own to a winter wedding?",
+      "body": "Yes. Add a fitted base layer where it will not show, choose closed shoes if the venue is cold, and use a shawl that matches at least two outfits. For an indoor event, keep the warm layer removable rather than buying a heavier outfit you may not wear again."
     }
   ],
   "fashionPicks": [
     {
-      "name": "Orange embroidered palazzo set",
-      "benefit": "A bright embroidered look for mehendi or a daytime family celebration. Pair with small gold-toned earrings and neutral sandals.",
-      "check": "Confirm the set contents, lining and measurements.",
-      "url": "https://link.amazon/B0akvQiib",
-      "image": "https://m.media-amazon.com/images/I/710bSbI-bPL._SX679_.jpg"
+      "name": "Velvet embroidered sharara",
+      "benefit": "For an outdoor sangeet or reception, put the velvet closest to your body and carry a removable top layer. Wide legs give you space to move on the dance floor.",
+      "check": "Check the lining, sleeve length, and whether the dupatta is included.",
+      "url": "https://link.amazon/B000FWMc4",
+      "image": "https://m.media-amazon.com/images/I/614z0CvW81L._AC_AIweblab1392912,T3_FMavif_SF988.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "Anarkali suit with dupatta",
-      "benefit": "A flowing traditional silhouette for a sangeet or family function. Keep accessories simple and let the flare stand out.",
-      "check": "Check the length, fabric and included dupatta.",
-      "url": "https://link.amazon/B0auHqShL",
-      "image": "https://m.media-amazon.com/images/I/81qbKcSSMdL._SX679_.jpg"
+      "name": "Maadwara embroidered straight kurta",
+      "benefit": "A straight kurta is a simple option for daytime pheras. Pair it with trousers you already own and carry a shawl for when the ceremony runs late.",
+      "check": "Check the fabric and whether the listing includes only the kurta.",
+      "url": "https://link.amazon/B00Wf3D1R",
+      "image": "https://m.media-amazon.com/images/I/61CSrXLy7oL._AC_AIweblab1392912,T3_FMavif_SF879.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "Burgundy bodycon dress",
-      "benefit": "A contemporary option for a cocktail party or reception where Western outfits suit the dress code. Try a compact clutch and simple heels.",
-      "check": "Check stretch, fit and the event dress code.",
-      "url": "https://link.amazon/B0aDSlvfj",
-      "image": "https://m.media-amazon.com/images/I/81vt5cFL9XL._SX679_.jpg"
+      "name": "MOKOSH embroidered Anarkali",
+      "benefit": "A flared Anarkali is an easy starting point for an evening ceremony. Try it with closed juttis and a fitted base layer if the bodice has room.",
+      "check": "Confirm the fabric, size measurements, hem length and pieces included.",
+      "url": "https://link.amazon/B0byNEn0K",
+      "image": "https://m.media-amazon.com/images/I/712MFsWiLdL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "Cream palazzo set with pink floral cape",
-      "benefit": "A fusion look with an embroidered top, wide-leg bottoms and a floral cape. Pair with understated jewellery for a reception or daytime celebration.",
-      "check": "Confirm the cape and other pieces are included.",
-      "url": "https://link.amazon/B0ahMRwj0",
-      "image": "https://m.media-amazon.com/images/I/61vONyXM+CL._SX679_.jpg"
+      "name": "MOKOSH embroidered sharara",
+      "benefit": "Choose this for an indoor sangeet when you want a festive outfit with room to sit and dance. Keep the dupatta pinned so it stays out of your way.",
+      "check": "Check the exact set contents and trouser length.",
+      "url": "https://link.amazon/B07uGum1D",
+      "image": "https://m.media-amazon.com/images/I/819-3hSakiL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "Pink embroidered saree",
-      "benefit": "A traditional pink saree with decorative embroidery for a wedding ceremony. Try gold-toned earrings and a neat pallu drape.",
-      "check": "Check blouse-piece details, fabric and saree length.",
-      "url": "https://link.amazon/B0fkXdmw0",
-      "image": "https://m.media-amazon.com/images/I/A1QIyACvANL._SX679_.jpg"
+      "name": "Yashika Banarasi-style saree",
+      "benefit": "A saree with a decorative border works for pheras or a reception. A long-sleeve blouse and a shawl over the opposite shoulder make the look easier to wear outside.",
+      "check": "Check the fibre and blouse-piece details. A Banarasi-style listing does not establish pure silk.",
+      "url": "https://link.amazon/B040JSNhb",
+      "image": "https://m.media-amazon.com/images/I/91IwtCzR+5L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "Mocha brown Anarkali",
-      "benefit": "An earthy-toned tiered Anarkali with an embroidered neckline and matching dupatta. Style with metallic earrings for an evening gathering.",
-      "check": "Check sleeve length, sizing and included pieces.",
-      "url": "https://link.amazon/B0c9hhlR6",
-      "image": "https://m.media-amazon.com/images/I/81VXCSRaG3L._SX679_.jpg"
+      "name": "Embroidered lehenga with dupatta",
+      "benefit": "For a reception with a dressier invitation, let the embroidery do the work and bring a cropped layer that sits above the skirt waistband.",
+      "check": "Check whether the blouse is stitched, the expected alteration time, and the return terms.",
+      "url": "https://link.amazon/B0accM91O",
+      "image": "https://m.media-amazon.com/images/I/71IUKsJBRZL._AC_AIweblab1392912,T3_FMavif_SF966.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
     },
     {
-      "name": "Cream embroidered kurta set",
-      "benefit": "An understated cream outfit with a contrasting embroidered neckline and patterned dupatta. Pair with jhumkas and flats for a family function.",
-      "check": "Confirm trouser fit, fabric opacity and dupatta details.",
-      "url": "https://link.amazon/B0g4wTQXA",
-      "image": "https://m.media-amazon.com/images/I/81XyzVINmuL._SX679_.jpg"
+      "name": "SWI LABEL embroidered shawl",
+      "benefit": "The lowest-effort upgrade if you already own a saree or kurta set. Choose a colour that works with more than one outfit so you can wear it again.",
+      "check": "Confirm fibre, dimensions and care instructions rather than assuming it is wool or pashmina.",
+      "url": "https://link.amazon/B0bv29uox",
+      "image": "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
     }
   ]
 },

@@ -1,3 +1,4 @@
+import { guides } from "@/data/guides";
 import { useState } from "react";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
@@ -179,6 +180,9 @@ export const Route = createFileRoute("/fashion/$category")({
   component: FashionCategoryPage,
 });
 
+// Reuse the buyer advice on an existing guide pick when the collection shows the same listing.
+const buyingAdvice = new Map(guides.flatMap(guide => (guide.fashionPicks ?? []).filter(p => p.bestFor).map(p => [p.url, p] as const)));
+
 function FashionCategoryPage() {
   const { category } = Route.useParams();
   return <FashionCategoryContent key={category} category={category}/>;
@@ -238,15 +242,19 @@ function FashionCategoryContent({category}: {category:string}) {
         {filteredGroups.map((group) => (
           <div key={group.title} id={isWinter ? `winter-group-${group.index}` : undefined} className="mt-5 scroll-mt-24" hidden={!group.products.length}>
             {isWinter && <h3 className="text-xl font-semibold text-primary">{group.title}</h3>}
-            <ShoppingGrid>{group.products.slice(0,4).map(p=><ShoppingPick key={p.asin} headingLevel={isWinter?4:3} name={p.brand && p.brand!=="Unspecified" ? p.brand+" "+p.title : p.title} benefit={bestFor(p.title)} check={p.tip+" "+p.detail} url={p.affiliate} image={p.image}/>)}</ShoppingGrid>
+            <ShoppingGrid>{group.products.slice(0,4).map(p=><ShoppingPick key={p.asin} headingLevel={isWinter?4:3} name={p.brand && p.brand!=="Unspecified" ? p.brand+" "+p.title : p.title} benefit={buyingAdvice.get(p.affiliate)?.benefit ?? p.tip} bestFor={buyingAdvice.get(p.affiliate)?.bestFor ?? bestFor(p.title)} fabric={buyingAdvice.get(p.affiliate)?.fabric} fit={buyingAdvice.get(p.affiliate)?.fit} drawback={buyingAdvice.get(p.affiliate)?.drawback} check={buyingAdvice.get(p.affiliate)?.check ?? p.detail} url={p.affiliate} image={p.image}/>)}</ShoppingGrid>
             {isWinter && group.index===0 && activeFilter==="all" && !query && <div className="grid gap-2 md:grid-cols-3 mb-4"><Link to="/guides/$slug" params={{slug:"winter-office-outfits-for-women-india"}} className="shopping-guide-link">Winter office outfits →</Link><Link to="/guides/$slug" params={{slug:"best-thermal-wear-for-women-india"}} className="shopping-guide-link">Thermal wear guide →</Link><Link to="/guides/$slug" params={{slug:"16-winter-jackets-coats-for-women"}} className="shopping-guide-link">Winter jackets and coats →</Link></div>}
-            {group.products.length>4 && <ShoppingGrid>{group.products.slice(4).map(p=><ShoppingPick key={p.asin} headingLevel={isWinter?4:3} name={p.brand && p.brand!=="Unspecified" ? p.brand+" "+p.title : p.title} benefit={bestFor(p.title)} check={p.tip+" "+p.detail} url={p.affiliate} image={p.image}/>)}</ShoppingGrid>}
+            {group.products.length>4 && <ShoppingGrid>{group.products.slice(4).map(p=><ShoppingPick key={p.asin} headingLevel={isWinter?4:3} name={p.brand && p.brand!=="Unspecified" ? p.brand+" "+p.title : p.title} benefit={buyingAdvice.get(p.affiliate)?.benefit ?? p.tip} bestFor={buyingAdvice.get(p.affiliate)?.bestFor ?? bestFor(p.title)} fabric={buyingAdvice.get(p.affiliate)?.fabric} fit={buyingAdvice.get(p.affiliate)?.fit} drawback={buyingAdvice.get(p.affiliate)?.drawback} check={buyingAdvice.get(p.affiliate)?.check ?? p.detail} url={p.affiliate} image={p.image}/>)}</ShoppingGrid>}
           </div>
         ))}
       </section>
       <section className="mt-8 max-w-3xl">      <p className="mt-5 max-w-3xl text-muted-foreground">{isFormal ? "Explore office wear for women, including formal shirts, blazers and trousers. For winter office outfits, layer a knit top or coat over your workwear. Check fabric, measurements and garment details on Amazon before ordering." : isWinter ? "Explore winter wear for women in India, from puffer jackets and long coats to sweaters, cardigans and thermal layers. For cold mornings, layer a thermal base with knitwear and a jacket; for milder days, a cardigan or sweatshirt may be enough. For office outfits, try a tailored coat over trousers and a knit top. Compare fabric, lining, measurements and current product details on Amazon before ordering." : isAccessories ? "Explore jewellery, hair accessories, belts, gloves and finishing touches. Check product dimensions, materials and current details on Amazon before ordering." : "Explore casual tops, leggings, coordinated outfits, footwear and everyday essentials. Compare sizes, materials and current product details on Amazon before ordering."}</p>
       {(isFormal || isWinter) && <p className="mt-6"><Link to="/guides/$slug" params={{ slug: "winter-office-outfits-for-women-india" }} className="font-semibold text-primary underline">Explore winter office wear ideas and shopping picks</Link></p>}
       {isWinter && <p className="mt-6"><Link to="/guides/$slug" params={{ slug: "best-thermal-wear-for-women-india" }} className="font-semibold text-primary underline">Compare 6 thermal wear options for women</Link></p>}
+      {isWinter && <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+        <Link to="/guides/$slug" params={{ slug: "fleece-lined-winter-leggings-stockings-for-women-india" }} className="font-semibold text-primary underline">Fleece or sheer-look stockings? Compare five picks</Link>
+        <Link to="/guides/$slug" params={{ slug: "christmas-new-year-party-outfits-for-women-india" }} className="font-semibold text-primary underline">Sequins or a jumpsuit? Compare holiday outfits</Link>
+      </div>}
       {isWinter && <Link to="/guides/$slug" params={{ slug: "16-winter-jackets-coats-for-women" }} className="mt-6 inline-block font-semibold text-primary underline">Read our guide to 16 winter jackets and coats</Link>}
 </section>
       {isWinter && <section className="mt-12 max-w-3xl space-y-4" aria-labelledby="winter-buying-tips">
@@ -255,7 +263,6 @@ function FashionCategoryContent({category}: {category:string}) {
         <p className="text-muted-foreground"><strong>Sweaters and thermals:</strong> Check fabric composition, care instructions and size charts. Choose layers according to your local weather and daily activities.</p>
         <p className="text-muted-foreground">For more outfit ideas, explore our <Link to="/fashion/$category" params={{category:"formal"}} className="font-semibold text-primary underline">formal wear collection</Link> and <Link to="/fashion/$category" params={{category:"everyday"}} className="font-semibold text-primary underline">everyday fashion picks</Link>.</p>
       </section>}
-      <p className="mt-10 text-xs text-muted-foreground">Some links are affiliate links. We may earn a commission from qualifying purchases. Confirm details on Amazon.</p>
     </main>
   );
   }

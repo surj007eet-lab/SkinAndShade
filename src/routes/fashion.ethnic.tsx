@@ -39,11 +39,9 @@ function EthnicWearPage() {
         <p className="mt-2 text-sm text-muted-foreground">A kurta set can make getting dressed for a family lunch or office celebration feel a little easier. Start with the occasion: a printed cotton-style outfit may suit a casual day, while embroidery or a flowing Anarkali silhouette can feel more dressed up. If you want something you can wear often, think about how it will pair with the sandals, earrings and bags you already own. Neutral colours are easy to mix, but a favourite bright print can work just as well. Before you buy, look closely at the listing: does the set include trousers and a dupatta, or only the kurta? Check the fabric composition, measurements, sleeve length and washing instructions, especially when choosing between similar styles. Our outfit suggestions are ideas to help you compare looks, not reports from personal product testing. You can browse the styles below and check the current variants, seller and price on Amazon before deciding.</p>
         <AffiliateNotice compact/>
         <ShoppingGrid>
-          {ethnicProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.consider} check={product.detail+" "+product.styleTip+" "+product.whyConsider} url={product.affiliate} image={product.image}/>) }
+          {ethnicProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
         </ShoppingGrid>
       </section>
-
-      <p className="mt-10 text-xs text-muted-foreground">Some links are affiliate links. We may earn a commission from qualifying purchases. Verify details on Amazon.</p>
     </main>
   );
 }

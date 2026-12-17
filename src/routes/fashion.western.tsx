@@ -36,14 +36,12 @@ function WesternWearPage() {
       <p className="mt-4 max-w-3xl text-muted-foreground">Explore dresses, tops and Western outfits with practical styling suggestions. More Western Wear products will be added as the collection grows.</p>
       <section id="western-products" className="mt-6 scroll-mt-24" aria-labelledby="western-products-heading">
         <h2 id="western-products-heading" className="text-2xl font-semibold text-primary">Western Wear Picks</h2>
-        <p className="mt-2 text-sm text-muted-foreground">15 of 15 Western Wear picks added with supplied product image URLs and affiliate links. Styling suggestions are editorial ideas, not customer testimonials. Confirm sizes, materials and variants on Amazon before ordering.</p>
+        <p className="mt-2 text-sm text-muted-foreground">Dressing for work, dinner or a weekend out? Compare how the pieces fit into an outfit you already own before you check the price.</p>
         <AffiliateNotice compact/>
         <ShoppingGrid>
-          {westernProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.consider} check={product.detail+" "+product.styleTip+" "+product.whyConsider} url={product.affiliate} image={product.image}/>) }
+          {westernProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
         </ShoppingGrid>
       </section>
-
-      <p className="mt-10 text-xs text-muted-foreground">Some links on this page are affiliate links. We may earn a commission from qualifying purchases. Verify product details, size and availability on Amazon.</p>
     </main>
   );
 }

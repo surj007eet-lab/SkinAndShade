@@ -32,3 +32,16 @@ describe("shopping discovery cards", () => {
     expect(markup).toContain('rel="sponsored noopener noreferrer"');
   });
 });
+
+it("shows a use case, fit advice and the trade-off before leaving the site", () => {
+  const markup = renderToStaticMarkup(
+    <ShoppingPick name="Thermal top" benefit="Hides under work shirts." bestFor="Office"
+      topPick fabric="Cotton blend" fit="Measure your bust." drawback="Shorter sleeves."
+      url="https://www.amazon.in/" />,
+  );
+  expect(markup).toContain("SkinAndShade top pick");
+  expect(markup).toContain("Best for:");
+  expect(markup).toContain("Cotton blend");
+  expect(markup).toContain("Measure your bust.");
+  expect(markup).toContain("Shorter sleeves.");
+});

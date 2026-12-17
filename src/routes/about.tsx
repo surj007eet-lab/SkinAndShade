@@ -27,13 +27,13 @@ function AboutPage() {
 
       <div className="mt-8 space-y-6 leading-relaxed text-muted-foreground">
         <p>
-          SkinAndShade is a shopping guide for women in India. We put product information and buying guides together to make it easier to compare a few options before visiting a retailer. The catalogue currently focuses on beauty products, and fashion sections are being added.
+          SkinAndShade is a shopping guide for women in India. We put product information and buying guides together to make it easier to compare a few options before visiting a retailer. The site covers fashion and beauty, from winter layers, office wear and occasion outfits to skincare, hair care and personal care.
         </p>
         <p>
-          We use the information shown on product listings and the sources linked in our guides. We do not test products ourselves or promise results. Product details, sellers, stock and prices can change, so check the current Amazon listing and the product packaging before ordering.
+          Our guides compare the details that are easy to miss when browsing: how a garment layers, what is included in a set, and which size, fabric or label details to check. We draw on product listings and the sources linked in our guides.
         </p>
         <p>
-          Our aim is to keep things simple and useful. We share the details available to us, avoid making claims we cannot support and correct mistakes when they are brought to our attention. We are working on adding fashion categories to the site.
+          Start with the occasion or problem you are shopping for, narrow the options here, then check the latest price, variant and availability with the retailer. If you spot an error, you can reach us through our contact page.
         </p>
       </div>
 

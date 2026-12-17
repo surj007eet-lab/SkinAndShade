@@ -1,7 +1,8 @@
 export interface GuideBlock { heading?: string; body: string; productAsin?: string }
 export interface Guide {
   slug: string; title: string; excerpt: string; readTime: string; kind?: "beauty" | "fashion";
-  updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string }[];
+  shopperPrompt?: string;
+  updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string; bestFor?: string; topPick?: boolean; fabric?: string; fit?: string; drawback?: string }[];
   sources: { title: string; url: string }[]; related: string[];
 }
 const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" };
@@ -110,7 +111,7 @@ export const guides: Guide[] = [
   "title": "6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",
   "excerpt": "Cold mornings and chilly commutes? Compare six women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.",
   "kind": "fashion",
-  "updated": "2026-12-13",
+  "updated": "2026-12-18",
   "readTime": "6 min read",
   "productAsins": [],
   "related": [
@@ -174,48 +175,74 @@ export const guides: Guide[] = [
   ],
   "fashionPicks": [
     {
+      "name": "Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
+      "benefit": "The low neckline and shorter sleeves are easier to hide under a work shirt or kurta.",
+      "check": "Confirm the selected colour, size, price and return terms.",
+      "url": "https://link.amazon/B0gRUmFny",
+      "image": "https://m.media-amazon.com/images/I/A1GgmyiNTXL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Office shirts and three-quarter sleeves",
+      "fabric": "Jockey lists a cotton-rich blend of cotton, viscose and polyester for style 2503.",
+      "fit": "It is designed to fit close. Compare your bust measurement with the chart and check the sleeve against your blouse.",
+      "drawback": "The three-quarter sleeve leaves your forearms exposed if you wear it under a loose coat with short sleeves.",
+      "topPick": true
+    },
+    {
       "name": "Bodycare Insider Women's Round Neck Full Sleeve Thermal Vest",
-      "benefit": "Full-sleeve quilted thermal vest with a round neck; useful under sweaters and closed-neck tops. For colder commutes, wear under a knit and wind-resistant outer layer.",
-      "check": "Check the current fabric composition, neckline and measurements.",
+      "benefit": "Already own warm trousers? Start with this full-sleeve vest rather than paying for a set you won’t use.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0eox1rCR",
-      "image": "https://m.media-amazon.com/images/I/91+OnvZo09L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/91+OnvZo09L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Budget strategy: buy one layer first",
+      "fabric": "Listed as a thin thermal vest; compare the selected pack’s fibre label.",
+      "fit": "Measure your bust and upper arms. Try it under the work shirt you actually wear.",
+      "drawback": "It covers your upper body only; it won’t solve cold legs on exposed commutes."
     },
     {
       "name": "Boldfit Women's Cotton-Viscose Thermal Wear",
-      "benefit": "Thermal innerwear for everyday winter layering; confirm exact garment type and composition on the listing. Choose a close but comfortable fit under everyday clothes.",
-      "check": "Check the selected style, fabric and coverage before ordering.",
+      "benefit": "Choose this when you want to pack matching base layers rather than coordinate two separate items.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0bEJyTfN",
-      "image": "https://m.media-amazon.com/images/I/71QlTUDIn4L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
-    },
-    {
-      "name": "Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
-      "benefit": "Cotton-rich, low-neck thermal top in the 2503 style; three-quarter sleeves suit layering beneath many work outfits. Pair with a kurta or office shirt when you want less visible sleeve coverage.",
-      "check": "Check your bust measurement, sleeve length and colour.",
-      "url": "https://link.amazon/B0gRUmFny",
-      "image": "https://m.media-amazon.com/images/I/A1GgmyiNTXL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/71QlTUDIn4L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Travel: upper and lower layers",
+      "fabric": "The supplied cotton–viscose variant is listed as a thermal set; check the selected pack.",
+      "fit": "Measure bust, waist and hips. If the two measurements fall into different sizes, compare separates.",
+      "drawback": "One set size can be a compromise if you need different top and bottom sizes."
     },
     {
       "name": "Lux Cottswool Women's Full Sleeve V-Neck Thermal Top",
-      "benefit": "Full-sleeve V-neck thermal upper, listed as a single top in a cotton-polyester blend. Layer under a sweater or V-neck knit; add separate bottoms if needed.",
-      "check": "This is a top, not a two-piece set; confirm size and material.",
+      "benefit": "Use this when a round-neck thermal would show under a V-neck sweater.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0erRvcxb",
-      "image": "https://m.media-amazon.com/images/I/81PB2fxKxQL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/81PB2fxKxQL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Full sleeves under a V-neck",
+      "fabric": "Full-sleeve Cottswool thermal; check the fibre blend rather than assuming it is pure wool.",
+      "fit": "Measure bust and sleeve length and check where the V falls under your usual sweater.",
+      "drawback": "The lower neckline gives less coverage at the throat; add a scarf for exposed commutes."
     },
     {
       "name": "Amazon Brand – Symbol Women's Slim Fit Three-Quarter Sleeve Thermal Top",
-      "benefit": "Snug-fit thermal top with three-quarter sleeves and side vents for layering. Consider for milder winter days beneath a shirt or light cardigan.",
-      "check": "Check size availability, neckline and room for movement.",
+      "benefit": "A close-fitting, shorter-sleeve top is worth comparing if extra fabric bunches under your sleeves.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B048G5jpk",
-      "image": "https://m.media-amazon.com/images/I/A13dOwJgejL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/A13dOwJgejL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Light layering under office kurtas",
+      "fabric": "Slim-fit thermal top; confirm the fabric composition on the chosen colour’s listing.",
+      "fit": "Use the bust and arm measurements rather than ordering only by your usual size.",
+      "drawback": "This top has less wrist coverage than a full-sleeve vest and does not include bottoms."
     },
     {
       "name": "Celary Women's Full Sleeve Thermal Innerwear Set",
-      "benefit": "Cotton-blend base-layer set with full-sleeve top and bottoms. Use both pieces under trousers and a sweater for cold mornings.",
-      "check": "Confirm both pieces are included and compare waist and bust sizes.",
+      "benefit": "Compare this if you’ll be outdoors long enough to want coverage for both arms and legs.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B09tPJYQO",
-      "image": "https://m.media-amazon.com/images/I/41MTwymZhFL._AC_AIweblab1392912,T3_FMavif_SF823.5,1201.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/41MTwymZhFL._AC_AIweblab1392912,T3_FMavif_SF823.5,1201.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Cold-weather travel: one full set",
+      "fabric": "Full-sleeve top and bottoms are listed together; confirm the fabric blend on the exact pack.",
+      "fit": "Check hip and waist as well as bust before committing to the set size.",
+      "drawback": "A full set is harder to take off selectively when you go from outdoors to a heated room."
     }
-  ]
+  ],
+  "shopperPrompt": "Cold on the commute but warm at your desk? Decide which layer can stay hidden under work clothes, when a full set makes sense, and when a single top is enough."
 },
 {
   "slug": "best-body-lotions-for-dry-skin-in-winter-india",
@@ -651,7 +678,7 @@ export const guides: Guide[] = [
   "title": "Fleece-Lined Leggings and Winter Stockings for Women in India",
   "excerpt": "Compare five winter leggings and stockings, from opaque fleece for commutes to translucent-look tights for dresses.",
   "kind": "fashion",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "readTime": "4 min read",
   "productAsins": [],
   "related": [
@@ -678,48 +705,70 @@ export const guides: Guide[] = [
   ],
   "fashionPicks": [
     {
-      "name": "LEBAMI winter leggings",
-      "benefit": "Try these under a longer coat or with a roomy sweater on commute days.",
-      "check": "Check the selected size and lining; the supplied listing links to a specific size.",
-      "url": "https://link.amazon/B0b5Tkqoi",
-      "image": "https://m.media-amazon.com/images/I/71D+wY0oyZL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "name": "HSR thermal fleece leggings",
+      "benefit": "Start here when warmth matters more than a barely-there finish.",
+      "check": "Confirm the selected colour, size, price and return terms.",
+      "url": "https://link.amazon/B0anZS9Z9",
+      "image": "https://m.media-amazon.com/images/I/81d7rbOKAhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Travel and longer outdoor commutes",
+      "fabric": "The listing identifies this pair as thermal fleece leggings.",
+      "fit": "Check hip, inseam and waistband. Leave room in outer trousers if you’ll layer them.",
+      "drawback": "The extra lining may feel too warm indoors or under fitted jeans.",
+      "topPick": true
     },
     {
-      "name": "HSR thermal fleece leggings",
-      "benefit": "A fleece option for longer stretches outdoors or for layering under loose trousers.",
-      "check": "Check waistband measurements and whether the lining runs the full leg.",
-      "url": "https://link.amazon/B0anZS9Z9",
-      "image": "https://m.media-amazon.com/images/I/81d7rbOKAhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "name": "LEBAMI winter leggings",
+      "benefit": "Wear the LEBAMI pair with a long sweater if your priority is a lined leg layer rather than a sheer look.",
+      "check": "Confirm the selected colour, size, price and return terms.",
+      "url": "https://link.amazon/B0b5Tkqoi",
+      "image": "https://m.media-amazon.com/images/I/71D+wY0oyZL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Everyday commutes under a long top",
+      "fabric": "Listed as fleece-lined; fibre percentages were not confirmed.",
+      "fit": "Use waist and hip measurements. The supplied listing opens a specific size, so reselect yours.",
+      "drawback": "A fleece lining adds bulk under close-fitting trousers."
     },
     {
       "name": "London Hills translucent-look stockings",
-      "benefit": "Try with a skirt and closed shoes if you want a sheer-looking finish.",
-      "check": "Verify whether the selected variant is lined. Translucent appearance alone does not mean it is warm.",
+      "benefit": "If you only need a sheer-looking finish with a dress, compare this before paying for a winter lining.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0cA5JDLv",
-      "image": "https://m.media-amazon.com/images/I/81cVr3bu8hL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/81cVr3bu8hL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Budget strategy: buy for the sheer look only",
+      "fabric": "Listed as stretchable translucent-look stockings; lining is not confirmed.",
+      "fit": "Check whether the size chart gives both hip and height ranges.",
+      "drawback": "Don’t buy this for reliable outdoor warmth unless the selected listing confirms lining."
     },
     {
       "name": "HSR dual-tone thermal leggings",
-      "benefit": "Compare these if you want the appearance of sheer tights with a winter outfit.",
-      "check": "Check the tone against your skin, plus the foot coverage and stretch.",
+      "benefit": "Compare the dual-tone pair when you want a sheer effect with a winter skirt or dress.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B06GJMyaj",
-      "image": "https://m.media-amazon.com/images/I/71XL9aAnHoL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1056.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/71XL9aAnHoL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1056.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Dresses and a sheer-effect finish",
+      "fabric": "Dual-tone thermal-style construction; confirm the lining on the selected variant.",
+      "fit": "Check the inner tone against your skin and compare height and hip measurements.",
+      "drawback": "The contrast between the inner and outer tone can look different in daylight than the listing photo."
     },
     {
       "name": "Kaththai thermal-style translucent leggings",
-      "benefit": "Already in the Winter Wear collection. Try under a longer top or a winter dress.",
-      "check": "Confirm lining, measurements and the selected colour before ordering.",
+      "benefit": "A second option if you want a translucent finish rather than ordinary opaque leggings.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0a81mNXG",
-      "image": "https://m.media-amazon.com/images/I/51r7FP5Ht9L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/51r7FP5Ht9L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Dresses with a longer coat",
+      "fabric": "Thermal-style translucent listing; fibre and lining thickness are not confirmed.",
+      "fit": "Check the size chart and whether the pair is footed for the shoes you plan to wear.",
+      "drawback": "It’s harder to judge insulation from a translucent-look product photo; confirm the lining first."
     }
-  ]
+  ],
+  "shopperPrompt": "Want actual warmth, or just the look of sheer tights under a dress? We separate those jobs so you don’t pay for the wrong pair."
 },
 {
   "slug": "christmas-new-year-party-outfits-for-women-india",
   "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
   "excerpt": "Compare five Christmas and New Year party outfits, including sequin dresses, a jumpsuit and easy options for a daytime get-together.",
   "kind": "fashion",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "readTime": "4 min read",
   "productAsins": [],
   "related": [
@@ -746,41 +795,63 @@ export const guides: Guide[] = [
   ],
   "fashionPicks": [
     {
-      "name": "SERA red shimmer evening dress",
-      "benefit": "For a dressier New Year’s Eve event, let the dress be the statement and keep the bag and footwear simple.",
-      "check": "Check lining, sequin placement and the selected size.",
-      "url": "https://link.amazon/B00cDnnQI",
-      "image": "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "name": "Vaararo V-neck jumpsuit",
+      "benefit": "Start here if you’d rather wear trousers and want a look you can reuse after New Year’s Eve.",
+      "check": "Confirm the selected colour, size, price and return terms.",
+      "url": "https://link.amazon/B0hbBcsIH",
+      "image": "https://m.media-amazon.com/images/I/61tsSnFip8L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Travel to dinner and repeat wear",
+      "fabric": "Ruffled V-neck design; the selected listing’s fabric blend should be checked.",
+      "fit": "Check torso length as well as inseam. Try sitting and reaching before you decide to keep it.",
+      "drawback": "A one-piece jumpsuit takes longer to remove than separates; check where the fastening sits.",
+      "topPick": true
     },
     {
-      "name": "Vaararo V-neck jumpsuit",
-      "benefit": "A practical alternative to a dress for a long dinner or a night on your feet. Add a coat rather than trying to layer under the neckline.",
-      "check": "Check inseam, fastenings and whether it is easy to take off.",
-      "url": "https://link.amazon/B0hbBcsIH",
-      "image": "https://m.media-amazon.com/images/I/61tsSnFip8L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "name": "SERA red shimmer evening dress",
+      "benefit": "Let the red shimmer do the work. Pair it with shoes and a plain bag you already own.",
+      "check": "Confirm the selected colour, size, price and return terms.",
+      "url": "https://link.amazon/B00cDnnQI",
+      "image": "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Dressy New Year’s Eve venue",
+      "fabric": "Shimmer or sequin construction is shown; check the lining and fibre on the exact size listing.",
+      "fit": "Use bust, waist and hip measurements; check the dress length with your planned shoes.",
+      "drawback": "Decorated edges can be less comfortable against bare arms; inspect the lining and seams before keeping it."
     },
     {
       "name": "Aahwan brown backless dress",
-      "benefit": "A warmer-looking neutral for an indoor party if you prefer to skip sequins. Take a wrap for the trip to and from the venue.",
-      "check": "Check the back opening and which undergarments work with it.",
+      "benefit": "Choose this if you want a quieter look. Take a wrap for the trip rather than buying accessories around the dress.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B03Pj3LdL",
-      "image": "https://m.media-amazon.com/images/I/81AyeR2i-ML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/81AyeR2i-ML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "An indoor dinner without sequins",
+      "fabric": "Backless cut is listed; do not assume there is stretch without checking the fabric label.",
+      "fit": "Compare bust and hip to the chart and check where the back opening sits on your torso.",
+      "drawback": "The open back limits bra options and offers little coverage outside."
     },
     {
       "name": "Miss Chase sleeveless off-white dress",
-      "benefit": "A lighter colour option for a daytime Christmas get-together. A dark cardigan or fitted jacket adds contrast.",
-      "check": "Check opacity, lining and measurements for the exact size.",
+      "benefit": "For Christmas lunch, the off-white colour gives you a different look without buying a festive jacket or jewellery.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B09i0scqi",
-      "image": "https://m.media-amazon.com/images/I/910AcjObVYL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/910AcjObVYL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Budget strategy: rewear with an existing cardigan",
+      "fabric": "Sleeveless construction; confirm lining and fabric opacity on the selected listing.",
+      "fit": "Compare armholes and bust as well as your usual size; check opacity in daylight.",
+      "drawback": "An off-white fabric can show darker underlayers if it isn’t fully lined."
     },
     {
       "name": "Leriya sequin bodycon dress",
-      "benefit": "Compare this with the red shimmer dress if you prefer a fitted silhouette for a restaurant party.",
-      "check": "Check stretch and seam comfort; sit down in it before taking off the tags.",
+      "benefit": "Try this instead of the red dress if you prefer a body-skimming shape and already have a plain coat.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0dZ5bLLD",
-      "image": "https://m.media-amazon.com/images/I/81titb5Z2PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+      "image": "https://m.media-amazon.com/images/I/81titb5Z2PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "A fitted look for a restaurant party",
+      "fabric": "Sequin bodycon listing; confirm stretch and lining for your size.",
+      "fit": "Take hip and waist measurements and sit down in the outfit before removing the tags.",
+      "drawback": "A close fit is less forgiving for sitting or dancing if the lining has limited stretch."
     }
-  ]
+  ],
+  "shopperPrompt": "Christmas lunch, dinner or a rooftop countdown? Choose by venue, layering and what you can wear again, not just by the photo."
 },
 {
   "slug": "elegant-wedding-guest-outfits",
@@ -1024,7 +1095,7 @@ export const guides: Guide[] = [
   "excerpt": "Explore puffer jackets, quilted layers, long coats, trench coats and denim jackets for winter outfits in India.",
   "readTime": "7 min read",
   "kind": "fashion",
-  "updated": "2026-11-28",
+  "updated": "2026-12-18",
   "productAsins": [],
   "related": [
     "winter-layering-without-bulk",
@@ -1037,67 +1108,67 @@ export const guides: Guide[] = [
     },
     {
       "heading": "1. Blossom Pink Puffer Jacket",
-      "body": "Pink puffer styling. Check fabric, lining and sizing on Amazon. Pair with black jeans and white sneakers."
+      "body": "Want a puffer that doesn’t disappear into an all-black outfit? Wear the pink jacket with black trousers and a thin knit. The shorter cut leaves more of the hips exposed than a long coat."
     },
     {
       "heading": "2. Light Grey Long Hooded Puffer Jacket",
-      "body": "Long quilted silhouette and fur-look hood trim. Check fabric, lining and sizing on Amazon. Pair with black trousers and boots."
+      "body": "The longer hem and hood suit a walk to the station or wait for a cab. A longer hem can get in the way on stairs or when getting into a car."
     },
     {
       "heading": "3. Chocolate Brown Hooded Puffer Jacket",
-      "body": "Hood, snap-front styling and side pockets. Check fabric, lining and sizing on Amazon. Wear with dark denim."
+      "body": "If you prefer brown to black, pair this puffer with dark denim or cream knitwear. A hood can add bulk behind your neck when seated."
     },
     {
       "heading": "4. Wine Double-Breasted Quilted Long Jacket",
-      "body": "Diamond quilting and tailored lapels. Check fabric, lining and sizing on Amazon. Layer over a cream knit for work."
+      "body": "A wine-coloured double-breasted front gives a simple office outfit a dressier finish. Overlapping fronts can feel bulky indoors."
     },
     {
       "heading": "5. Pink Floral Reversible Quilted Jacket",
-      "body": "Floral print and contrasting collar. Check fabric, lining and sizing on Amazon. Pair with plain jeans or a kurta."
+      "body": "Wear the floral side with plain jeans. Reverse it if your trousers already have a pattern. Pockets or closures may be less convenient on one side."
     },
     {
       "heading": "6. Burgundy Diamond Quilted Jacket",
-      "body": "Zip front and fur-look hood trim. Check fabric, lining and sizing on Amazon. Wear with blue jeans."
+      "body": "Burgundy is a practical colour to pair with cream, grey or black work separates. Quilting adds volume, so try it under your heavier outerwear first."
     },
     {
       "heading": "7. Grey Textured Buttoned Overcoat",
-      "body": "Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon. Pair with a black turtleneck and trousers."
+      "body": "Button the grey overcoat over a knit for a simple office-to-dinner change. A button-front coat can let air in between closures."
     },
     {
       "heading": "8. Lavender Long Coat",
-      "body": "Long button-front silhouette. Check fabric, lining and sizing on Amazon. Style with a cream sweater and boots."
+      "body": "Pair the lavender coat with grey trousers or dark denim if you want colour without a patterned outfit. A long hem may need tailoring if it hits low on your leg."
     },
     {
       "heading": "9. Brown Fur-Collar Long Coat",
-      "body": "Fur-look collar and button front. Check fabric, lining and sizing on Amazon. Pair with a neutral knit and dark trousers."
+      "body": "Keep jewellery simple if you want the brown collar to stand out. A bulky collar competes with heavy scarves and necklaces."
     },
     {
       "heading": "10. Blue Denim Jacket with White Fur-Look Trim",
-      "body": "Contrasting collar and cuffs. Check fabric, lining and sizing on Amazon. Pair with white or black jeans."
+      "body": "The denim and light trim suit a weekend outfit when you don’t need a long coat. Trim at the collar doesn’t show whether the rest of the jacket is insulated."
     },
     {
       "heading": "11. Beige Belted Longline Trench Coat",
-      "body": "Waist belt and button-front styling. Check fabric, lining and sizing on Amazon. Wear with knee-high boots."
+      "body": "Try the beige trench over trousers when you want shape at the waist without a bulky puffer. A trench shape does not guarantee warmth or rain protection."
     },
     {
       "heading": "12. Caramel Brown Belted Coat",
-      "body": "Wide lapels, fur-look collar and waist belt. Check fabric, lining and sizing on Amazon. Layer over a dark dress."
+      "body": "Wear it open for a relaxed look or use the belt over a dress for a clearer waistline. A belt is less convenient if you’re taking the coat on and off often."
     },
     {
       "heading": "13. Storm Grey Belted Trench Coat",
-      "body": "Classic collar, buttons and waist belt. Check fabric, lining and sizing on Amazon. Pair with tailored trousers and a handbag."
+      "body": "Use this over a shirt and knit when you need one coat for office and weekend outfits. If you’ll be outside for long, plan a warm layer underneath."
     },
     {
       "heading": "14. Classic Blue Denim Jacket",
-      "body": "Button front and chest pockets. Check fabric, lining and sizing on Amazon. Layer over a white top."
+      "body": "Choose classic blue when you want a layer to wear repeatedly with neutral skirts or trousers. Unlined denim on its own is a poor match for a long cold commute."
     },
     {
       "heading": "15. Light Blue Relaxed Denim Jacket",
-      "body": "Relaxed silhouette and collared neckline. Check fabric, lining and sizing on Amazon. Wear over a knit with dark jeans."
+      "body": "The looser cut makes this useful if you already wear chunkier sweatshirts. A loose fit can let in more air outdoors."
     },
     {
       "heading": "16. Mustard Floral Reversible Quilted Jacket",
-      "body": "Printed panels and contrast edging. Check fabric, lining and sizing on Amazon. Pair with plain ethnic separates."
+      "body": "Try mustard floral over a black kurta or jeans, then flip to the quieter side if the print feels busy. Reversible construction can add thickness if you also need a coat on top."
     },
     {
       "heading": "How to style winter outfits for different occasions",
@@ -1111,115 +1182,179 @@ export const guides: Guide[] = [
   "fashionPicks": [
     {
       "name": "Blossom Pink Puffer Jacket",
-      "benefit": "Pink puffer styling. Check fabric, lining and sizing on Amazon. Pair with black jeans and white sneakers.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Want a puffer that doesn’t disappear into an all-black outfit? Wear the pink jacket with black trousers and a thin knit.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B00ndvYFE",
-      "image": "https://m.media-amazon.com/images/I/81KXBld22OL.jpg"
+      "image": "https://m.media-amazon.com/images/I/81KXBld22OL.jpg",
+      "bestFor": "Colour for a casual commute",
+      "fabric": "Quilted puffer construction; confirm insulation and shell fibre.",
+      "fit": "Measure over the sweater you’ll wear and reach forward before choosing.",
+      "drawback": "The shorter cut leaves more of the hips exposed than a long coat."
     },
     {
       "name": "Light Grey Long Hooded Puffer Jacket",
-      "benefit": "Long quilted silhouette and fur-look hood trim. Check fabric, lining and sizing on Amazon. Pair with black trousers and boots.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "The longer hem and hood suit a walk to the station or wait for a cab.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B06qVGgvn",
-      "image": "https://m.media-amazon.com/images/I/91N7QQXbHQL.jpg"
+      "image": "https://m.media-amazon.com/images/I/91N7QQXbHQL.jpg",
+      "bestFor": "Longer coverage on cold commutes",
+      "fabric": "Longline quilted construction; confirm filling and shell.",
+      "fit": "Check back length and shoulder room over winter layers.",
+      "drawback": "A longer hem can get in the way on stairs or when getting into a car."
     },
     {
       "name": "Chocolate Brown Hooded Puffer Jacket",
-      "benefit": "Hood, snap-front styling and side pockets. Check fabric, lining and sizing on Amazon. Wear with dark denim.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "If you prefer brown to black, pair this puffer with dark denim or cream knitwear.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B086uwVam",
-      "image": "https://m.media-amazon.com/images/I/610CMbJodbL.jpg"
+      "image": "https://m.media-amazon.com/images/I/610CMbJodbL.jpg",
+      "bestFor": "A hood with casual winter outfits",
+      "fabric": "Hooded puffer construction, not a rainwear rating.",
+      "fit": "Check whether the hood moves with you and leave room across the shoulders.",
+      "drawback": "A hood can add bulk behind your neck when seated."
     },
     {
       "name": "Wine Double-Breasted Quilted Long Jacket",
-      "benefit": "Diamond quilting and tailored lapels. Check fabric, lining and sizing on Amazon. Layer over a cream knit for work.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "A wine-coloured double-breasted front gives a simple office outfit a dressier finish.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B08PLqaLd",
-      "image": "https://m.media-amazon.com/images/I/91MRBDtLRIL.jpg"
+      "image": "https://m.media-amazon.com/images/I/91MRBDtLRIL.jpg",
+      "bestFor": "More coverage over office trousers",
+      "fabric": "Quilted outer layer with an overlapping front.",
+      "fit": "Measure with a blazer underneath if you’ll layer both.",
+      "drawback": "Overlapping fronts can feel bulky indoors."
     },
     {
       "name": "Pink Floral Reversible Quilted Jacket",
-      "benefit": "Floral print and contrasting collar. Check fabric, lining and sizing on Amazon. Pair with plain jeans or a kurta.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Wear the floral side with plain jeans. Reverse it if your trousers already have a pattern.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0bnGuMbs",
-      "image": "https://m.media-amazon.com/images/I/81DnDOWCM0L.jpg"
+      "image": "https://m.media-amazon.com/images/I/81DnDOWCM0L.jpg",
+      "bestFor": "Two looks from one jacket",
+      "fabric": "Reversible quilted style; check the lining and pocket placement on both sides.",
+      "fit": "Check both reversals when trying the size.",
+      "drawback": "Pockets or closures may be less convenient on one side."
     },
     {
       "name": "Burgundy Diamond Quilted Jacket",
-      "benefit": "Zip front and fur-look hood trim. Check fabric, lining and sizing on Amazon. Wear with blue jeans.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Burgundy is a practical colour to pair with cream, grey or black work separates.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0dHna5NF",
-      "image": "https://m.media-amazon.com/images/I/81H8JqPb+AL.jpg"
+      "image": "https://m.media-amazon.com/images/I/81H8JqPb+AL.jpg",
+      "bestFor": "A quilted layer over a kurta",
+      "fabric": "Diamond quilting is visible; fibre and fill vary by listing.",
+      "fit": "Check the jacket hem against the length of your kurta.",
+      "drawback": "Quilting adds volume, so try it under your heavier outerwear first."
     },
     {
       "name": "Grey Textured Buttoned Overcoat",
-      "benefit": "Tailored lapels and textured finish. Check fabric, lining and sizing on Amazon. Pair with a black turtleneck and trousers.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Button the grey overcoat over a knit for a simple office-to-dinner change.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0045XA83",
-      "image": "https://m.media-amazon.com/images/I/91VJJLrgohL.jpg"
+      "image": "https://m.media-amazon.com/images/I/91VJJLrgohL.jpg",
+      "bestFor": "Dressier layers after work",
+      "fabric": "Textured coat fabric; confirm the fibre rather than assuming wool.",
+      "fit": "Check sleeve length over a blazer.",
+      "drawback": "A button-front coat can let air in between closures."
     },
     {
       "name": "Lavender Long Coat",
-      "benefit": "Long button-front silhouette. Check fabric, lining and sizing on Amazon. Style with a cream sweater and boots.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Pair the lavender coat with grey trousers or dark denim if you want colour without a patterned outfit.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B04GD6XgC",
-      "image": "https://m.media-amazon.com/images/I/71AGcwplFfL.jpg"
+      "image": "https://m.media-amazon.com/images/I/71AGcwplFfL.jpg",
+      "bestFor": "A pastel coat with neutral layers",
+      "fabric": "Long-coat construction; confirm fibre and lining.",
+      "fit": "Compare overall length to a coat you already wear.",
+      "drawback": "A long hem may need tailoring if it hits low on your leg."
     },
     {
       "name": "Brown Fur-Collar Long Coat",
-      "benefit": "Fur-look collar and button front. Check fabric, lining and sizing on Amazon. Pair with a neutral knit and dark trousers.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Keep jewellery simple if you want the brown collar to stand out.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B03tgKqaY",
-      "image": "https://m.media-amazon.com/images/I/91OSr5ALrTL.jpg"
+      "image": "https://m.media-amazon.com/images/I/91OSr5ALrTL.jpg",
+      "bestFor": "A statement collar for evening plans",
+      "fabric": "Check the collar material and whether it detaches.",
+      "fit": "Try it with the scarf or high neckline you plan to wear.",
+      "drawback": "A bulky collar competes with heavy scarves and necklaces."
     },
     {
       "name": "Blue Denim Jacket with White Fur-Look Trim",
-      "benefit": "Contrasting collar and cuffs. Check fabric, lining and sizing on Amazon. Pair with white or black jeans.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "The denim and light trim suit a weekend outfit when you don’t need a long coat.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B05ZFy48f",
-      "image": "https://m.media-amazon.com/images/I/912dfrMiXSL.jpg"
+      "image": "https://m.media-amazon.com/images/I/912dfrMiXSL.jpg",
+      "bestFor": "Casual mild-weather outings",
+      "fabric": "Denim jacket with fur-look trim; check if the body is lined.",
+      "fit": "Measure the shoulder before buying to fit over a knit.",
+      "drawback": "Trim at the collar doesn’t show whether the rest of the jacket is insulated."
     },
     {
       "name": "Beige Belted Longline Trench Coat",
-      "benefit": "Waist belt and button-front styling. Check fabric, lining and sizing on Amazon. Wear with knee-high boots.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Try the beige trench over trousers when you want shape at the waist without a bulky puffer.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B08NCMJhp",
-      "image": "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg"
+      "image": "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg",
+      "bestFor": "Office layers on milder days",
+      "fabric": "Belted trench construction; check lining and weather protection separately.",
+      "fit": "Belt it over your work layers and check room at the shoulder.",
+      "drawback": "A trench shape does not guarantee warmth or rain protection."
     },
     {
       "name": "Caramel Brown Belted Coat",
-      "benefit": "Wide lapels, fur-look collar and waist belt. Check fabric, lining and sizing on Amazon. Layer over a dark dress.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Wear it open for a relaxed look or use the belt over a dress for a clearer waistline.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B05ebPc5A",
-      "image": "https://m.media-amazon.com/images/I/A1WRv-YS1yL.jpg"
+      "image": "https://m.media-amazon.com/images/I/A1WRv-YS1yL.jpg",
+      "bestFor": "A belted coat you can dress up",
+      "fabric": "Long belted coat; verify the fabric and fastening details.",
+      "fit": "Check where the waist and hem hit on your height.",
+      "drawback": "A belt is less convenient if you’re taking the coat on and off often."
     },
     {
       "name": "Storm Grey Belted Trench Coat",
-      "benefit": "Classic collar, buttons and waist belt. Check fabric, lining and sizing on Amazon. Pair with tailored trousers and a handbag.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Use this over a shirt and knit when you need one coat for office and weekend outfits.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0gMKLehq",
-      "image": "https://m.media-amazon.com/images/I/81Lcx-JgqmL.jpg"
+      "image": "https://m.media-amazon.com/images/I/81Lcx-JgqmL.jpg",
+      "bestFor": "A grey trench for transitional weather",
+      "fabric": "Belted trench design; insulation is not established by the style name.",
+      "fit": "Check bust measurement with the coat buttoned over a knit.",
+      "drawback": "If you’ll be outside for long, plan a warm layer underneath."
     },
     {
       "name": "Classic Blue Denim Jacket",
-      "benefit": "Button front and chest pockets. Check fabric, lining and sizing on Amazon. Layer over a white top.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Choose classic blue when you want a layer to wear repeatedly with neutral skirts or trousers.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0fkwKpkx",
-      "image": "https://m.media-amazon.com/images/I/91cq5E97b1L.jpg"
+      "image": "https://m.media-amazon.com/images/I/91cq5E97b1L.jpg",
+      "bestFor": "Everyday denim with room for a knit",
+      "fabric": "Denim outer; check whether the listing states a lining.",
+      "fit": "Measure shoulders and upper arms wearing a sweater.",
+      "drawback": "Unlined denim on its own is a poor match for a long cold commute."
     },
     {
       "name": "Light Blue Relaxed Denim Jacket",
-      "benefit": "Relaxed silhouette and collared neckline. Check fabric, lining and sizing on Amazon. Wear over a knit with dark jeans.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "The looser cut makes this useful if you already wear chunkier sweatshirts.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B08vIDAQp",
-      "image": "https://m.media-amazon.com/images/I/81Hz7PeUPbL.jpg"
+      "image": "https://m.media-amazon.com/images/I/81Hz7PeUPbL.jpg",
+      "bestFor": "A relaxed layer for casual outfits",
+      "fabric": "Relaxed-cut denim; verify the lining and weight.",
+      "fit": "Check garment dimensions to avoid sizing up unnecessarily.",
+      "drawback": "A loose fit can let in more air outdoors."
     },
     {
       "name": "Mustard Floral Reversible Quilted Jacket",
-      "benefit": "Printed panels and contrast edging. Check fabric, lining and sizing on Amazon. Pair with plain ethnic separates.",
-      "check": "Confirm size, fabric, lining, current price and returns.",
+      "benefit": "Try mustard floral over a black kurta or jeans, then flip to the quieter side if the print feels busy.",
+      "check": "Confirm the selected colour, size, price and return terms.",
       "url": "https://link.amazon/B0gYSP5hM",
-      "image": "https://m.media-amazon.com/images/I/91PCjvSAKPL.jpg"
+      "image": "https://m.media-amazon.com/images/I/91PCjvSAKPL.jpg",
+      "bestFor": "A printed layer with plain separates",
+      "fabric": "Reversible quilted design; check fabric and wash instructions for both faces.",
+      "fit": "Check collar, sleeves and pockets with both sides showing.",
+      "drawback": "Reversible construction can add thickness if you also need a coat on top."
     }
   ]
 },

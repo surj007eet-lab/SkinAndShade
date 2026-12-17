@@ -147,12 +147,12 @@
   "2026-12-17-pm": {
     "campaign_revision": "",
     "slug": "oily-skin-simple-routine",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7539320963620909056",
     "title": "Face Feels Oily by Afternoon? Keep Your Routine Simple",
     "photo_id": "7691110",
     "hook": "Oily again by lunchtime? More face washing may not help",
     "creative_version": "conversion-v2",
-    "recorded_at": "2026-12-17T18:59:49.467275+05:30"
+    "recorded_at": "2026-12-17T18:59:51.881928+05:30"
   }
 }

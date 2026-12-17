@@ -143,5 +143,16 @@
     "hook": "Frizzy after every hair wash? Check your towel before your serum",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-17T14:05:37.371859+05:30"
+  },
+  "2026-12-17-pm": {
+    "campaign_revision": "",
+    "slug": "oily-skin-simple-routine",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Face Feels Oily by Afternoon? Keep Your Routine Simple",
+    "photo_id": "7691110",
+    "hook": "Oily again by lunchtime? More face washing may not help",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-17T18:59:49.467275+05:30"
   }
 }

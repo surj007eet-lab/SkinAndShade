@@ -96,12 +96,12 @@ jobs:
           import requests
           from automation.social_creative import topic
           from automation.social_reel import render_reel, CREATIVE_VERSION
-          from automation.linkedin_creative import COPY
+          from automation.linkedin_creative import COPY, seasonal_priority
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
           used=[v.get('slug') for v in history.values()]
           office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-          choices=sorted(dict(entries).items(),key=lambda item:(0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in used else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in used else 3,used.count(item[0])))
+          choices=sorted(dict(entries).items(),key=lambda item:(seasonal_priority(item[0], day, used), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in used else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in used else 3,used.count(item[0])))
           for slug,title in choices:
               try: topic(title)
               except ValueError: continue

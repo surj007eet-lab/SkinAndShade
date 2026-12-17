@@ -33,8 +33,8 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'am'
-          RECOVERY_DATE: '2026-12-17'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
         run: |
           python - <<'PY'
           import os, re, json, requests, datetime, pathlib, subprocess, time
@@ -63,7 +63,7 @@ jobs:
                   print('Already attempted today; skip to prevent duplicate')
                   return
               source=pathlib.Path('src/data/guides.ts').read_text()
-              from automation.linkedin_creative import COPY, caption_for, render_linkedin
+              from automation.linkedin_creative import COPY, caption_for, render_linkedin, seasonal_priority
               sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
               entries=[]
               for section in sections:
@@ -74,7 +74,7 @@ jobs:
               if not entries: raise RuntimeError('No article entries found')
               used=[v.get('slug') for v in history.values()]
               office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-              candidates=sorted(entries,key=lambda x:(0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1 if x[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if x[0]=='best-face-moisturizers-for-dry-skin-winter-india' and x[0] not in used else 3,used.count(x[0]),x[0]))
+              candidates=sorted(entries,key=lambda x:(seasonal_priority(x[0], day, used), 0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1 if x[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if x[0]=='best-face-moisturizers-for-dry-skin-winter-india' and x[0] not in used else 3,used.count(x[0]),x[0]))
               for slug,title in candidates:
                   url='https://skinandshade.shop/guides/'+slug
                   r=requests.get(url,timeout=20)

@@ -8,6 +8,8 @@ from automation.social_creative import topic
 # Each entry is grounded in the corresponding published guide. No claimed testing,
 # current prices, discounts or guaranteed results. Unknown articles fail closed.
 COPY = {
+'christmas-new-year-party-outfits-for-women-india': ("Sequins or a jumpsuit?", "Dress for the party you’re actually going to.", "Compare five looks for Christmas lunch and New Year’s Eve, including SERA shimmer, a Vaararo jumpsuit and a Miss Chase daytime dress.", "See 5 holiday party outfits", "NewYearOutfit ChristmasStyle PartyWear"),
+'fleece-lined-winter-leggings-stockings-for-women-india': ("Sheer look or fleece lining?", "Check this before buying winter tights.", "Compare five options including LEBAMI, HSR, London Hills and Kaththai. Check the lining, fit and foot coverage before buying.", "Compare 5 winter leggings and stockings", "WinterFashion ThermalLeggings WomenFashion"),
 'best-face-moisturizers-for-dry-skin-winter-india': ('Dry skin again after washing?', 'Cream or gel? Compare 6 moisturizers first.', 'Compare Cetaphil, Dot & Key, CeraVe, NIVEA, Bioderma and Minimalist for winter skincare. Choose a texture that suits your skin and check ingredients and pack size before buying.', 'See the 6 face moisturizer comparisons', 'WinterSkincare DrySkin FaceMoisturizer SkincareIndia'),
 'best-thermal-wear-for-women-india': ('Cold commute? Warm office?', 'Start with the right thermal layer.', 'Compare six thermal options from Bodycare, Boldfit, Jockey, Lux Cottswool, Symbol and Celary. Choose sleeve length and coverage for your daily routine.', 'Compare 6 thermal options', 'ThermalWear WinterFashion IndiaShopping'),
 'best-body-lotions-for-dry-skin-in-winter-india': ('Buying NIVEA this winter?', 'Compare 5 body lotions first.', 'NIVEA, Vaseline, Parachute and BoroPlus: compare texture, ingredients and cost per 100 ml.', 'See the 5 lotion comparisons', 'WinterSkincare BodyLotion'),
@@ -18,7 +20,7 @@ COPY = {
 'frizzy-hair-after-washing': ('Frizzy after every hair wash?', 'Check your towel before your serum', 'Rough towel rubbing can add friction. Explore gentler drying, conditioner and serum choices before buying more hair products.', 'See the hair-care checklist', 'HairCare FrizzyHair'),
 'dandruff-or-dry-scalp': ('Dandruff or dry scalp?', "Don't buy the wrong shampoo.", 'White flakes do not always have the same cause. Check intended use, active ingredients and directions; persistent or sore scalp needs professional advice.', 'Compare shampoo options', 'HairCare Dandruff'),
 'simple-sunscreen-habit': ('Keep forgetting sunscreen?', 'Make it easier to remember', 'Keep sunscreen with your morning essentials. The guide explains protection labels and practical ways to build a routine.', 'See the sunscreen routine', 'Sunscreen SkincareIndia'),
-'dry-lips-everyday-care': ('Lip balm not enough?', 'Check this everyday habit', 'Lip licking can make dryness worse. See how to simplify your routine and compare balm options without overbuying.', 'Read the lip-care guide', 'LipCare WinterSkincare'),
+'dry-lips-everyday-care': ("Tube, stick or SPF balm?", "Pick the format you’ll actually use.", "Compare Himalaya, NIVEA and Vaseline for everyday options, and Minimalist, Sebamed and Neutrogena for SPF-labelled picks.", "Compare 6 winter lip balms", "LipCare WinterSkincare"),
 'what-to-wear-to-a-job-interview': ('Interview tomorrow?', 'Test your outfit before buying another', 'Sit, walk and raise your arms in the outfit you plan to wear. Explore simple outfit formulas for different workplaces.', 'Find interview outfit ideas', 'InterviewTips OfficeWear'),
 'what-to-wear-to-an-indian-wedding': ('Wedding invitation in hand?', 'Choose the function before the outfit', 'A daytime ceremony and evening reception call for different looks. Check the venue, comfort and fabric before ordering.', 'Find your wedding look', 'WeddingFashion IndianFashion'),
 'choosing-fabrics-for-indian-summers': ('Cotton or linen?', 'Read the label before you buy', 'Fabric thickness, lining and fit matter as much as the fibre name. Compare the practical differences for Indian summers.', 'See the fabric checklist', 'IndianFashion SummerStyle'),
@@ -27,11 +29,19 @@ COPY = {
 'simple-skincare-routine-under-1000': ('Skincare budget of ₹1,000?', 'What should you buy first?', 'Prioritise cleanser, moisturiser and sunscreen. A serum is optional. The guide uses a budget target, not a guaranteed current price.', 'Plan your skincare budget', 'BudgetSkincare SkincareIndia'),
 'sunscreen-101-india': ('SPF 50 on the label?', 'Check UVA protection too', 'SPF alone does not tell you everything about protection. See how to read labels and compare two sunscreen formats.', 'Compare sunscreen labels', 'Sunscreen SkincareIndia'),
 'budget-serums-that-actually-work': ('Vitamin C or niacinamide?', 'Compare before spending on serum', 'Choose an ingredient for your actual goal rather than assuming an expensive serum works better. Compare the listings and their limitations.', 'Read the serum comparison', 'FaceSerum BudgetSkincare'),
-'elegant-wedding-guest-outfits': ('What to wear to the next wedding?', '7 looks beyond the usual outfit', 'Explore traditional and contemporary options for different functions, with styling and budget considerations.', 'Explore 7 wedding looks', 'WeddingFashion IndianFashion'),
+'elegant-wedding-guest-outfits': ("Outdoor sangeet in December?", "Choose the layer before the outfit.", "Compare a velvet sharara, an embroidered Anarkali and a shawl you can wear again. Seven options for daytime pheras, evening receptions and everything in between.", "See 7 winter wedding looks", "WinterWedding WeddingGuest IndianFashion"),
 'affordable-winter-outfits-for-women-in-india': ('Tired of repeating winter outfits?', '8 ideas for your everyday wardrobe', 'Cardigans, sweaters, jackets and knitted co-ords can create different looks for work and weekends. Compare options for your local winter.', 'See 8 winter outfit ideas', 'WinterFashion WomenFashion'),
 'affordable-beauty-gift-sets-for-women': ('Buying a beauty gift?', '6 ideas beyond pretty packaging', 'Consider what she already enjoys using. Compare fragrance sets, bath hampers, facial care kits and hair care duos.', 'Explore 6 gift ideas', 'BeautyGifts ShoppingIndia'),
 '16-winter-jackets-coats-for-women': ('One coat for every occasion?', '16 winter styles worth comparing', 'Explore puffers, quilted layers, trench coats and denim jackets for office, party and everyday outfits.', 'Compare 16 winter styles', 'WinterFashion WomenFashion'),
 }
+
+# Owner's dated Product Bank campaign. Entries are still subject to the publisher's live URL check.
+DEC18_CAMPAIGNS = ("christmas-new-year-party-outfits-for-women-india", "elegant-wedding-guest-outfits", "fleece-lined-winter-leggings-stockings-for-women-india", "dry-lips-everyday-care")
+
+def seasonal_priority(slug, day, used):
+    if str(day) == "2026-12-18" and slug in DEC18_CAMPAIGNS and slug not in used:
+        return DEC18_CAMPAIGNS.index(slug)
+    return len(DEC18_CAMPAIGNS)
 
 def copy_for(slug):
     return COPY[slug]

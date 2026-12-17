@@ -9,6 +9,9 @@ import hashlib, requests, datetime
 TOPICS = [
     (('body lotion','body milk'), [8101520,6167442,8102135,8015466,7691110,6167446], 'WINTER BODY CARE', ('Dry winter skin?', 'Compare body lotions.'), 'NIVEA 600ml and four more options'),
     (('winter office','office wear','workwear'), [7222947,18512526,10815475], 'WINTER WORKWEAR', ('Cold commute?', 'Style your workday.'), 'Smart layers for busy mornings'),
+    (('winter wedding',), [31957369,29245588,19891846], 'WINTER WEDDING', ('Outdoor sangeet?', 'Bring the right layer.'), 'Sharara, Anarkali or a shawl'),
+    (('christmas and new year',), [28917076,8989483,8368060,14271734], 'HOLIDAY PARTY', ('Sequins or jumpsuit?', 'Pick for the venue.'), 'Five options for lunch or countdown'),
+    (('fleece-lined leggings',), [19980514,7682033,19243461,10820153], 'WINTER LAYERS', ('Opaque or sheer-look?', 'Check the lining.'), 'Five leggings and stockings'),
     (('winter','jacket','coat','cardigan','hoodie','sweater'), [19980514,7682033,19243461,10820153,19441391,7155919], 'WINTER STYLE', ('Cold weather.', 'Better outfits.'), 'Find layers that work for you'),
     (('wedding','saree','ethnic','lehenga'), [31957369,29245588,19891846], 'OCCASION STYLE', ('Wedding invite?', 'Find your look.'), 'Elegant outfit inspiration'),
     (('gift',), [28482018,15168939,29611533], 'BEAUTY GIFT GUIDE', ('Gifting made', 'a little easier.'), 'Thoughtful beauty ideas'),

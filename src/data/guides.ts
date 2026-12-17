@@ -584,7 +584,7 @@ export const guides: Guide[] = [
 {"slug":"frizzy-hair-after-washing","title":"Hair Gets Frizzy After Washing? Try These Small Changes","excerpt":"A simple guide to washing, conditioning and using hair serum without promising salon-smooth results.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B00JLGCPCU","B08FW1GJ4F","B0DP96P1SK"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why hair can look frizzy","body":"Humidity, friction, dryness and the way hair is handled can all affect frizz. Curly or wavy hair may also look different from straight hair. Frizz is not a sign that your hair is unhealthy."},{"heading":"Be gentle after washing","body":"Avoid rough towel rubbing. Gently squeeze out water with a soft towel or T-shirt and detangle carefully. Use the conditioner according to its label, usually focusing on the lengths rather than the scalp."},{"heading":"Try a small amount of serum","body":"A hair serum may help with the look and feel of the hair surface, but it cannot repair every cause of damage. Start with a small amount on the lengths and ends if the label recommends it. Too much can make hair feel heavy."},{"heading":"Products worth comparing","body":"Matrix Mega Smooth and L'Oréal Extraordinary Oil are two hair-serum formats in our collection. Plum Coconut Milk & Peptides Conditioner is a conditioner option. Compare ingredient lists, hair-type directions and size."},{"heading":"Reduce avoidable friction","body":"If your hair tangles, try a gentle detangling method and avoid unnecessary high heat. Choose a routine you can repeat rather than adding many styling products at once."},{"heading":"Common question","body":"Will a serum permanently remove frizz? No. It may improve manageability or appearance for some people. Results vary by hair type, humidity and product."}]},
 {"slug":"dandruff-or-dry-scalp","title":"Flakes on Your Scalp? Know What to Check Before Buying Shampoo","excerpt":"Dry scalp and dandruff are not always the same. Learn simple checks and when to seek advice.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B0F5BLYYCN","B0GYTKR8LL","B07ZWGHDJS"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why flakes can be confusing","body":"White flakes can appear for different reasons, including dryness, dandruff or irritation. A product that suits one cause may not suit another. It is worth noticing whether your scalp also feels itchy, red or sore."},{"heading":"Start with the shampoo label","body":"Look for the product's intended use, active ingredients, frequency and contact-time instructions. Do not assume a shampoo will treat a medical scalp condition just because its name says anti-dandruff."},{"heading":"Avoid mixing several strong products","body":"Trying multiple active shampoos at once can make it hard to know what irritates your scalp. Follow the label and stop if you develop a reaction. Use a gentle routine for the rest of your hair."},{"heading":"Products worth comparing","body":"Bare Anatomy Anti-Dandruff Shampoo is labelled with salicylic acid and biotin. Brillare Tea Tree Anti Dandruff Shampoo is another listed option. Dutch Iris Fenugreek & Hibiscus is a different nourishing-shampoo format; it is not presented here as a dandruff treatment."},{"heading":"When to see a professional","body":"Seek medical advice for persistent or severe flakes, marked redness, pain, oozing, patchy hair loss or symptoms that keep returning. Some scalp conditions need diagnosis and treatment."},{"heading":"Common question","body":"Is every flaky scalp just dry skin? No. Similar-looking flakes can have different causes, so avoid guessing based on a photograph."}]},
 {"slug":"simple-sunscreen-habit","title":"Keep Forgetting Sunscreen? Make It an Easy Daily Habit","excerpt":"A no-fuss guide to choosing a sunscreen and remembering to apply it correctly.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B0BVWDJTHF","B09FPS9D5T"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why sunscreen gets skipped","body":"Some people dislike the feel of sunscreen, forget it during rushed mornings or are confused by SPF and PA labels. The easiest habit is one that fits into your normal routine."},{"heading":"Pick a protection label first","body":"Look for broad-spectrum SPF 30 or higher and water resistance, as recommended by the American Academy of Dermatology. Check the actual pack. A high SPF does not mean you can apply less."},{"heading":"Make it part of getting ready","body":"Keep sunscreen with your morning essentials. Apply as directed to exposed skin before going outdoors, and use shade and protective clothing too. Reapply every two hours outdoors and after swimming or sweating, following the label."},{"heading":"Products worth comparing","body":"The Derma Co Aqua Gel SPF 50 PA++++ and Minimalist SPF 50 PA++++ are two listed formats. Check current ingredients, water-resistance claims, expiry and seller. Neither is guaranteed to feel weightless or leave no white cast."},{"heading":"Do not forget other sun protection","body":"A hat, shade and covering clothing can help. Sunscreen is one part of sun protection, not permission to stay in direct sun longer."},{"heading":"Common question","body":"Can I apply sunscreen only once for the whole day? Not when you are outdoors for long periods. Follow the reapplication guidance and the product label."}]},
-{"slug":"dry-lips-everyday-care","title":"Dry Lips Again? A Small Lip-Care Routine That Is Easy to Follow","excerpt":"Understand common lip-drying habits and compare simple balm options without buying unnecessary products.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B07DY2QRF6","B0H6MC7DGG"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why lips can feel dry","body":"Cold air, dry weather, lip licking and irritating products may leave lips feeling rough. Licking can briefly feel soothing but often makes dryness worse after the moisture evaporates."},{"heading":"Make a simple change first","body":"Try not to lick or pick peeling skin. Use a lip balm that you tolerate and reapply as directed, especially after eating or washing your face. Stop using anything that stings or irritates your lips."},{"heading":"Remember sun exposure","body":"For time outdoors, consider a lip product labelled with SPF and follow its directions. A tinted balm is not automatically protective unless the label states an SPF."},{"heading":"Products worth comparing","body":"Laneige Lip Glowy Balm is a moisturising lip-balm format. WishCare Tinted Ceramide Lip Balm is labelled SPF 50 PA++++. Compare ingredients, tint, size and current label before choosing."},{"heading":"Do not overbuy","body":"You may only need one balm that works for you. Expensive packaging, flavour or a long ingredient list does not guarantee a better fit."},{"heading":"When to get advice","body":"If lips remain cracked, bleed repeatedly, become swollen or develop persistent sores, ask a clinician for advice."},{"heading":"Common question","body":"Do I need a lip scrub? Not necessarily. Picking and scrubbing already-irritated lips can make discomfort worse."}]},
+{"slug":"dry-lips-everyday-care","title":"Lip Balms for Dry and Chapped Lips in India: 6 Winter Picks","excerpt":"Compare six winter lip balms by format and label, from Himalaya, NIVEA and Vaseline to SPF-labelled picks from Minimalist, Sebamed and Neutrogena.","kind":"beauty","updated":"2026-12-17","readTime":"5 min read","productAsins":["B003Q8RTAW","B007E9JC7W","B07VLKB66C","B0BJ6XPC77","B00DRE5HGS","B00433ZYH4"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why lips can feel dry","body":"Cold air, dry weather, lip licking and irritating products may leave lips feeling rough. Licking can briefly feel soothing but often makes dryness worse after the moisture evaporates."},{"heading":"Make a simple change first","body":"Try not to lick or pick peeling skin. Use a lip balm that you tolerate and reapply as directed, especially after eating or washing your face. Stop using anything that stings or irritates your lips."},{"heading":"Remember sun exposure","body":"For time outdoors, consider a lip product labelled with SPF and follow its directions. A tinted balm is not automatically protective unless the label states an SPF."},{"heading":"Which winter lip balm format suits you?","body":"Compare Himalaya’s tube with the NIVEA Original Care stick if you want a straightforward everyday option. Consider Vaseline Original Lip Therapy if you prefer a thicker balm. For an SPF-labelled option, compare the selected Minimalist, Sebamed and Neutrogena packs. Verify the SPF rating, ingredients and pack size on the listing instead of assuming similarly named variants match."},{"heading":"Do not overbuy","body":"You may only need one balm that works for you. Expensive packaging, flavour or a long ingredient list does not guarantee a better fit."},{"heading":"When to get advice","body":"If lips remain cracked, bleed repeatedly, become swollen or develop persistent sores, ask a clinician for advice."},{"heading":"Common question","body":"Do I need a lip scrub? Not necessarily. Picking and scrubbing already-irritated lips can make discomfort worse."}]},
 {"slug":"what-to-wear-to-a-job-interview","kind":"fashion","title":"What to Wear to a Job Interview","excerpt":"Simple interview outfits that help you feel prepared without buying a whole new wardrobe.","updated":"2026-11-04","readTime":"5 min read","productAsins":[],"related":[],"sources":[],"blocks":[{"body":"This guide is for anyone who wants to dress comfortably and make useful shopping decisions. You do not need to buy everything shown here. Start with what you already own."},{"heading":"First, find out what the workplace is like","body":"An interview at a corporate office may call for a collared shirt and trousers. A creative or relaxed workplace may allow simpler smart-casual clothes. When unsure, choose clean, well-fitting clothes in colours you feel comfortable wearing."},{"heading":"Make comfort part of the plan","body":"You may need to travel, wait and sit for some time. Try your outfit a day before. Sit down, walk and raise your arms to check the fit. Clothes that need constant adjusting can distract you from the conversation."},{"heading":"A simple outfit formula","body":"Try a collared top with straight trousers. If the workplace is more formal, add a blazer you already own. Keep shoes clean and choose accessories that do not get in your way. You do not need expensive brands to look prepared."},{"heading":"What to check before buying","body":"Check shoulder and waist measurements, fabric, transparency, care instructions and return terms. If you already have suitable clothes, spend nothing. Prepare your documents and route to the interview instead."},{"heading":"Quick answer","body":"Can I wear ethnic clothing? Yes, a neat kurta and trousers may work well depending on the role and workplace. Are heels necessary? No. Choose shoes you can walk in comfortably."},{"heading":"Products you can compare","body":"These examples come from our existing collection. Each Amazon link opens the retailer directly, where you can check the latest details, price and availability."}],"fashionPicks":[{"name":"Classy Fashion White Collared Formal Top","benefit":"A simple collared option to compare for interviews.","check":"Check fit, polyester fabric and sleeve details.","url":"https://link.amazon/B05gHhJ01"},{"name":"TOOCHKI High-Waisted Straight Formal Trousers","benefit":"A straight-cut bottom that can also work for regular office days.","check":"Check waist, hip and length measurements.","url":"https://link.amazon/B05mvGdT4"},{"name":"TOOCHKI Lightweight Longline Blazer","benefit":"An optional extra layer for more formal interviews.","check":"Confirm lining, fit and climate suitability.","url":"https://link.amazon/B0gtXj40L"}]},
 {"slug":"what-to-wear-to-an-indian-wedding","kind":"fashion","title":"What to Wear to an Indian Wedding","excerpt":"Choose an outfit for the function, weather and your comfort—not just the photograph.","updated":"2026-11-04","readTime":"5 min read","productAsins":[],"related":[],"sources":[],"blocks":[{"body":"This guide is for anyone who wants to dress comfortably and make useful shopping decisions. You do not need to buy everything shown here. Start with what you already own."},{"heading":"Start with the function, not the trend","body":"A daytime ceremony, evening reception and family function can feel very different. Ask about the venue and any dress guidance. For a daytime event, consider an outfit you can move in easily; for an evening event, you might prefer a dressier style."},{"heading":"Plan for sitting, walking and eating","body":"Wedding functions can be long. Try sitting and walking in your outfit. Heavy embroidery, tight sleeves or difficult footwear may become uncomfortable. Pick something you can enjoy wearing for several hours."},{"heading":"Use accessories to change the look","body":"You do not need a new outfit for every function. A familiar kurta or saree can look different with jewellery, a dupatta or a changed hairstyle. Try your combination at home before buying anything."},{"heading":"Check fabric and weather","body":"For an outdoor summer function, compare breathable fabric descriptions and lining. For winter evenings, carry a layer that works with the outfit. Product names alone do not guarantee comfort or fabric quality."},{"heading":"Before placing an order","body":"Check measurements, colour and included pieces. Compare delivery dates with the wedding date, and leave time for alterations. Avoid relying on a product photo alone."},{"heading":"Quick answer","body":"Do I need to wear something expensive? No. Fit, comfort and following the occasion matter more. Can I repeat an outfit? Yes. Changing accessories is often enough."},{"heading":"Products you can compare","body":"These examples come from our existing collection. Each Amazon link opens the retailer directly, where you can check the latest details, price and availability."}],"fashionPicks":[{"name":"Oviya Rhodium-Plated Crystal Bracelet","benefit":"A small jewellery accent for an outfit you already own.","check":"Confirm dimensions and materials.","url":"https://link.amazon/B01wz3cRO"},{"name":"Om Jewells Imitation Jewellery Accessory","benefit":"An option to compare for festive styling.","check":"Confirm exact pieces, finish and size.","url":"https://link.amazon/B09LlyQl7"},{"name":"Elegent Rhinestone Headpiece & Headband","benefit":"A hair accessory for a more dressed-up look.","check":"Check how it attaches and whether it feels secure.","url":"https://link.amazon/B00AFnS6S"}]},
 {"slug":"choosing-fabrics-for-indian-summers","kind":"fashion","title":"Choosing Fabrics for Indian Summers","excerpt":"Understand fabric labels so you can shop for hot days with fewer surprises.","updated":"2026-11-04","readTime":"5 min read","productAsins":[],"related":[],"sources":[],"blocks":[{"body":"This guide is for anyone who wants to dress comfortably and make useful shopping decisions. You do not need to buy everything shown here. Start with what you already own."},{"heading":"Why fabric matters","body":"In hot weather, an outfit that looks good in a picture may feel uncomfortable after a commute. Fabric, weave, thickness, lining and fit all affect how it feels. No fabric is automatically comfortable for every person."},{"heading":"Cotton: a useful starting point","body":"Cotton can be a practical everyday option, but check whether the garment is pure cotton or a blend. Thick cotton and tight fits can still feel warm. Read the care label for shrinkage and washing instructions."},{"heading":"Linen and blends","body":"Linen is another option to consider for warm weather. It may crease more easily than some fabrics. A blend can change how a garment feels, so check the exact composition instead of trusting a 'linen look' description."},{"heading":"Fit and colour matter too","body":"Loose or easy-fitting clothes can allow more movement than tight garments. Check whether the item is lined, see-through or difficult to wash. Dark colours may show sweat differently, but choose what suits your needs."},{"heading":"Shop with a short checklist","body":"Read the full fabric composition, measurements, wash instructions and customer feedback. If the listing does not tell you the fabric, ask the seller or skip it. Do not assume a garment is cotton because it looks soft in a photo."},{"heading":"Quick answer","body":"Is polyester always bad in summer? Not necessarily; weave, weight and use matter. Is a cotton label enough? No. Check blend percentages, fit and care."},{"heading":"Products you can compare","body":"These examples come from our existing collection. Each Amazon link opens the retailer directly, where you can check the latest details, price and availability."}],"fashionPicks":[{"name":"Rock Paper Scissors Stretchable Leggings","benefit":"A daily-wear option to compare for fit and layering.","check":"Check actual fabric composition, thickness and opacity.","url":"https://link.amazon/B0d0Ux0dB"},{"name":"Classy Fashion White Collared Formal Top","benefit":"An example of a polyester-labelled top to assess carefully for summer use.","check":"Check fabric, lining and whether the fit suits your commute.","url":"https://link.amazon/B05gHhJ01"}]},
@@ -646,6 +646,142 @@ export const guides: Guide[] = [
       { heading: "Selection method and conclusion", body: "The two examples here are included to show how to compare listing details. Choose only when the formula, seller and current cost are clear. Neither an attractive ingredient list nor affiliate inclusion is a guarantee of results." },
     ],
   },
+{
+  "slug": "fleece-lined-winter-leggings-stockings-for-women-india",
+  "title": "Fleece-Lined Leggings and Winter Stockings for Women in India",
+  "excerpt": "Compare five winter leggings and stockings, from opaque fleece for commutes to translucent-look tights for dresses.",
+  "kind": "fashion",
+  "updated": "2026-12-17",
+  "readTime": "4 min read",
+  "productAsins": [],
+  "related": [
+    "best-thermal-wear-for-women-india",
+    "affordable-winter-outfits-for-women-in-india"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Fleece-lined leggings and translucent-look stockings solve different problems. Start with the outfit you plan to wear and how long you’ll be outdoors. These five options cover both opaque layers and tights for dresses."
+    },
+    {
+      "heading": "Opaque fleece leggings for cold commutes",
+      "body": "Compare LEBAMI and HSR if you want a warmer-looking layer under a tunic or a pair of wide trousers. Check the waistband and inseam rather than ordering by a single size label. If you wear them under office trousers, try sitting at your desk before deciding the combination is comfortable."
+    },
+    {
+      "heading": "Translucent-look winter stockings for dresses",
+      "body": "Compare London Hills, the HSR dual-tone option and Kaththai for a sheer-looking finish. Check whether the toes are lined, whether the lining is actually fleece, and whether the inner colour suits the look you want."
+    },
+    {
+      "heading": "Before buying",
+      "body": "For indoor days, lighter tights may be plenty. For outdoor plans, look for a lining and enough room to move under other clothes. Read the actual size chart and compare the price, shipping and return terms for your colour and size."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "LEBAMI winter leggings",
+      "benefit": "Try these under a longer coat or with a roomy sweater on commute days.",
+      "check": "Check the selected size and lining; the supplied listing links to a specific size.",
+      "url": "https://link.amazon/B0b5Tkqoi",
+      "image": "https://m.media-amazon.com/images/I/71D+wY0oyZL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "HSR thermal fleece leggings",
+      "benefit": "A fleece option for longer stretches outdoors or for layering under loose trousers.",
+      "check": "Check waistband measurements and whether the lining runs the full leg.",
+      "url": "https://link.amazon/B0anZS9Z9",
+      "image": "https://m.media-amazon.com/images/I/81d7rbOKAhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "London Hills translucent-look stockings",
+      "benefit": "Try with a skirt and closed shoes if you want a sheer-looking finish.",
+      "check": "Verify whether the selected variant is lined. Translucent appearance alone does not mean it is warm.",
+      "url": "https://link.amazon/B0cA5JDLv",
+      "image": "https://m.media-amazon.com/images/I/81cVr3bu8hL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "HSR dual-tone thermal leggings",
+      "benefit": "Compare these if you want the appearance of sheer tights with a winter outfit.",
+      "check": "Check the tone against your skin, plus the foot coverage and stretch.",
+      "url": "https://link.amazon/B06GJMyaj",
+      "image": "https://m.media-amazon.com/images/I/71XL9aAnHoL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1056.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Kaththai thermal-style translucent leggings",
+      "benefit": "Already in the Winter Wear collection. Try under a longer top or a winter dress.",
+      "check": "Confirm lining, measurements and the selected colour before ordering.",
+      "url": "https://link.amazon/B0a81mNXG",
+      "image": "https://m.media-amazon.com/images/I/51r7FP5Ht9L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    }
+  ]
+},
+{
+  "slug": "christmas-new-year-party-outfits-for-women-india",
+  "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
+  "excerpt": "Compare five Christmas and New Year party outfits, including sequin dresses, a jumpsuit and easy options for a daytime get-together.",
+  "kind": "fashion",
+  "updated": "2026-12-17",
+  "readTime": "4 min read",
+  "productAsins": [],
+  "related": [
+    "elegant-wedding-guest-outfits",
+    "affordable-winter-outfits-for-women-in-india"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Choose for the kind of party you’re actually going to. A daytime Christmas lunch, restaurant dinner and rooftop countdown all call for different levels of shine and warmth. These five picks give you options without buying a whole new outfit around one dress."
+    },
+    {
+      "heading": "Christmas lunch or family dinner",
+      "body": "Try an off-white dress with a dark cardigan for a daytime get-together. For an indoor dinner where you want a dressier look, the brown backless dress works with a wrap you can take off when you get there."
+    },
+    {
+      "heading": "New Year’s Eve: sequins or a jumpsuit?",
+      "body": "Try the SERA or Leriya dress if you want the outfit to do all the styling. Keep the shoes and bag simple so the shine stands out. Pick the Vaararo jumpsuit if you prefer trousers or want a look you can rewear for dinner. For a rooftop or an open-air party, check that your coat closes over the outfit."
+    },
+    {
+      "heading": "Check delivery before choosing the outfit",
+      "body": "Compare the estimated delivery for your PIN code and selected size, lining, fit and return terms. If the arrival date is too close to the event, rewear a dress or jumpsuit you own and change one accessory instead."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "SERA red shimmer evening dress",
+      "benefit": "For a dressier New Year’s Eve event, let the dress be the statement and keep the bag and footwear simple.",
+      "check": "Check lining, sequin placement and the selected size.",
+      "url": "https://link.amazon/B00cDnnQI",
+      "image": "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Vaararo V-neck jumpsuit",
+      "benefit": "A practical alternative to a dress for a long dinner or a night on your feet. Add a coat rather than trying to layer under the neckline.",
+      "check": "Check inseam, fastenings and whether it is easy to take off.",
+      "url": "https://link.amazon/B0hbBcsIH",
+      "image": "https://m.media-amazon.com/images/I/61tsSnFip8L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Aahwan brown backless dress",
+      "benefit": "A warmer-looking neutral for an indoor party if you prefer to skip sequins. Take a wrap for the trip to and from the venue.",
+      "check": "Check the back opening and which undergarments work with it.",
+      "url": "https://link.amazon/B03Pj3LdL",
+      "image": "https://m.media-amazon.com/images/I/81AyeR2i-ML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Miss Chase sleeveless off-white dress",
+      "benefit": "A lighter colour option for a daytime Christmas get-together. A dark cardigan or fitted jacket adds contrast.",
+      "check": "Check opacity, lining and measurements for the exact size.",
+      "url": "https://link.amazon/B09i0scqi",
+      "image": "https://m.media-amazon.com/images/I/910AcjObVYL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Leriya sequin bodycon dress",
+      "benefit": "Compare this with the red shimmer dress if you prefer a fitted silhouette for a restaurant party.",
+      "check": "Check stretch and seam comfort; sit down in it before taking off the tags.",
+      "url": "https://link.amazon/B0dZ5bLLD",
+      "image": "https://m.media-amazon.com/images/I/81titb5Z2PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    }
+  ]
+},
 {
   "slug": "elegant-wedding-guest-outfits",
   "title": "Winter Wedding Outfits for Women in India: 7 Guest Looks",

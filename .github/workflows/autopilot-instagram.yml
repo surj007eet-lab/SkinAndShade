@@ -30,8 +30,8 @@ jobs:
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'am'
-          RECOVERY_DATE: '2026-12-17'
+          RECOVERY_SLOT: ''
+          RECOVERY_DATE: ''
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -66,12 +66,12 @@ jobs:
           source=pathlib.Path('src/data/guides.ts').read_text()
           from automation.social_creative import topic
           from automation.social_reel import render_reel, CREATIVE_VERSION
-          from automation.linkedin_creative import COPY
+          from automation.linkedin_creative import COPY, seasonal_priority
           entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
           recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
           today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
           office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-          candidates=sorted(entries,key=lambda item:(0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in recent else 3,recent.count(item[0]),item[0]))
+          candidates=sorted(entries,key=lambda item:(seasonal_priority(item[0], day, recent), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in recent else 3,recent.count(item[0]),item[0]))
           for slug,title in candidates:
               if slug in today: continue
               try: ids,label,headline,tip=topic(title)

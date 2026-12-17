@@ -156,8 +156,8 @@
   },
   "2026-12-17-am": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17958845958345191",
+    "status": "published",
+    "media_id": "18221734615361728",
     "article": "https://skinandshade.shop/guides/dry-lips-everyday-care",
     "image": "https://www.pexels.com/photo/28528667/",
     "photo_sources": [
@@ -170,6 +170,6 @@
     "voiceover": false,
     "title": "Dry Lips Again? A Small Lip-Care Routine That Is Easy to Follow",
     "permalink": "",
-    "recorded_at": "2026-12-17T14:06:40.513192+05:30"
+    "recorded_at": "2026-12-17T14:06:50.533385+05:30"
   }
 }

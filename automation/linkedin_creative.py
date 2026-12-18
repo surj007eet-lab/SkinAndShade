@@ -41,7 +41,13 @@ DEC18_CAMPAIGNS = ("christmas-new-year-party-outfits-for-women-india", "elegant-
 def seasonal_priority(slug, day, used):
     if str(day) == "2026-12-18" and slug in DEC18_CAMPAIGNS and slug not in used:
         return DEC18_CAMPAIGNS.index(slug)
-    return len(DEC18_CAMPAIGNS)
+    weekend = {
+        "2026-12-19": ("dry-lips-everyday-care", "best-body-lotions-for-dry-skin-in-winter-india", "best-thermal-wear-for-women-india", "affordable-winter-outfits-for-women-in-india"),
+        "2026-12-20": ("fleece-lined-winter-leggings-stockings-for-women-india", "elegant-wedding-guest-outfits", "best-face-moisturizers-for-dry-skin-winter-india", "winter-office-outfits-for-women-india"),
+    }.get(str(day), ())
+    if slug in weekend and slug not in used[-5:]:
+        return weekend.index(slug) + (len(weekend) if slug in used else 0)
+    return max(len(DEC18_CAMPAIGNS), 2 * len(weekend))
 
 def copy_for(slug):
     return COPY[slug]

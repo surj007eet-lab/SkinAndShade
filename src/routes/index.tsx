@@ -10,9 +10,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
-      { name: "description", content: "Explore women's fashion in India, winter jackets, office wear, skincare and affordable beauty finds. Compare Amazon products with practical buying guides." },
+      { name: "description", content: "Online shopping guides for women in India. Compare winter wear, office outfits and skincare on SkinAndShade, then shop on Amazon." },
       { property: "og:title", content: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
-      { property: "og:description", content: "Explore women's fashion in India, winter jackets, office wear, skincare and affordable beauty finds. Compare Amazon products with practical buying guides." },
+      { property: "og:description", content: "Online shopping guides for women in India. Compare winter wear, office outfits and skincare on SkinAndShade, then shop on Amazon." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skinandshade.shop/" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -64,6 +64,7 @@ function Home() {
       <section className="shopping-hero mx-auto mt-4 max-w-[1260px]">
         <div className="shopping-hero-copy">
           <h1 className="text-primary">Women’s Fashion &amp; Beauty <em>Finds in India.</em></h1>
+          <p className="mt-2 text-sm text-muted-foreground">Compare fashion and beauty picks here. Buy directly on Amazon.</p>
           <div className="flex flex-wrap gap-2 mt-3">
             <Link to="/fashion/$category" params={{category:"winter"}} className="shopping-button">Explore winter wear <ArrowRight size={16}/></Link>
             <Link to="/skincare" className="shopping-button shopping-secondary">Skincare <ArrowRight size={16}/></Link>

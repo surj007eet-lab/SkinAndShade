@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/skinandshade-icon.svg", type: "image/svg+xml", sizes: "any" },
+      { rel: "icon", href: "/skinandshade-icon.png", type: "image/png", sizes: "192x192" },
     ],
     scripts: [
       {
@@ -113,7 +113,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        description: "A shopping guide for women in India, with product information and practical buying guides.",
+        logo: `${SITE_URL}/skinandshade-icon.png`,
+        description: "An online shopping guide for women in India, with fashion and beauty comparisons. SkinAndShade is not a physical store and does not handle checkout.",
       }),
       jsonLd({
         "@context": "https://schema.org",

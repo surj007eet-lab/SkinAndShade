@@ -4,6 +4,8 @@ import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Pause, Play } from
 import { activeCampaigns, AMAZON_BEAUTY_DEALS_URL, AMAZON_DEALS_URL, AMAZON_FASHION_DEALS_URL, seasonalCampaigns, type SeasonalCampaign } from "@/data/deals";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { beautyDealPicks, dailyDealPicks, fashionDealPicks, type DealProduct } from "@/data/deal-picks";
+import { formatOfferTime, isCurrentOffer, offerLabel, type VerifiedOffer } from "@/lib/deal-offers";
+import { useDealOffers } from "@/lib/use-deal-offers";
 
 // Render time-limited promotions on the client only, so cached HTML cannot
 // retain expired campaign names or URLs. Recheck on clock boundaries and tab focus.
@@ -105,29 +107,40 @@ const evergreenSlides: DealSlide[] = [
   },
 ];
 
-export function DealProductStrip({ items, active = true }: { items: readonly DealProduct[]; active?: boolean }) {
+export function DealProductStrip({ items, active = true, offers = [] }: {
+  items: readonly DealProduct[]; active?: boolean; offers?: readonly VerifiedOffer[];
+}) {
   if (!items.length) return null;
+  const current = new Map(offers.filter(offer => isCurrentOffer(offer)).map(offer => [offer.asin, offer]));
+  const verified = items.flatMap(item => current.has(item.asin) ? [current.get(item.asin)!] : []);
   return (
     <div className="deals-product-strip">
       <p className="deals-product-caption">Our catalogue picks · check offers on Amazon</p>
       <div className="deals-product-grid">
-        {items.map(item => (
-          <a key={item.asin} data-deal-product={item.asin} href={item.url} target="_blank" rel="sponsored noopener noreferrer"
-            aria-label={`View ${item.name} on Amazon`} tabIndex={active ? 0 : -1} className="deals-product">
-            <div className="deals-product-image">
-              <img src={item.image} alt={item.name} width={160} height={160} loading={active ? "eager" : "lazy"} decoding="async"
-                onError={event => { event.currentTarget.hidden = true; }} />
-              <span aria-hidden="true">View product</span>
-            </div>
-            <span className="deals-product-name">{item.name}</span>
-          </a>
-        ))}
+        {items.map(item => {
+          const offer = current.get(item.asin);
+          return (
+            <a key={item.asin} data-deal-product={item.asin} href={offer?.url ?? item.url} target="_blank" rel="sponsored noopener noreferrer"
+              aria-label={`View ${item.name} on Amazon${offer ? " · " + offerLabel(offer) : ""}`} tabIndex={active ? 0 : -1} className="deals-product">
+              <div className="deals-product-image">
+                <img src={item.image} alt={item.name} width={160} height={160} loading={active ? "eager" : "lazy"} decoding="async"
+                  onError={event => { event.currentTarget.hidden = true; }} />
+                <span aria-hidden="true" className="deals-image-fallback">View product</span>
+                {offer && <span className="deals-savings">{offerLabel(offer)}</span>}
+              </div>
+              <span className="deals-product-name-wrap"><span className="deals-product-name">{item.name}</span></span>
+            </a>
+          );
+        })}
       </div>
+      {verified.length > 0 && <p className="deals-offer-note">
+        Savings checked {formatOfferTime(Math.min(...verified.map(offer => offer.checkedAt)))}. Offers may change; confirm on Amazon.
+      </p>}
     </div>
   );
 }
 
-export function DealsCarousel({ campaigns = [] }: { campaigns?: readonly SeasonalCampaign[] }) {
+export function DealsCarousel({ campaigns = [], offers = [] }: { campaigns?: readonly SeasonalCampaign[]; offers?: readonly VerifiedOffer[] }) {
   const slides = useMemo<DealSlide[]>(() => [
     ...evergreenSlides,
     ...campaigns.map(campaign => ({
@@ -207,7 +220,7 @@ export function DealsCarousel({ campaigns = [] }: { campaigns?: readonly Seasona
                   {slide.label} <ExternalLink size={14} aria-hidden />
                 </a>
               </div>
-              <DealProductStrip items={slide.items} active={i === index} />
+              <DealProductStrip items={slide.items} active={i === index} offers={offers} />
             </article>
           ))}
         </div>
@@ -237,13 +250,14 @@ export function DealsCarousel({ campaigns = [] }: { campaigns?: readonly Seasona
 
 export function DealsBanner() {
   const campaigns = useActiveCampaigns();
+  const offers = useDealOffers();
   return (
     <section className="deals-banner" aria-labelledby="home-deals-heading">
       <div className="shopping-heading">
         <h2 id="home-deals-heading">The Deals Edit</h2>
         <Link to="/deals" className="shopping-more inline-flex items-center gap-1">View all deals <ArrowRight size={15} aria-hidden /></Link>
       </div>
-      <DealsCarousel campaigns={campaigns} />
+      <DealsCarousel campaigns={campaigns} offers={offers} />
       <AffiliateNotice compact />
     </section>
   );

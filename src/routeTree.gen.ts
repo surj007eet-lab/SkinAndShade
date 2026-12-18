@@ -26,6 +26,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SkincareRouteImport } from './routes/skincare'
 import { Route as SunscreenRouteImport } from './routes/sunscreen'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ApiDealOffersRouteImport } from './routes/api.deal-offers'
 import { Route as FashionIndexRouteImport } from './routes/fashion.index'
 import { Route as FashionCategoryRouteImport } from './routes/fashion.$category'
 import { Route as FashionEthnicRouteImport } from './routes/fashion.ethnic'
@@ -118,6 +119,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDealOffersRoute = ApiDealOffersRouteImport.update({
+  id: '/api/deal-offers',
+  path: '/api/deal-offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FashionIndexRoute = FashionIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -167,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/skincare': typeof SkincareRoute
   '/sunscreen': typeof SunscreenRoute
   '/terms': typeof TermsRoute
+  '/api/deal-offers': typeof ApiDealOffersRoute
   '/fashion/$category': typeof FashionCategoryRoute
   '/fashion/ethnic': typeof FashionEthnicRoute
   '/fashion/western': typeof FashionWesternRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByTo {
   '/skincare': typeof SkincareRoute
   '/sunscreen': typeof SunscreenRoute
   '/terms': typeof TermsRoute
+  '/api/deal-offers': typeof ApiDealOffersRoute
   '/fashion/$category': typeof FashionCategoryRoute
   '/fashion/ethnic': typeof FashionEthnicRoute
   '/fashion/western': typeof FashionWesternRoute
@@ -217,6 +225,7 @@ export interface FileRoutesById {
   '/skincare': typeof SkincareRoute
   '/sunscreen': typeof SunscreenRoute
   '/terms': typeof TermsRoute
+  '/api/deal-offers': typeof ApiDealOffersRoute
   '/fashion/$category': typeof FashionCategoryRoute
   '/fashion/ethnic': typeof FashionEthnicRoute
   '/fashion/western': typeof FashionWesternRoute
@@ -244,6 +253,7 @@ export interface FileRouteTypes {
     | '/skincare'
     | '/sunscreen'
     | '/terms'
+    | '/api/deal-offers'
     | '/fashion/$category'
     | '/fashion/ethnic'
     | '/fashion/western'
@@ -268,6 +278,7 @@ export interface FileRouteTypes {
     | '/skincare'
     | '/sunscreen'
     | '/terms'
+    | '/api/deal-offers'
     | '/fashion/$category'
     | '/fashion/ethnic'
     | '/fashion/western'
@@ -293,6 +304,7 @@ export interface FileRouteTypes {
     | '/skincare'
     | '/sunscreen'
     | '/terms'
+    | '/api/deal-offers'
     | '/fashion/$category'
     | '/fashion/ethnic'
     | '/fashion/western'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   SkincareRoute: typeof SkincareRoute
   SunscreenRoute: typeof SunscreenRoute
   TermsRoute: typeof TermsRoute
+  ApiDealOffersRoute: typeof ApiDealOffersRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
 }
@@ -444,6 +457,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/deal-offers': {
+      id: '/api/deal-offers'
+      path: '/api/deal-offers'
+      fullPath: '/api/deal-offers'
+      preLoaderRoute: typeof ApiDealOffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/fashion/': {
       id: '/fashion/'
       path: '/'
@@ -524,6 +544,7 @@ const rootRouteChildren: RootRouteChildren = {
   SkincareRoute: SkincareRoute,
   SunscreenRoute: SunscreenRoute,
   TermsRoute: TermsRoute,
+  ApiDealOffersRoute: ApiDealOffersRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   GuidesIndexRoute: GuidesIndexRoute,
 }

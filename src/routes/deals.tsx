@@ -4,7 +4,9 @@ import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { AmazonDealsLink, DealProductStrip, SeasonalDealCards } from "@/components/DealsBanner";
 import { AMAZON_BEAUTY_DEALS_URL, AMAZON_FASHION_DEALS_URL } from "@/data/deals";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
-import { dailyDealPicks } from "@/data/deal-picks";
+import { dailyDealPicks, fashionDealPicks, beautyDealPicks } from "@/data/deal-picks";
+import { useDealOffers } from "@/lib/use-deal-offers";
+import { isCurrentOffer } from "@/lib/deal-offers";
 
 export const Route = createFileRoute("/deals")({
   staticData: { sitemap: true },
@@ -23,6 +25,12 @@ const categories = [
 ] as const;
 
 export function DealsPage() {
+  const offers = useDealOffers();
+  const verified = offers.filter(offer => isCurrentOffer(offer));
+  const matching = new Map(verified.map(offer => [offer.asin, offer]));
+  const currentPicks = [...fashionDealPicks, ...beautyDealPicks, ...dailyDealPicks]
+    .filter(pick => matching.has(pick.asin))
+    .sort((a, b) => matching.get(b.asin)!.percent - matching.get(a.asin)!.percent);
   return (
     <main className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
       <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-foreground">
@@ -37,9 +45,19 @@ export function DealsPage() {
           <div className="mt-3"><AmazonDealsLink /></div>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Amazon manages its own offers and eligibility. Check the latest details on Amazon before ordering.</p>
         </div>
-        <div className="flex items-center p-3 sm:p-5"><DealProductStrip items={dailyDealPicks}/></div>
+        <div className="flex items-center p-3 sm:p-5"><DealProductStrip items={dailyDealPicks} offers={offers}/></div>
       </section>
       <SeasonalDealCards />
+      {currentPicks.length > 0 && (
+        <section className="mt-8 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="verified-deals-heading">
+          <h2 id="verified-deals-heading" className="text-2xl font-semibold text-primary">Current catalogue savings</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Savings reported by Amazon for these selected listings. No selling prices shown.</p>
+          {Array.from({ length: Math.ceil(currentPicks.length / 3) }, (_, index) => (
+            <DealProductStrip key={index} items={currentPicks.slice(index * 3, index * 3 + 3)} offers={verified} />
+          ))}
+          <AffiliateNotice compact />
+        </section>
+      )}
       <section className="mt-5 grid gap-4 sm:grid-cols-2" aria-label="Amazon deals by category">
         {[
           { title: "Women's fashion offers", description: "Browse Amazon's fashion-filtered deals page for clothing and accessories.", url: AMAZON_FASHION_DEALS_URL, label: "View fashion deals on Amazon" },

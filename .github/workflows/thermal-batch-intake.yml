@@ -33,11 +33,13 @@ jobs:
               rows=r.json().get('values',[])
               if not rows or [v.strip() for v in rows[0]]!=['SN','ASIN','Product Name','Brand','Category','Subcategory','Product link','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']: raise RuntimeError('Header mismatch')
               selected=[]
+              candidates=0
               for row in rows[1:]:
                   _,saved,b,c,d,e,a,f,g,h,i,j,k=(row+['']*13)[:13]
                   if urlparse(str(a)).hostname not in ('amazon.in','www.amazon.in','m.amazon.in'): continue
                   if str(i).strip().lower() not in ('','pending'): continue
                   if not re.search(r'thermal|cottswool|innerwear|heat.?max|long.?john',unquote(' '.join(map(str,[a,b,d,e]))),re.I): continue
+                  candidates+=1
                   match=re.search(r'/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?#]|$)',str(a),re.I)
                   asin=match.group(1).upper() if match else str(a).upper().strip()
                   if str(saved).strip().upper() not in ('',asin) or not re.fullmatch('[A-Z0-9]{10}',asin): continue
@@ -47,6 +49,9 @@ jobs:
                   if any(p['asin']==asin for p in selected): continue
                   selected.append({'asin':asin,'product_url':'https://www.amazon.in/dp/'+asin,'name_hint':unquote(urlparse(str(a)).path.split('/dp/')[0].strip('/')).replace('-',' ')[:220] if match else '', 'affiliate':'https://www.amazon.in/dp/'+asin+'?tag=skinandshadeweb-21','image':str(g)})
               print('Matching complete distinct thermal rows:',len(selected))
+              if not candidates:
+                  print('No pending thermal batch. No product links emitted.')
+                  raise SystemExit(0)
               if len(selected)!=6: raise RuntimeError('Expected precisely six thermal rows; no product links emitted')
               # Only these six owner-approved public product links are exported, not the sheet or credentials.
               for p in selected: print('THERMAL_PRODUCT '+json.dumps(p,ensure_ascii=True))

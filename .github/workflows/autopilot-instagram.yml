@@ -163,3 +163,5 @@ jobs:
               print('Permalink retrieval unavailable; publication ID recorded')
           print('Instagram publication successful (Reel)')
           PY
+
+# 2026-12-18 AM recovery after pre-upload holiday renderer fix.

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Heart } from "lucide-react";
 import { products, amazonUrl } from "@/data/products";
 import { guides } from "@/data/guides";
+import { DealsBanner } from "@/components/DealsBanner";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { ShoppingPick, ShoppingGrid } from "@/components/ShoppingPick";
 
@@ -72,6 +73,7 @@ function Home() {
         </div>
         <div className="shopping-hero-art"><img src="/winter-style-inspiration.jpg" alt="Illustrative winter outfit inspiration" fetchPriority="high" width={620} height={150} className="shopping-hero-image"/><span>Style inspiration</span></div>
       </section>
+      <DealsBanner />
       <section className="shopping-section" aria-labelledby="seasonal-heading">
         <div className="shopping-heading"><h2 id="seasonal-heading">Winter picks</h2><Link to="/fashion/$category" params={{category:"winter"}} className="shopping-more">View all →</Link></div>
         <AffiliateNotice compact />

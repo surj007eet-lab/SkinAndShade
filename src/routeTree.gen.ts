@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disclosure'
 import { Route as BathBodyRouteImport } from './routes/bath-body'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DealsRouteImport } from './routes/deals'
 import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
 import { Route as FashionRouteImport } from './routes/fashion'
 import { Route as FragranceRouteImport } from './routes/fragrance'
@@ -55,6 +56,11 @@ const BathBodyRoute = BathBodyRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DealsRoute = DealsRouteImport.update({
+  id: '/deals',
+  path: '/deals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EditorialPolicyRoute = EditorialPolicyRouteImport.update({
@@ -149,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/bath-body': typeof BathBodyRoute
   '/contact': typeof ContactRoute
+  '/deals': typeof DealsRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/fashion': typeof FashionRouteWithChildren
   '/fragrance': typeof FragranceRoute
@@ -173,6 +180,7 @@ export interface FileRoutesByTo {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/bath-body': typeof BathBodyRoute
   '/contact': typeof ContactRoute
+  '/deals': typeof DealsRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/fragrance': typeof FragranceRoute
   '/haircare': typeof HaircareRoute
@@ -197,6 +205,7 @@ export interface FileRoutesById {
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/bath-body': typeof BathBodyRoute
   '/contact': typeof ContactRoute
+  '/deals': typeof DealsRoute
   '/editorial-policy': typeof EditorialPolicyRoute
   '/fashion': typeof FashionRouteWithChildren
   '/fragrance': typeof FragranceRoute
@@ -223,6 +232,7 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/bath-body'
     | '/contact'
+    | '/deals'
     | '/editorial-policy'
     | '/fashion'
     | '/fragrance'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/bath-body'
     | '/contact'
+    | '/deals'
     | '/editorial-policy'
     | '/fragrance'
     | '/haircare'
@@ -270,6 +281,7 @@ export interface FileRouteTypes {
     | '/affiliate-disclosure'
     | '/bath-body'
     | '/contact'
+    | '/deals'
     | '/editorial-policy'
     | '/fashion'
     | '/fragrance'
@@ -295,6 +307,7 @@ export interface RootRouteChildren {
   AffiliateDisclosureRoute: typeof AffiliateDisclosureRoute
   BathBodyRoute: typeof BathBodyRoute
   ContactRoute: typeof ContactRoute
+  DealsRoute: typeof DealsRoute
   EditorialPolicyRoute: typeof EditorialPolicyRoute
   FashionRoute: typeof FashionRouteWithChildren
   FragranceRoute: typeof FragranceRoute
@@ -345,6 +358,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deals': {
+      id: '/deals'
+      path: '/deals'
+      fullPath: '/deals'
+      preLoaderRoute: typeof DealsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/editorial-policy': {
@@ -492,6 +512,7 @@ const rootRouteChildren: RootRouteChildren = {
   AffiliateDisclosureRoute: AffiliateDisclosureRoute,
   BathBodyRoute: BathBodyRoute,
   ContactRoute: ContactRoute,
+  DealsRoute: DealsRoute,
   EditorialPolicyRoute: EditorialPolicyRoute,
   FashionRoute: FashionRouteWithChildren,
   FragranceRoute: FragranceRoute,

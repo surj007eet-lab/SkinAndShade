@@ -13,6 +13,7 @@ export function SiteFooter() {
               <li><Link to="/" className={linkCls}>Home</Link></li>
               <li><Link to="/about" className={linkCls}>About</Link></li>
               <li><Link to="/guides" className={linkCls}>Beauty guides</Link></li>
+              <li><Link to="/deals" className={linkCls}>Deals & seasonal offers</Link></li>
               <li><Link to="/fashion" className={linkCls}>Fashion & occasion guides</Link></li>
             </ul>
           </nav>

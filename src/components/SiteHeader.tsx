@@ -24,6 +24,7 @@ export function SiteHeader() {
   const [query,setQuery]=useState("");
   const searchRef=useRef<HTMLInputElement>(null);
   const results = query.trim() ? [
+    {name:"Deals & seasonal offers",text:"sale discounts offers Amazon fashion beauty",href:"/deals",type:"Page"},
     ...collections.map(c=>({name:c.title, text:c.description, href:"/"+c.slug, type:"Collection"})),
     ...["winter","formal","everyday","ethnic","western","accessories"].map(c=>({name:c+" fashion",text:c==="winter"?"jackets coats sweater thermals office wear":"",href:"/fashion/"+c,type:"Collection"})),
     ...guides.map(g=>({name:g.title,text:g.excerpt,href:"/guides/"+g.slug,type:"Guide"})),
@@ -136,6 +137,7 @@ export function SiteHeader() {
             </ul>
           </details>
           <Link to="/fashion/$category" params={{category:"winter"}} className="shrink-0 rounded-full px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring">Winter wear</Link>
+          <Link to="/deals" activeOptions={{ exact: true }} activeProps={{ className: "bg-secondary" }} className="shrink-0 rounded-full px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring">Deals</Link>
           <button
             type="button"
             onClick={toggle}

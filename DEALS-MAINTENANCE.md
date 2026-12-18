@@ -1,0 +1,9 @@
+# SkinAndShade Deals maintenance
+- The Deals page is an editorial hub linking to Amazon-maintained offers. It does not scrape or represent individual products as discounted.
+- Permanent owner policy: no displayed product prices, including after acquiring Amazon API access. No coupon codes, percentage discounts, price-bearing graphics or unsupported savings claims.
+- Use approved Amazon India SiteStripe promotional destinations. Confirm the dedicated website tracking ID `skinandshadeweb-21`; for category filters use the exact SiteStripe destination. Do not rewrite existing product links or touch the social automations.
+- A seasonal event is eligible for the banners only after reviewing the official Associates promotion and its terms. Record the confirmed direct tagged Amazon URL, approved event name/neutral description, explicit IST or UTC timestamps, and approval source in `src/data/deals.ts`. Do not add an event unless its expiry is known, its creative/text is authorized and price-free.
+- The time-limited banner renders client-side only and automatically hides outside the verified window. Remove ended or withdrawn promotion entries from the repository as well; for early withdrawal remove the entry and redeploy promptly. Do not leave a sale active based on old dates, guesses, or a third-party advertisement.
+- If the campaign dates or authorization cannot be verified, leave the evergreen link only.
+- Disclose affiliate links; Amazon's own destination shows current prices, offers, terms and eligibility. GA4's existing `affiliate_click` event covers Amazon outbound links and the separate Amazon website tracking ID attributes qualifying activity.
+- Official references: https://affiliate-program.amazon.in/help/operating/linking and https://affiliate-program.amazon.in/help/operating/participation and https://affiliate-program.amazon.in/help/operating/agreement

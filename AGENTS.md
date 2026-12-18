@@ -27,3 +27,7 @@
 
 ## Website tracking
 - Keep owner inputs G/H/I unchanged. Use the Website Affiliate Link column N for website publication after confirming its ASIN matches G and its tag is skinandshadeweb-21. Generate https://www.amazon.in/dp/ASIN?tag=skinandshadeweb-21 from the verified product ASIN if needed. Never copy a legacy short link into a new website entry. Preserve the original link in H. Use website URLs with source-specific UTM parameters for promotional posts.
+
+## Amazon Deals and price-display policy (owner-approved)
+- Never display product prices on SkinAndShade, even after obtaining Amazon API access. Do not scrape Amazon offers, publish discount amounts or coupon codes, or use price-bearing/unapproved promotional graphics.
+- The Deals hub links to the Amazon-maintained offers pages and existing SkinAndShade collections; it must not claim a product is discounted without authorized confirmation. Maintain seasonal campaign entries in `src/data/deals.ts` only when Amazon's official approved promotional destination, dates, and authorization are confirmed. Hide them at expiry and remove withdrawn or ended entries. See `DEALS-MAINTENANCE.md`.

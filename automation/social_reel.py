@@ -8,6 +8,7 @@ from automation.linkedin_creative import COPY
 
 CREATIVE_VERSION = 'six-scene-motion-v3'
 TIPS = {
+    'HOLIDAY PARTY': ('Dress for the venue and weather.', 'Check fit and delivery before buying.'),
     'WINTER BODY CARE': ('Compare texture and ingredients.', 'Check cost per 100 ml.'),
     'WINTER WORKWEAR': ('Choose removable layers.', 'Check fit over your sweater.'),
     'WINTER STYLE': ('Check lining and warmth.', 'Leave room for a base layer.'),
@@ -21,6 +22,7 @@ TIPS = {
 }
 # Article-specific details and value frames; only claims supported by the guides.
 DETAIL = {
+    'christmas-new-year-party-outfits-for-women-india': ('Lunch or rooftop? Dress for the venue', 'Check fit, lining and delivery', 'Compare 5 party outfit ideas', 'SERA, Leriya or Vaararo jumpsuit?'),
     'best-face-moisturizers-for-dry-skin-winter-india': ('Cream or gel? Compare textures', 'Check ingredients and pack size', '6 face moisturizers to compare', 'Cetaphil, CeraVe, Dot & Key & more'),
     'best-thermal-wear-for-women-india': ('Compare sleeve length', 'Top or complete set?', 'Compare 6 thermal options', 'Jockey, Lux, Bodycare & more'),
     'best-winter-jackets-for-women-india': ('Check lining & warmth', 'Leave room for layers', 'Compare 8 jacket ideas', 'Puffer, fleece, long coat & more'),
@@ -66,7 +68,7 @@ def render_reel(title, path, platform, slot, slug=None):
     else:
         hook,subhook='Before you buy: '+title.split(':')[0], 'Check these 2 things first'
         cta='Explore the full guide'
-    first,second,value,compare=DETAIL.get(slug,(*TIPS[label],'Compare your options','See what to check before buying'))
+    first,second,value,compare=DETAIL[slug] if slug in DETAIL else (*TIPS[label],'Compare your options','See what to check before buying')
     if slug=='best-winter-jackets-for-women-india':
         hook,subhook='Buying a winter jacket?', 'Check these 2 things first'
     scenes=[

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { guides } from "@/data/guides";
 import { ShoppingPick } from "@/components/ShoppingPick";
 import { ProductCard } from "@/components/ProductCard";
 import { amazonUrl, products } from "@/data/products";
@@ -23,6 +24,7 @@ describe("shopping discovery cards", () => {
     );
     expect(markup).toContain("View product photos on Amazon");
     expect(markup).not.toContain("<img");
+    expect(markup).not.toContain("shopping-photo");
   });
 
   it("uses the catalogue affiliate URL or the existing ASIN link helper", () => {
@@ -44,4 +46,9 @@ it("shows a use case, fit advice and the trade-off before leaving the site", () 
   expect(markup).toContain("Cotton blend");
   expect(markup).toContain("Measure your bust.");
   expect(markup).toContain("Shorter sleeves.");
+});
+
+it("provides a photo for every published fashion guide pick", () => {
+  const missing = guides.flatMap(guide => (guide.fashionPicks ?? []).filter(pick => !pick.image).map(pick => `${guide.slug}: ${pick.name}`));
+  expect(missing).toEqual([]);
 });

@@ -13,14 +13,14 @@ describe("budget tiers", () => {
 describe("affiliate links", () => {
   it("every product links to amazon.in with the affiliate tag", () => {
     for (const p of products) {
-      expect(amazonUrl(p.asin)).toBe(
+      expect(p.affiliateUrl ?? amazonUrl(p.asin)).toBe(
         `https://www.amazon.in/dp/${p.asin}?tag=${AFFILIATE_TAG}`,
       );
     }
   });
 
-  it("uses the zencart0c-21 tag", () => {
-    expect(AFFILIATE_TAG).toBe("zencart0c-21");
+  it("uses the skinandshadeweb-21 tag", () => {
+    expect(AFFILIATE_TAG).toBe("skinandshadeweb-21");
   });
 });
 

@@ -50,7 +50,7 @@ function FashionPage() {
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
         <AffiliateNotice compact/>
-        <a href="https://link.amazon/A0aNtzL4K" target="_blank" rel="sponsored noopener noreferrer" className="rounded-full border border-primary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Explore More Fashion on Amazon ↗</a>
+        <a href="https://www.amazon.in/gp/browse.html?node=1953602031&tag=skinandshadeweb-21" target="_blank" rel="sponsored noopener noreferrer" className="rounded-full border border-primary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground">Explore More Fashion on Amazon ↗</a>
       </div>
       <section id="fashion-articles" className="mt-16 scroll-mt-24" aria-labelledby="fashion-guides">
         <div className="flex items-center gap-3"><BookOpen className="h-6 w-6 text-accent" aria-hidden /><h2 id="fashion-guides" className="text-2xl font-semibold text-primary">Fashion & Occasion Guides</h2></div>

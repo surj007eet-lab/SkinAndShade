@@ -1,4 +1,4 @@
-export const AFFILIATE_TAG = "zencart0c-21";
+export const AFFILIATE_TAG = "skinandshadeweb-21";
 
 export const CATEGORIES = [
   "Skincare",
@@ -53,21 +53,21 @@ export const amazonUrl = (asin: string) =>
 const img = (id: string) => `https://m.media-amazon.com/images/I/${id}._AC_UL640_.jpg`;
 
 export const products: Product[] = [
-  {"asin":"B003Q8RTAW","brand":"Himalaya","title":"Herbals Lip Balm","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"A tube format if you prefer not to carry a pot.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"Tube balm","styleTip":"Compare the label, size and format before buying.","whyConsider":"A tube format if you prefer not to carry a pot.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/615WELiNsSL._SL1500_.jpg","affiliateUrl":"https://link.amazon/B0hnhhOJE"},
-  {"asin":"B007E9JC7W","brand":"NIVEA","title":"Original Care Lip Balm","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"An alternative if you want an everyday stick without choosing a tinted product.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"Stick balm","styleTip":"Compare the label, size and format before buying.","whyConsider":"An alternative if you want an everyday stick without choosing a tinted product.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51TQLJhBtEL._SL1000_.jpg","affiliateUrl":"https://link.amazon/B01pMatAs"},
-  {"asin":"B07VLKB66C","brand":"Vaseline","title":"Original Lip Therapy","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"A petroleum-based option to compare if you prefer a thicker feel. Confirm the exact pack format on the listing.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"Original balm","styleTip":"Compare the label, size and format before buying.","whyConsider":"A petroleum-based option to compare if you prefer a thicker feel. Confirm the exact pack format on the listing.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41wX0MSGVwL._SL1000_.jpg","affiliateUrl":"https://link.amazon/B0b8ESRHn"},
-  {"asin":"B0BJ6XPC77","brand":"Minimalist","title":"Ceramides and Hyaluronic Lip Balm","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"Check the SPF printed on the current pack and compare with other daytime options.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"SPF-labelled option","styleTip":"Compare the label, size and format before buying.","whyConsider":"Check the SPF printed on the current pack and compare with other daytime options.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51HtHNQvRdL._SL1500_.jpg","affiliateUrl":"https://link.amazon/B01BcD528"},
-  {"asin":"B00DRE5HGS","brand":"Sebamed","title":"Lip Defense","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"Compare the label, ingredients and size if you are choosing a balm for outdoor use.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"SPF-labelled option","styleTip":"Compare the label, size and format before buying.","whyConsider":"Compare the label, ingredients and size if you are choosing a balm for outdoor use.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41DcQwmI5OL._SL1200_.jpg","affiliateUrl":"https://link.amazon/B00e47FpS"},
-  {"asin":"B00433ZYH4","brand":"Neutrogena","title":"Lip Moisturizer","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"A compact option to compare with other daytime balms; check the selected pack before buying.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"SPF-labelled option","styleTip":"Compare the label, size and format before buying.","whyConsider":"A compact option to compare with other daytime balms; check the selected pack before buying.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71GQUF7nXCL._SL1500_.jpg","affiliateUrl":"https://link.amazon/B0fmcAafG"},
-  {"asin":"B01HMLB0LW","brand":"Cetaphil","title":"Moisturising Cream for Dry & Sensitive Skin","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Rich face and body cream marketed for dry or sensitive skin. Pack size varies across listings; check the current selection.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Dry skin and a simple cream-based routine","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"A richer cream for skin that feels tight after cleansing.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/615fFn0PrZL._SL1500_.jpg","affiliateUrl":"https://link.amazon/B0bgC4KsO"},
-  {"asin":"B07HQDXKW2","brand":"CeraVe","title":"Moisturizing Cream for Dry to Very Dry Skin, 177ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Cream containing ceramides and hyaluronic acid, marketed for dry to very dry skin.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Very dry skin and richer cream textures","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"Compare this cream if a light lotion feels insufficient during winter.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51WdNmu3y-L._SL1500_.jpg","affiliateUrl":"https://link.amazon/B07Zwn39L"},
-  {"asin":"B0HBWXCGQS","brand":"NIVEA","title":"Soft Hydration+ Serum Infused Gel Moisturizer, 300ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Gel moisturizer with hyaluronic acid and niacinamide; a lighter-texture alternative to thicker creams.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Lightweight daily moisturising","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"Choose for texture preference rather than assuming a gel is enough for very dry skin.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51M1FoB3qYL._SL1000_.jpg","affiliateUrl":"https://link.amazon/B06z2kqdN"},
-  {"asin":"B09ND6NT2C","brand":"Bioderma","title":"Atoderm Crème Ultra Nourishing Moisturizer","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Face and body moisturizing cream marketed for normal to dry skin, with niacinamide.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Daily face and body moisturising","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"Compare the selected pack size and cost per unit for regular face and body use.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/517GU3Ye4BL._SL1200_.jpg","affiliateUrl":"https://link.amazon/B0bZlyyTj"},
-  {"asin":"B0FNN5KGC5","brand":"Minimalist","title":"Marula Oil 5% Face Moisturizer, 30g","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Face moisturizer with 5% marula oil and hyaluronic acid, listed for dry skin.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Dry skin and trial-sized moisturiser","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"A smaller cream option for shoppers comparing emollient-rich formulas.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/517EeLCX-zL._SL1253_.jpg","affiliateUrl":"https://link.amazon/B0c1ldZN0"},
-  {"asin":"B0CBKLKPSV","brand":"Vaseline","title":"Intensive Care Deep Moisture Body Lotion, 600ml × 2","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Twin pack of daily body lotion for dry skin; check current formula and bottle size.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Family-sized daily body care","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"Compare the price per 100ml against a single bottle.","affiliateUrl":"https://link.amazon/B02yYPEVS","image":"https://m.media-amazon.com/images/I/41Mhjes1xmL.jpg"},
-  {"asin":"B0CL43S318","brand":"Parachute Advansed","title":"Deep Nourish Coconut Milk Body Lotion, 400ml × 2","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Coconut-milk body lotion listed as two 400ml bottles for dry skin.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Daily winter body care","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"A twin pack may be useful for regular use; compare total quantity and price.","affiliateUrl":"https://link.amazon/B003AnHgi","image":"https://www.dealsspy.in/image/deal/parachute-advansed-deep-nourish-bodylotion-po2-l-I50xChx.webp"},
-  {"asin":"B0H99LJM4X","brand":"NIVEA","title":"Cocoa Butter Body Lotion 400ml","category":"Skincare","concerns":["Dry Skin"],"image":"https://m.media-amazon.com/images/I/61lKUf1DP+L._SY450_.jpg","price":null,"mrp":null,"description":"The Amazon listing shows a 400ml NIVEA Nourishing Cocoa body lotion. Check the ingredients on the current pack before buying.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Comparing NIVEA moisturisers","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"Compare the label and price with the 600ml Nourishing Body Milk before ordering.","affiliateUrl":"https://link.amazon/B09djhJtg"},
-  {"asin":"B07VV5R3FB","brand":"BoroPlus","title":"Doodh Kesar Body Lotion, 400ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Milk cream, almond and saffron body lotion listed for normal to dry skin.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Everyday body moisturising","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"A single-bottle alternative if you prefer to try a lotion before buying a multipack.","affiliateUrl":"https://link.amazon/B0cF2NgVE","image":"https://m.media-amazon.com/images/I/31aEn7iGyKL.jpg"},
+  {"asin":"B003Q8RTAW","brand":"Himalaya","title":"Herbals Lip Balm","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"A tube format if you prefer not to carry a pot.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"Tube balm","styleTip":"Compare the label, size and format before buying.","whyConsider":"A tube format if you prefer not to carry a pot.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/615WELiNsSL._SL1500_.jpg","affiliateUrl":"https://www.amazon.in/dp/B003Q8RTAW?tag=skinandshadeweb-21"},
+  {"asin":"B007E9JC7W","brand":"NIVEA","title":"Original Care Lip Balm","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"An alternative if you want an everyday stick without choosing a tinted product.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"Stick balm","styleTip":"Compare the label, size and format before buying.","whyConsider":"An alternative if you want an everyday stick without choosing a tinted product.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51TQLJhBtEL._SL1000_.jpg","affiliateUrl":"https://www.amazon.in/dp/B007E9JC7W?tag=skinandshadeweb-21"},
+  {"asin":"B07VLKB66C","brand":"Vaseline","title":"Original Lip Therapy","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"A petroleum-based option to compare if you prefer a thicker feel. Confirm the exact pack format on the listing.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"Original balm","styleTip":"Compare the label, size and format before buying.","whyConsider":"A petroleum-based option to compare if you prefer a thicker feel. Confirm the exact pack format on the listing.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41wX0MSGVwL._SL1000_.jpg","affiliateUrl":"https://www.amazon.in/dp/B07VLKB66C?tag=skinandshadeweb-21"},
+  {"asin":"B0BJ6XPC77","brand":"Minimalist","title":"Ceramides and Hyaluronic Lip Balm","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"Check the SPF printed on the current pack and compare with other daytime options.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"SPF-labelled option","styleTip":"Compare the label, size and format before buying.","whyConsider":"Check the SPF printed on the current pack and compare with other daytime options.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51HtHNQvRdL._SL1500_.jpg","affiliateUrl":"https://www.amazon.in/dp/B0BJ6XPC77?tag=skinandshadeweb-21"},
+  {"asin":"B00DRE5HGS","brand":"Sebamed","title":"Lip Defense","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"Compare the label, ingredients and size if you are choosing a balm for outdoor use.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"SPF-labelled option","styleTip":"Compare the label, size and format before buying.","whyConsider":"Compare the label, ingredients and size if you are choosing a balm for outdoor use.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41DcQwmI5OL._SL1200_.jpg","affiliateUrl":"https://www.amazon.in/dp/B00DRE5HGS?tag=skinandshadeweb-21"},
+  {"asin":"B00433ZYH4","brand":"Neutrogena","title":"Lip Moisturizer","category":"Skincare","concerns":["Lip Care"],"price":null,"mrp":null,"description":"A compact option to compare with other daytime balms; check the selected pack before buying.","whyPicked":"Included in the winter lip balm comparison.","bestFor":"SPF-labelled option","styleTip":"Compare the label, size and format before buying.","whyConsider":"A compact option to compare with other daytime balms; check the selected pack before buying.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71GQUF7nXCL._SL1500_.jpg","affiliateUrl":"https://www.amazon.in/dp/B00433ZYH4?tag=skinandshadeweb-21"},
+  {"asin":"B01HMLB0LW","brand":"Cetaphil","title":"Moisturising Cream for Dry & Sensitive Skin","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Rich face and body cream marketed for dry or sensitive skin. Pack size varies across listings; check the current selection.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Dry skin and a simple cream-based routine","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"A richer cream for skin that feels tight after cleansing.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/615fFn0PrZL._SL1500_.jpg","affiliateUrl":"https://www.amazon.in/dp/B01HMLB0LW?tag=skinandshadeweb-21"},
+  {"asin":"B07HQDXKW2","brand":"CeraVe","title":"Moisturizing Cream for Dry to Very Dry Skin, 177ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Cream containing ceramides and hyaluronic acid, marketed for dry to very dry skin.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Very dry skin and richer cream textures","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"Compare this cream if a light lotion feels insufficient during winter.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51WdNmu3y-L._SL1500_.jpg","affiliateUrl":"https://www.amazon.in/dp/B07HQDXKW2?tag=skinandshadeweb-21"},
+  {"asin":"B0HBWXCGQS","brand":"NIVEA","title":"Soft Hydration+ Serum Infused Gel Moisturizer, 300ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Gel moisturizer with hyaluronic acid and niacinamide; a lighter-texture alternative to thicker creams.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Lightweight daily moisturising","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"Choose for texture preference rather than assuming a gel is enough for very dry skin.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51M1FoB3qYL._SL1000_.jpg","affiliateUrl":"https://www.amazon.in/dp/B0HBWXCGQS?tag=skinandshadeweb-21"},
+  {"asin":"B09ND6NT2C","brand":"Bioderma","title":"Atoderm Crème Ultra Nourishing Moisturizer","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Face and body moisturizing cream marketed for normal to dry skin, with niacinamide.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Daily face and body moisturising","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"Compare the selected pack size and cost per unit for regular face and body use.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/517GU3Ye4BL._SL1200_.jpg","affiliateUrl":"https://www.amazon.in/dp/B09ND6NT2C?tag=skinandshadeweb-21"},
+  {"asin":"B0FNN5KGC5","brand":"Minimalist","title":"Marula Oil 5% Face Moisturizer, 30g","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Face moisturizer with 5% marula oil and hyaluronic acid, listed for dry skin.","whyPicked":"Selected for the winter face moisturizer comparison.","bestFor":"Dry skin and trial-sized moisturiser","styleTip":"Apply to slightly damp skin after gentle cleansing; use sunscreen in the morning and discontinue if irritation develops.","whyConsider":"A smaller cream option for shoppers comparing emollient-rich formulas.","image":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/517EeLCX-zL._SL1253_.jpg","affiliateUrl":"https://www.amazon.in/dp/B0FNN5KGC5?tag=skinandshadeweb-21"},
+  {"asin":"B0CBKLKPSV","brand":"Vaseline","title":"Intensive Care Deep Moisture Body Lotion, 600ml × 2","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Twin pack of daily body lotion for dry skin; check current formula and bottle size.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Family-sized daily body care","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"Compare the price per 100ml against a single bottle.","affiliateUrl":"https://www.amazon.in/dp/B0CBKLKPSV?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/41Mhjes1xmL.jpg"},
+  {"asin":"B0CL43S318","brand":"Parachute Advansed","title":"Deep Nourish Coconut Milk Body Lotion, 400ml × 2","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Coconut-milk body lotion listed as two 400ml bottles for dry skin.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Daily winter body care","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"A twin pack may be useful for regular use; compare total quantity and price.","affiliateUrl":"https://www.amazon.in/dp/B0CL43S318?tag=skinandshadeweb-21","image":"https://www.dealsspy.in/image/deal/parachute-advansed-deep-nourish-bodylotion-po2-l-I50xChx.webp"},
+  {"asin":"B0H99LJM4X","brand":"NIVEA","title":"Cocoa Butter Body Lotion 400ml","category":"Skincare","concerns":["Dry Skin"],"image":"https://m.media-amazon.com/images/I/61lKUf1DP+L._SY450_.jpg","price":null,"mrp":null,"description":"The Amazon listing shows a 400ml NIVEA Nourishing Cocoa body lotion. Check the ingredients on the current pack before buying.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Comparing NIVEA moisturisers","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"Compare the label and price with the 600ml Nourishing Body Milk before ordering.","affiliateUrl":"https://www.amazon.in/dp/B0H99LJM4X?tag=skinandshadeweb-21"},
+  {"asin":"B07VV5R3FB","brand":"BoroPlus","title":"Doodh Kesar Body Lotion, 400ml","category":"Skincare","concerns":["Dry Skin"],"price":null,"mrp":null,"description":"Milk cream, almond and saffron body lotion listed for normal to dry skin.","whyPicked":"Included in the winter body lotion buying guide.","bestFor":"Everyday body moisturising","styleTip":"Apply to slightly damp body skin after bathing; check the label and discontinue if irritation develops.","whyConsider":"A single-bottle alternative if you prefer to try a lotion before buying a multipack.","affiliateUrl":"https://www.amazon.in/dp/B07VV5R3FB?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/31aEn7iGyKL.jpg"},
 
   {
     asin: "B08M4QF7V9",
@@ -83,7 +83,7 @@ export const products: Product[] = [
     styleTip: "Apply after a shower while skin is still slightly damp, then give it time to absorb before dressing.",
     whyConsider: "A body-lotion format suits shoppers who prefer one simple moisturising step for larger areas.",
     image: "https://www.wholesalemartindia.in/auth/upload/product-photo/VASELINE%20B%20ODY%20LOTION%20100%20ML.jpgP011816.jpg",
-    affiliateUrl: "https://link.amazon/B030SZgHE",
+    affiliateUrl: "https://www.amazon.in/dp/B08M4QF7V9?tag=skinandshadeweb-21",
   },
 
   {
@@ -100,7 +100,7 @@ export const products: Product[] = [
     styleTip: "Use a mirror and good lighting for detail work; start with the gentlest setting recommended in the instructions.",
     whyConsider: "Two grooming heads let you compare approaches for different facial areas without needing separate devices.",
     image: "https://m.media-amazon.com/images/I/612TKcZxdjL._SL1254_.jpg",
-    affiliateUrl: "https://link.amazon/A03ECmYun",
+    affiliateUrl: "https://www.amazon.in/dp/B0HJQCM6WF?tag=skinandshadeweb-21",
   },
 
   {
@@ -117,7 +117,7 @@ export const products: Product[] = [
     styleTip: "Try the device on a small area first and clean the trimming head as directed after use.",
     whyConsider: "A compact rechargeable format may appeal if you want a portable alternative to manual facial grooming.",
     image: "https://rukminim3.flixcart.com/image/824/972/xif0q/trimmer/9/t/t/0-5-3-mm-usb-rechargeable-facial-hair-remover-for-women-smooth-original-imah7nanrvh7g6hx.jpeg?crop=false&q=60",
-    affiliateUrl: "https://link.amazon/B09tl8CLJ",
+    affiliateUrl: "https://www.amazon.in/dp/B0FBXBY9MY?tag=skinandshadeweb-21",
   },
   {
     asin: "B09GKPDG58",
@@ -133,7 +133,7 @@ export const products: Product[] = [
     styleTip: "Keep separate attachments organised and follow the manual for each body area rather than using one head everywhere.",
     whyConsider: "A multi-head kit is worth considering if your routine covers more than one grooming area.",
     image: "https://cdn.grofers.com/app/images/products/sliding_image/534599a.jpg",
-    affiliateUrl: "https://link.amazon/B06gjJ6bu",
+    affiliateUrl: "https://www.amazon.in/dp/B09GKPDG58?tag=skinandshadeweb-21",
   },
   {
     asin: "B09QD29JRP",
@@ -149,7 +149,7 @@ export const products: Product[] = [
     styleTip: "Pair a lavender-themed gift set with a handwritten note for a more personal present.",
     whyConsider: "A coordinated body-care set offers a ready-made gifting format instead of selecting individual items.",
     image: "https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/original/bryan-candy/1071044/0/Fb5Mhm442h-iH4th_GSZF-18902305025780_1.jpg",
-    affiliateUrl: "https://link.amazon/B0bEHRQYG",
+    affiliateUrl: "https://www.amazon.in/dp/B09QD29JRP?tag=skinandshadeweb-21",
   },
   {
     asin: "B095HWVLBL",
@@ -165,7 +165,7 @@ export const products: Product[] = [
     styleTip: "Keep a few liners in a small pouch when travelling, and change them according to product directions.",
     whyConsider: "A multi-pack can be convenient for people who already use daily liners for light spotting.",
     image: "https://evereve.in/cdn/shop/files/Ecom01_71dfdfb8-626a-4590-961b-7f720d2be6a6.jpg?v=1769684537",
-    affiliateUrl: "https://link.amazon/B0dItNvVg",
+    affiliateUrl: "https://www.amazon.in/dp/B095HWVLBL?tag=skinandshadeweb-21",
   },
   {
     asin: "B0HC8G1LSP",
@@ -181,7 +181,7 @@ export const products: Product[] = [
     styleTip: "Treat these as optional foot-care accessories, not detox products; check adhesive sensitivity before use.",
     whyConsider: "Useful mainly to compare patch formats and ingredients; claims of removing toxins are not established.",
     image: "https://images.meesho.com/images/products/887677838/vuztp_512.webp?width=512",
-    affiliateUrl: "https://link.amazon/B067GtfzU",
+    affiliateUrl: "https://www.amazon.in/dp/B0HC8G1LSP?tag=skinandshadeweb-21",
   },
   {
     asin: "B0GPFKDL47",
@@ -197,7 +197,7 @@ export const products: Product[] = [
     styleTip: "Rinse the loofah thoroughly and let it dry between uses; replace it when worn.",
     whyConsider: "A simple lathering accessory can make a basic shower routine feel more organised.",
     image: "https://images-static.nykaa.com/media/catalog/product/c/5/c59d046GUBBU00000081_1.jpg?tr=w-500",
-    affiliateUrl: "https://link.amazon/B01GOO03g",
+    affiliateUrl: "https://www.amazon.in/dp/B0GPFKDL47?tag=skinandshadeweb-21",
   },
   {
     asin: "B07J9KYL4L",
@@ -213,7 +213,7 @@ export const products: Product[] = [
     styleTip: "Apply body lotion consistently after bathing, focusing on areas that tend to feel dry.",
     whyConsider: "A lotion-serum format may appeal to shoppers comparing everyday body moisturisers.",
     image: "https://cdn.grofers.com/cdn-cgi/image/f%3Dauto%2Cfit%3Dscale-down%2Cq%3D70%2Cmetadata%3Dnone%2Cw%3D1080/da/cms-assets/cms/product/d3f56fdb-cf9f-48c6-a5a4-5c1dacfc9337.png?bg_token=color.background.quaternary",
-    affiliateUrl: "https://link.amazon/B0iHbcdIA",
+    affiliateUrl: "https://www.amazon.in/dp/B07J9KYL4L?tag=skinandshadeweb-21",
   },
   {
     asin: "B07DXVJSQ5",
@@ -229,7 +229,7 @@ export const products: Product[] = [
     styleTip: "Check the order of steps and patch-test each formula separately before using the whole kit.",
     whyConsider: "A multi-step facial kit helps shoppers compare a bundled routine against buying individual products.",
     image: "https://www.jiomart.com/images/product/original/rve64t4dyx/nutriglow-6-pieces-of-gold-kesar-facial-kit-for-instant-glow-skincare-cleanup-set-250-gram-10ml-product-images-orve64t4dyx-p600937120-1-202508261513.jpg?im=Resize%3D%28420%2C420%29",
-    affiliateUrl: "https://link.amazon/B06vvHlJo",
+    affiliateUrl: "https://www.amazon.in/dp/B07DXVJSQ5?tag=skinandshadeweb-21",
   },
   {
     asin: "B0C9F3NSL8",
@@ -245,7 +245,7 @@ export const products: Product[] = [
     styleTip: "Massage shampoo onto the scalp rather than scrubbing hair lengths; follow with conditioner where needed.",
     whyConsider: "Rosemary-and-methi positioning may interest shoppers comparing botanical-themed cleansing formulas.",
     image: "https://images.mamaearth.in/catalog/product/f/o/fop_74.jpg?format=auto&height=600",
-    affiliateUrl: "https://link.amazon/B0hosYhUk",
+    affiliateUrl: "https://www.amazon.in/dp/B0C9F3NSL8?tag=skinandshadeweb-21",
   },
   {
     asin: "B0F5BLYYCN",
@@ -261,7 +261,7 @@ export const products: Product[] = [
     styleTip: "Focus shampoo on the scalp, rinse thoroughly and follow label directions for frequency.",
     whyConsider: "A salicylic-acid scalp formula offers a distinct ingredient approach when comparing dandruff shampoos.",
     image: "https://images.apollo247.in/pub/media/catalog/product/B/A/BAR0282_1.jpg",
-    affiliateUrl: "https://link.amazon/B01vynLK5",
+    affiliateUrl: "https://www.amazon.in/dp/B0F5BLYYCN?tag=skinandshadeweb-21",
   },
   {
     asin: "B00JLGCPCU",
@@ -277,7 +277,7 @@ export const products: Product[] = [
     styleTip: "Start with a small amount on mid-lengths and ends; avoid overapplying near the roots.",
     whyConsider: "A leave-on serum is a convenient finishing step for styling frizz-prone lengths.",
     image: "https://www.mystore.in/s/62ea2c599d1398fa16dbae0a/g/68ab1f450bec4485a5c32741/125e0acnymatrix00081g_1-640x640.jpg",
-    affiliateUrl: "https://link.amazon/B055ggZiN",
+    affiliateUrl: "https://www.amazon.in/dp/B00JLGCPCU?tag=skinandshadeweb-21",
   },
   {
     asin: "B08FW1GJ4F",
@@ -293,7 +293,7 @@ export const products: Product[] = [
     styleTip: "Rub a little serum between palms before smoothing it over hair ends for a more even application.",
     whyConsider: "An oil-style finishing serum suits routines that include a post-wash styling step.",
     image: "https://img.drz.lazcdn.com/g/kf/S7560f5139cac4f5fa7e8267ed27ddac4D.jpg_720x720q80.jpg",
-    affiliateUrl: "https://link.amazon/B07AgX9PE",
+    affiliateUrl: "https://www.amazon.in/dp/B08FW1GJ4F?tag=skinandshadeweb-21",
   },
   {
     asin: "B0FSKGNCQB",
@@ -309,7 +309,7 @@ export const products: Product[] = [
     styleTip: "Use the shampoo and conditioner as a pair initially so you can assess how the routine feels.",
     whyConsider: "A coordinated wash-and-condition duo simplifies choosing products from the same range.",
     image: "https://rukminim2.flixcart.com/image/480/640/xif0q/shampoo/t/t/l/500-keratin-shampoo-conditioner-combo-pack-kerafine-original-imahzx6xcjvqynfc.jpeg?q=90",
-    affiliateUrl: "https://link.amazon/B08a890KJ",
+    affiliateUrl: "https://www.amazon.in/dp/B0FSKGNCQB?tag=skinandshadeweb-21",
   },
   {
     asin: "B0DW48B5MT",
@@ -325,7 +325,7 @@ export const products: Product[] = [
     styleTip: "Apply sparingly to the lengths, then adjust the amount depending on how your hair feels.",
     whyConsider: "A coconut-milk-and-rosemary serum offers another texture to compare with heavier oils.",
     image: "https://down-my.img.susercontent.com/file/my-11134207-820la-mftsip1inuhba2",
-    affiliateUrl: "https://link.amazon/B06bzjdzW",
+    affiliateUrl: "https://www.amazon.in/dp/B0DW48B5MT?tag=skinandshadeweb-21",
   },
   {
     asin: "B0B6XZBQ1G",
@@ -341,7 +341,7 @@ export const products: Product[] = [
     styleTip: "Use on the hair lengths according to label directions and protect your pillow if needed.",
     whyConsider: "A leave-in night format may suit shoppers who prefer a separate evening hair-care step.",
     image: "https://images-static.nykaa.com/media/catalog/product/4/8/48bf667LOREA00000358_1.jpg",
-    affiliateUrl: "https://link.amazon/B01eXlxjP",
+    affiliateUrl: "https://www.amazon.in/dp/B0B6XZBQ1G?tag=skinandshadeweb-21",
   },
   {
     asin: "B0DP96P1SK",
@@ -357,7 +357,7 @@ export const products: Product[] = [
     styleTip: "Concentrate conditioner on mid-lengths and ends, and detangle gently before rinsing.",
     whyConsider: "A coconut-milk-and-peptide formula adds variety when comparing conditioning textures.",
     image: "https://plumgoodness.com/cdn/shop/files/01_43e95516-201c-4be1-9ebb-fa95da90b1bd.jpg?v=1737527834&width=1024",
-    affiliateUrl: "https://link.amazon/B09HG98Qm",
+    affiliateUrl: "https://www.amazon.in/dp/B0DP96P1SK?tag=skinandshadeweb-21",
   },
   {
     asin: "B0G44FS8JW",
@@ -373,7 +373,7 @@ export const products: Product[] = [
     styleTip: "Leave conditioner on for the recommended time rather than rinsing immediately.",
     whyConsider: "A bond-repair-labelled conditioner can be compared on ingredients and hair feel, without assuming repair results.",
     image: "https://assets.sainsburys-groceries.co.uk/gol/8176984/1/2365x2365.jpg",
-    affiliateUrl: "https://link.amazon/B01dh0aun",
+    affiliateUrl: "https://www.amazon.in/dp/B0G44FS8JW?tag=skinandshadeweb-21",
   },
   {
     asin: "B0D2XH28NC",
@@ -389,7 +389,7 @@ export const products: Product[] = [
     styleTip: "Apply to the scalp only as directed and avoid combining multiple new scalp products at once.",
     whyConsider: "A spray format may appeal if you prefer targeted application rather than pouring on a liquid.",
     image: "https://m.media-amazon.com/images/I/71QMnblkJ4L._SL1500_.jpg",
-    affiliateUrl: "https://link.amazon/B02HzfBuW",
+    affiliateUrl: "https://www.amazon.in/dp/B0D2XH28NC?tag=skinandshadeweb-21",
   },
   {
     asin: "B07ZWGHDJS",
@@ -405,7 +405,7 @@ export const products: Product[] = [
     styleTip: "Work shampoo into a lather at the scalp and rinse well before using conditioner.",
     whyConsider: "Fenugreek and hibiscus offer a botanical-themed option for comparing cleansing routines.",
     image: "https://desipick.com.au/cdn/shop/files/51GQJm2ZHIL._SL1000_f9fd4bb5-d58a-410e-806f-9d6f80202e2d.jpg?crop=center&height=1000&v=1746618813&width=1000",
-    affiliateUrl: "https://link.amazon/B01A92tSk",
+    affiliateUrl: "https://www.amazon.in/dp/B07ZWGHDJS?tag=skinandshadeweb-21",
   },
   {
     asin: "B0B2R6WXGC",
@@ -421,7 +421,7 @@ export const products: Product[] = [
     styleTip: "Use a small measured amount and wash out as directed; test first if your scalp is sensitive.",
     whyConsider: "An oil format suits people who enjoy a pre-wash scalp or hair-length routine.",
     image: "https://www.silkrute.ca/images/detailed/4505/81IpsBKmv1L._SX522_.jpg",
-    affiliateUrl: "https://link.amazon/B0iQLzC1h",
+    affiliateUrl: "https://www.amazon.in/dp/B0B2R6WXGC?tag=skinandshadeweb-21",
   },
   {
     asin: "B0DQJBMZVW",
@@ -437,7 +437,7 @@ export const products: Product[] = [
     styleTip: "Sample on skin first if possible; fragrance develops differently across wearers.",
     whyConsider: "A perfume option to compare for scent preference rather than relying on unverified longevity claims.",
     image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=800&q=85",
-    affiliateUrl: "https://link.amazon/B08X6vMJG",
+    affiliateUrl: "https://www.amazon.in/dp/B0DQJBMZVW?tag=skinandshadeweb-21",
   },
   {
     asin: "B0FJRVK5K3",
@@ -453,7 +453,7 @@ export const products: Product[] = [
     styleTip: "Apply a small amount to pulse points and avoid rubbing immediately afterward.",
     whyConsider: "Concentrated perfume oil offers a different application style from spray fragrances.",
     image: "https://f.nooncdn.com/p/fed725b8744a5365ad68cf9e64db53c5/pzsku/Z75DDC4E90E175A6AFC25Z/45/1771037218/b4fa2b43-2701-4e99-809d-32ce3951977b.jpg",
-    affiliateUrl: "https://link.amazon/B08RRf2uX",
+    affiliateUrl: "https://www.amazon.in/dp/B0FJRVK5K3?tag=skinandshadeweb-21",
   },
   {
     asin: "B0HPXY3JF4",
@@ -469,7 +469,7 @@ export const products: Product[] = [
     styleTip: "Consider when and where you plan to wear the scent before choosing a fragrance family.",
     whyConsider: "A general fragrance option is best assessed by its listed notes and format on Amazon.",
     image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=800&q=85",
-    affiliateUrl: "https://link.amazon/B07eTvL3M",
+    affiliateUrl: "https://www.amazon.in/dp/B0HPXY3JF4?tag=skinandshadeweb-21",
   },
   {
     asin: "B0GNK8CM87",
@@ -485,7 +485,7 @@ export const products: Product[] = [
     styleTip: "Read the listed scent notes and concentration before buying; names alone rarely reveal the full profile.",
     whyConsider: "Useful for exploring another fragrance profile without assuming how it will smell on your skin.",
     image: "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=800&q=85",
-    affiliateUrl: "https://link.amazon/B0gRpmtwm",
+    affiliateUrl: "https://www.amazon.in/dp/B0GNK8CM87?tag=skinandshadeweb-21",
   },
   {
     asin: "B07JL7YGC7",
@@ -501,7 +501,7 @@ export const products: Product[] = [
     styleTip: "Mist lightly on clothing only if the label permits, or use on skin as directed.",
     whyConsider: "A fine-fragrance mist can fit a lighter, casual scent routine.",
     image: "https://images-static.nykaa.com/media/catalog/product/b/9/b9676e2VICTO00001071.jpg",
-    affiliateUrl: "https://link.amazon/B0bdnyJgC",
+    affiliateUrl: "https://www.amazon.in/dp/B07JL7YGC7?tag=skinandshadeweb-21",
   },
 
   {
@@ -518,7 +518,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "Try the two scents separately before deciding whether to layer them.",
     whyConsider: "A duo format offers two fragrance directions in one purchase for variety.",
-    affiliateUrl: "https://link.amazon/B05O4HWLA",
+    affiliateUrl: "https://www.amazon.in/dp/B0CHW268JT?tag=skinandshadeweb-21",
   },
   {
     asin: "B0CSK7YP3H",
@@ -534,7 +534,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "A small assorted set can be a thoughtful way to explore different scent moods or give as a gift.",
     whyConsider: "Multiple mini fragrances can offer more variety than committing to one full-size bottle.",
-    affiliateUrl: "https://link.amazon/B04X1rszo",
+    affiliateUrl: "https://www.amazon.in/dp/B0CSK7YP3H?tag=skinandshadeweb-21",
   },
   {
     asin: "B0DTJBRV99",
@@ -550,7 +550,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "Pair a dessert-inspired scent with an understated outfit and test before wearing it all day.",
     whyConsider: "Chocolate-themed fragrance is a distinctive option for shoppers curious about gourmand scent profiles.",
-    affiliateUrl: "https://link.amazon/B0i6QIDEQ",
+    affiliateUrl: "https://www.amazon.in/dp/B0DTJBRV99?tag=skinandshadeweb-21",
   },
   {
     asin: "B09Y5BZ55X",
@@ -566,7 +566,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "Apply to clean, dry underarms and let the roll-on dry before dressing.",
     whyConsider: "A roll-on format offers controlled application without a spray cloud.",
-    affiliateUrl: "https://link.amazon/B04WGxNoD",
+    affiliateUrl: "https://www.amazon.in/dp/B09Y5BZ55X?tag=skinandshadeweb-21",
   },
   {
     asin: "B0CRKW4BG6",
@@ -582,7 +582,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "Try vanilla-forward fragrance on skin before choosing it for warm-weather daytime use.",
     whyConsider: "Vanilla and caramel notes may appeal to shoppers exploring sweet gourmand scents.",
-    affiliateUrl: "https://link.amazon/B08m04WEW",
+    affiliateUrl: "https://www.amazon.in/dp/B0CRKW4BG6?tag=skinandshadeweb-21",
   },
   {
     asin: "B07FQS78ZQ",
@@ -598,7 +598,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "Compare listed notes and concentration rather than relying on gender labels.",
     whyConsider: "A traditionally masculine-marketed scent may still interest anyone who enjoys its note profile.",
-    affiliateUrl: "https://link.amazon/A04QvkrSv",
+    affiliateUrl: "https://www.amazon.in/dp/B07FQS78ZQ?tag=skinandshadeweb-21",
   },
   {
     asin: "B000C1W2DK",
@@ -614,7 +614,7 @@ export const products: Product[] = [
     styleTip: "Test one spray first and let the scent settle before deciding whether to add more.",
     whyConsider: "A classic eau de parfum format suits shoppers exploring a signature-scent routine.",
     image: "https://bsecommerceprod.blob.core.windows.net/magento/catalog/product/cache/4d7bf8575b873e81d084ecf5c6c633f2/0/6/0608940517482-a.jpg",
-    affiliateUrl: "https://link.amazon/B04bDbscI",
+    affiliateUrl: "https://www.amazon.in/dp/B000C1W2DK?tag=skinandshadeweb-21",
   },
   {
     asin: "B0GK248PCV",
@@ -630,7 +630,7 @@ export const products: Product[] = [
     bestFor: "Comparing fragrance options",
     styleTip: "Read the exact variant and fragrance notes carefully before ordering.",
     whyConsider: "An extrait-labelled option is worth comparing by concentration and listed notes, not assumed staying power.",
-    affiliateUrl: "https://link.amazon/B0fExCVOB",
+    affiliateUrl: "https://www.amazon.in/dp/B0GK248PCV?tag=skinandshadeweb-21",
   },
   {
     asin: "B0B6Y3FNV7",
@@ -665,7 +665,7 @@ export const products: Product[] = [
     whyConsider: "A larger body-milk format may suit shoppers who moisturise frequently.",
     image: img("31g-kdcdSeL"),
     trending: true,
-    affiliateUrl: "https://link.amazon/B02S2GTfA",
+    affiliateUrl: "https://www.amazon.in/dp/B07VKM2HR5?tag=skinandshadeweb-21",
   },
   {
     asin: "B0H6MC7DGG",
@@ -681,7 +681,7 @@ export const products: Product[] = [
     bestFor: "Comparing tinted lip balms with SPF",
     styleTip: "Use lip SPF as directed and reapply as recommended; do not rely on tint alone for sun protection.",
     whyConsider: "A tinted lip balm combines colour and an SPF-labelled format in one step.",
-    affiliateUrl: "https://link.amazon/B012dL1w3",
+    affiliateUrl: "https://www.amazon.in/dp/B0H6MC7DGG?tag=skinandshadeweb-21",
   },
   {
     asin: "B07JFLNWM5",
@@ -697,7 +697,7 @@ export const products: Product[] = [
     bestFor: "Comparing manual body razors",
     styleTip: "Use with a suitable shaving product and rinse the razor after each pass.",
     whyConsider: "A manual razor is a straightforward alternative to rechargeable grooming devices.",
-    affiliateUrl: "https://link.amazon/B09uNQkab",
+    affiliateUrl: "https://www.amazon.in/dp/B07JFLNWM5?tag=skinandshadeweb-21",
   },
   {
     asin: "B0G148FK9D",
@@ -713,7 +713,7 @@ export const products: Product[] = [
     bestFor: "Comparing rechargeable grooming trimmers",
     styleTip: "Read the attachment guide before using on different body areas and clean the heads after use.",
     whyConsider: "A multi-attachment trimmer can consolidate several grooming tasks in one kit.",
-    affiliateUrl: "https://link.amazon/B0gOSgnnY",
+    affiliateUrl: "https://www.amazon.in/dp/B0G148FK9D?tag=skinandshadeweb-21",
   },
   {
     asin: "B0D8WBHYPT",
@@ -729,7 +729,7 @@ export const products: Product[] = [
     bestFor: "Comparing multi-attachment trimmers",
     styleTip: "Start with a small area and use the attachment recommended for that body part.",
     whyConsider: "A sensitive-area trimmer offers a different grooming format from a manual razor.",
-    affiliateUrl: "https://link.amazon/B0cVhDohL",
+    affiliateUrl: "https://www.amazon.in/dp/B0D8WBHYPT?tag=skinandshadeweb-21",
   },
   {
     asin: "B07N74S6MZ",
@@ -745,7 +745,7 @@ export const products: Product[] = [
     bestFor: "Comparing bath and body gift sets",
     styleTip: "Use the shower gel, polish and lotion as separate steps according to each label.",
     whyConsider: "A coordinated cocoa-shea-themed set can make a practical body-care gift.",
-    affiliateUrl: "https://link.amazon/B0dkn2tm5",
+    affiliateUrl: "https://www.amazon.in/dp/B07N74S6MZ?tag=skinandshadeweb-21",
   },
   {
     asin: "B0BDVG99J5",
@@ -1038,7 +1038,7 @@ export const products: Product[] = [
     bestFor: "Comparing illuminating face-prep products",
     styleTip: "Tap a small amount on high points of the face and blend before adding more.",
     whyConsider: "A rose-gold strobe cream can add a reflective makeup finish without requiring a full highlighter routine.",
-    affiliateUrl: "https://link.amazon/B09YvMLom",
+    affiliateUrl: "https://www.amazon.in/dp/B0BR585QS2?tag=skinandshadeweb-21",
     image: img("515W5cQZxDL"),
   },
 

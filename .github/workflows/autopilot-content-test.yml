@@ -26,17 +26,17 @@ jobs:
           def main():
               creds=service_account.Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']),scopes=['https://www.googleapis.com/auth/spreadsheets.readonly'])
               session=AuthorizedSession(creds)
-              r=session.get('https://sheets.googleapis.com/v4/spreadsheets/'+os.environ['GOOGLE_SHEET_ID']+'/values/Products!A1:K',timeout=30)
+              r=session.get('https://sheets.googleapis.com/v4/spreadsheets/'+os.environ['GOOGLE_SHEET_ID']+'/values/Products!A1:M',timeout=30)
               if not r.ok: raise RuntimeError('Sheets HTTP '+str(r.status_code))
               rows=r.json().get('values',[])
               expected=['ASIN','Product Name','Brand','Category','Subcategory','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']
-              if not rows or rows[0]!=expected: raise RuntimeError('Header mismatch')
+              if not rows or [v.strip() for v in rows[0]]!=['SN','ASIN','Product Name','Brand','Category','Subcategory','Product link','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']: raise RuntimeError('Header mismatch')
               pending=[]
               seen=set()
               for rownum,row in enumerate(rows[1:],start=2):
-                  p=dict(zip(expected,(row+['']*11)[:11]))
+                  p=dict(zip([v.strip() for v in rows[0]],row+['']*13))
                   if str(p['Status']).strip().lower() not in ('','pending'): continue
-                  raw=str(p['ASIN']).strip()
+                  raw=str(p['Product link']).strip() or str(p['ASIN']).strip()
                   link=str(p['Affiliate Link']).strip()
                   image=str(p['Image URL']).strip()
                   if not any((raw,link,image)): continue
@@ -45,7 +45,7 @@ jobs:
                       continue
                   match=re.search(r'/(?:dp|gp/product)/([A-Z0-9]{10})(?:[/?#]|$)',raw,re.I)
                   asin=raw.upper() if re.fullmatch('[A-Z0-9]{10}',raw.upper()) else (match.group(1).upper() if match else '')
-                  if not asin or (match and urlparse(raw).hostname not in ('amazon.in','www.amazon.in','m.amazon.in')):
+                  if not asin or str(p['ASIN']).strip().upper() not in ('',asin) or (match and urlparse(raw).hostname not in ('amazon.in','www.amazon.in','m.amazon.in')):
                       print('Row',rownum,'requires valid Amazon India URL or ASIN')
                       continue
                   if re.match(r'^(?:link\.amazon|amzn\.in|amzn\.to|(?:www\.)?amazon\.in)/',link,re.I):
@@ -62,7 +62,7 @@ jobs:
                       continue
                   seen.add(asin)
                   p['ASIN']=asin
-                  p['Affiliate Link']=link
+                  p['Affiliate Link']='https://www.amazon.in/dp/'+asin+'?tag=skinandshadeweb-21'
                   p['Image URL']=image
                   p['source_product_url']='https://www.amazon.in/dp/'+asin
                   p['row_number']=rownum

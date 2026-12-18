@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeCampaigns, AMAZON_DEALS_URL, isValidCampaign, seasonalCampaigns, WEBSITE_TRACKING_ID, type SeasonalCampaign } from "@/data/deals";
+import { activeCampaigns, AMAZON_DEALS_URL, AMAZON_FASHION_DEALS_URL, AMAZON_BEAUTY_DEALS_URL, isValidCampaign, seasonalCampaigns, WEBSITE_TRACKING_ID, type SeasonalCampaign } from "@/data/deals";
 
 const campaign: SeasonalCampaign = {
   id: "test-event",
@@ -18,6 +18,10 @@ describe("Deals configuration", () => {
     expect(url.hostname).toBe("www.amazon.in");
     expect(url.pathname).toBe("/deals");
     expect(url.searchParams.get("tag")).toBe(WEBSITE_TRACKING_ID);
+  });
+  it("preserves both owner-supplied category SiteStripe links", () => {
+    expect(AMAZON_BEAUTY_DEALS_URL).toBe("https://link.amazon/B06xoSYxy");
+    expect(AMAZON_FASHION_DEALS_URL).toBe("https://link.amazon/B0hkVh73E");
   });
   it("shows approved promotions only during their exact configured time window", () => {
     expect(activeCampaigns(Date.parse(campaign.startsAt)-1,[campaign])).toEqual([]);

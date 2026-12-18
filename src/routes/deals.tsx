@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Tag } from "lucide-react";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { AmazonDealsLink, SeasonalDealCards } from "@/components/DealsBanner";
-import { AMAZON_BEAUTY_DEALS_URL } from "@/data/deals";
+import { AMAZON_BEAUTY_DEALS_URL, AMAZON_FASHION_DEALS_URL } from "@/data/deals";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
 import skincareImage from "@/assets/skincare-editorial.jpg";
 
@@ -40,17 +40,20 @@ export function DealsPage() {
         <img src="/winter-style-inspiration.jpg" alt="Seasonal outfit inspiration" width={620} height={150} className="h-36 w-full object-cover sm:h-full sm:min-h-64" />
       </section>
       <SeasonalDealCards />
-      <section className="mt-5 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="beauty-deals">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="min-w-0 flex-1">
-            <h2 id="beauty-deals" className="text-xl font-semibold text-primary">Beauty offers on Amazon</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Browse Amazon's beauty-filtered deals page for skincare, makeup and personal care offers.</p>
-            <div className="mt-2"><AffiliateNotice compact /></div>
-          </div>
-          <a href={AMAZON_BEAUTY_DEALS_URL} target="_blank" rel="sponsored noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring">
-            View beauty deals on Amazon <ExternalLink size={15} aria-hidden />
-          </a>
-        </div>
+      <section className="mt-5 grid gap-4 sm:grid-cols-2" aria-label="Amazon deals by category">
+        {[
+          { title: "Women's fashion offers", description: "Browse Amazon's fashion-filtered deals page for clothing and accessories.", url: AMAZON_FASHION_DEALS_URL, label: "View fashion deals on Amazon" },
+          { title: "Beauty offers", description: "Browse Amazon's beauty-filtered deals page for skincare, makeup and personal care.", url: AMAZON_BEAUTY_DEALS_URL, label: "View beauty deals on Amazon" },
+        ].map(deal => (
+          <article key={deal.url} className="flex flex-col rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <h2 className="text-xl font-semibold text-primary">{deal.title}</h2>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{deal.description}</p>
+            <div className="mt-3"><AffiliateNotice compact /></div>
+            <a href={deal.url} target="_blank" rel="sponsored noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border border-primary px-5 py-3 text-sm font-semibold text-primary hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring">
+              {deal.label} <ExternalLink size={15} aria-hidden />
+            </a>
+          </article>
+        ))}
       </section>
       <section className="mt-12" aria-labelledby="browse-deals-heading">
         <h2 id="browse-deals-heading" className="text-2xl font-semibold text-primary sm:text-3xl">Decide what to shop for</h2>

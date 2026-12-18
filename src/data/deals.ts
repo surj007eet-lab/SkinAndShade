@@ -4,6 +4,8 @@ export const AMAZON_DEALS_URL = "https://www.amazon.in/deals?tag=" + WEBSITE_TRA
 
 // Owner-supplied SiteStripe destination, filtered to beauty offers.
 export const AMAZON_BEAUTY_DEALS_URL = "https://link.amazon/B06xoSYxy";
+// Owner-supplied SiteStripe destination, filtered to women's fashion offers.
+export const AMAZON_FASHION_DEALS_URL = "https://link.amazon/B0hkVh73E";
 
 export interface SeasonalCampaign {
   id: string;

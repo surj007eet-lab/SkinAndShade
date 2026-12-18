@@ -291,7 +291,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "4. NIVEA Moisture Hydration Nourishing Body Lotion",
-      "body": "This second NIVEA listing gives shoppers another nourishing moisturiser option to compare. Its exact variant, pack size and formula could not be independently verified, so check the product page and label before ordering. Do not assume it is the cocoa variant or identical to the 600ml body milk above. If both listings turn out to contain the same formulation, choose one based on quantity, ingredients and total delivered cost rather than buying both."
+      "body": "This Amazon listing shows the 400ml NIVEA Cocoa Butter Body Lotion. It is a different listing from the 600ml Nourishing Body Milk above. Compare the pack size and ingredient labels before deciding which one suits you."
     },
     {
       "heading": "5. BoroPlus Doodh Kesar Body Lotion 400ml",

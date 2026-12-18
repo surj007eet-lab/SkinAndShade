@@ -11,6 +11,8 @@ TIPS = {
     'HOLIDAY PARTY': ('Dress for the venue and weather.', 'Check fit and delivery before buying.'),
     'WINTER BODY CARE': ('Compare texture and ingredients.', 'Check cost per 100 ml.'),
     'WINTER WORKWEAR': ('Choose removable layers.', 'Check fit over your sweater.'),
+    'WINTER WEDDING': ('Dress for the function and venue.', 'Bring a layer for outdoor events.'),
+    'WINTER LAYERS': ('Compare opaque fleece and sheer-look styles.', 'Check the lining and foot coverage.'),
     'WINTER STYLE': ('Check lining and warmth.', 'Leave room for a base layer.'),
     'OCCASION STYLE': ('Dress for the venue and weather.', 'Choose comfortable footwear.'),
     'BEAUTY GIFT GUIDE': ('Consider her everyday routine.', 'Check pack sizes and ingredients.'),
@@ -22,6 +24,7 @@ TIPS = {
 }
 # Article-specific details and value frames; only claims supported by the guides.
 DETAIL = {
+    'fleece-lined-winter-leggings-stockings-for-women-india': ('Opaque fleece or sheer-look?', 'Check lining and toe coverage', 'Compare 5 winter picks', 'Check fit and shade before ordering'),
     'christmas-new-year-party-outfits-for-women-india': ('Lunch or rooftop? Dress for the venue', 'Check fit, lining and delivery', 'Compare 5 party outfit ideas', 'SERA, Leriya or Vaararo jumpsuit?'),
     'best-face-moisturizers-for-dry-skin-winter-india': ('Cream or gel? Compare textures', 'Check ingredients and pack size', '6 face moisturizers to compare', 'Cetaphil, CeraVe, Dot & Key & more'),
     'best-thermal-wear-for-women-india': ('Compare sleeve length', 'Top or complete set?', 'Compare 6 thermal options', 'Jockey, Lux, Bodycare & more'),

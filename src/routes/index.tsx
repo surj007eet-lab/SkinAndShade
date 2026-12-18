@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Heart } from "lucide-react";
-import { products } from "@/data/products";
+import { products, amazonUrl } from "@/data/products";
 import { guides } from "@/data/guides";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { ShoppingPick, ShoppingGrid } from "@/components/ShoppingPick";
@@ -40,11 +40,11 @@ const beautyCategories = [
 
 const beautyAsins = ["B08M4QF7V9", "B0BDVG99J5", "B00JLGCPCU", "B0H6MC7DGG", "B0BVWDJTHF"];
 const fashionPicks = [
-  { name: "Paisley Print Kurta Set", note: "An easy ethnic look for family gatherings", image: "https://m.media-amazon.com/images/I/91ZUTlLx1jL._SX679_.jpg", href: "https://link.amazon/B00A5tWFr", category: "Ethnic Wear" },
-  { name: "Striped Vacation Dress", note: "A relaxed choice for warm-weather outings", image: "https://m.media-amazon.com/images/I/81tKqwLJ3wL._SX679_.jpg", href: "https://link.amazon/B08WR8xzE", category: "Western Wear" },
-  { name: "Relaxed Printed T-Shirt", note: "A simple piece to wear with your favourite jeans", image: "https://m.media-amazon.com/images/I/71IP8bwk5CL._SX679_.jpg", href: "https://link.amazon/B01WqpNHy", category: "Everyday Fashion" },
-  { name: "Longline Blazer", note: "An extra layer for work and smart outfits", image: "https://m.media-amazon.com/images/I/81NraLgpCtL._SX679_.jpg", href: "https://link.amazon/B0gtXj40L", category: "Formal Wear" },
-  { name: "Women's Puffer Jacket", note: "A practical outer layer for colder days", image: "https://m.media-amazon.com/images/I/81h3TrXIAFL._SX679_.jpg", href: "https://link.amazon/B0i5nPEKY", category: "Winter Wear" },
+  { name: "Paisley Print Kurta Set", note: "An easy ethnic look for family gatherings", image: "https://m.media-amazon.com/images/I/91ZUTlLx1jL._SX679_.jpg", href: "https://www.amazon.in/dp/B0DWXX7Y6Q?tag=skinandshadeweb-21", category: "Ethnic Wear" },
+  { name: "Striped Vacation Dress", note: "A relaxed choice for warm-weather outings", image: "https://m.media-amazon.com/images/I/81tKqwLJ3wL._SX679_.jpg", href: "https://www.amazon.in/dp/B0H2QP1GDM?tag=skinandshadeweb-21", category: "Western Wear" },
+  { name: "Relaxed Printed T-Shirt", note: "A simple piece to wear with your favourite jeans", image: "https://m.media-amazon.com/images/I/71IP8bwk5CL._SX679_.jpg", href: "https://www.amazon.in/dp/B0H23TQQXD?tag=skinandshadeweb-21", category: "Everyday Fashion" },
+  { name: "Longline Blazer", note: "An extra layer for work and smart outfits", image: "https://m.media-amazon.com/images/I/81NraLgpCtL._SX679_.jpg", href: "https://www.amazon.in/dp/B0GSQJX35M?tag=skinandshadeweb-21", category: "Formal Wear" },
+  { name: "Women's Puffer Jacket", note: "A practical outer layer for colder days", image: "https://m.media-amazon.com/images/I/81h3TrXIAFL._SX679_.jpg", href: "https://www.amazon.in/dp/B0CRDKR83C?tag=skinandshadeweb-21", category: "Winter Wear" },
 ] as const;
 
 const stories = [
@@ -104,7 +104,7 @@ function Home() {
           <h3 className="mt-12 text-2xl font-semibold text-primary">Five everyday beauty essentials to compare</h3>
           <p className="mt-2 text-sm text-muted-foreground">A small selection from different routines, not a bestseller ranking. Check ingredients, sizes and current prices on Amazon.</p>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {beautyPicks.map(p => <article key={p.asin} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm"><a href={p.affiliateUrl ?? `https://www.amazon.in/dp/${p.asin}?tag=zencart0c-21`} target="_blank" rel="sponsored noopener noreferrer" className="aspect-[4/5] bg-white p-3"><img src={p.image} alt={p.title} loading="lazy" decoding="async" width={640} height={640} className="h-full w-full object-contain"/></a><div className="flex flex-1 flex-col p-4"><p className="text-xs font-semibold text-primary">{p.category}</p><h4 className="mt-2 text-sm font-semibold leading-6 text-primary">{p.brand} {p.title}</h4><p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground">{p.bestFor}</p><a href={p.affiliateUrl ?? `https://www.amazon.in/dp/${p.asin}?tag=zencart0c-21`} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 rounded-full border border-primary px-3 py-2 text-center text-xs font-semibold text-primary">View on Amazon ↗</a></div></article>)}
+            {beautyPicks.map(p => <article key={p.asin} className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm"><a href={p.affiliateUrl ?? amazonUrl(p.asin)} target="_blank" rel="sponsored noopener noreferrer" className="aspect-[4/5] bg-white p-3"><img src={p.image} alt={p.title} loading="lazy" decoding="async" width={640} height={640} className="h-full w-full object-contain"/></a><div className="flex flex-1 flex-col p-4"><p className="text-xs font-semibold text-primary">{p.category}</p><h4 className="mt-2 text-sm font-semibold leading-6 text-primary">{p.brand} {p.title}</h4><p className="mt-2 flex-1 text-xs leading-5 text-muted-foreground">{p.bestFor}</p><a href={p.affiliateUrl ?? amazonUrl(p.asin)} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 rounded-full border border-primary px-3 py-2 text-center text-xs font-semibold text-primary">View on Amazon ↗</a></div></article>)}
           </div>
         </div>
       </section>

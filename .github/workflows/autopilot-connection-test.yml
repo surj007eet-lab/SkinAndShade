@@ -33,21 +33,15 @@ jobs:
               creds=service_account.Credentials.from_service_account_info(json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON']),scopes=['https://www.googleapis.com/auth/spreadsheets'])
               session=AuthorizedSession(creds)
               base='https://sheets.googleapis.com/v4/spreadsheets/'+os.environ['GOOGLE_SHEET_ID']
-              r=session.get(base+'/values/Products!A1:K1',timeout=30)
+              r=session.get(base+'/values/Products!A1:M1',timeout=30)
               if not r.ok:
                   raise RuntimeError('Sheets read HTTP '+str(r.status_code))
               print('Sheets read: OK')
-              expected=['ASIN','Product Name','Brand','Category','Subcategory','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']
-              if r.json().get('values',[[]])[0]!=expected:
+              expected=['SN','ASIN','Product Name','Brand','Category','Subcategory','Product link','Affiliate Link','Image URL','Product Description','Status','Published Date','Website URL']
+              if [v.strip() for v in r.json().get('values',[[]])[0]]!=expected:
                   raise RuntimeError('Products header mismatch')
               print('Product Bank headers: OK')
-              # Write the already validated literal header back unchanged.
-              r=session.put(base+'/values/Products!A1',params={'valueInputOption':'RAW'},json={'values':[['ASIN']]},timeout=30)
-              if not r.ok:
-                  raise RuntimeError('Sheets write HTTP '+str(r.status_code))
-              if r.json().get('updatedCells') != 1:
-                  raise RuntimeError('Sheets write not confirmed')
-              print('Sheets write: OK (A1 header retained)')
+              # Read-only check preserves owner-managed headers.
           try:
               check()
           except RuntimeError as e:

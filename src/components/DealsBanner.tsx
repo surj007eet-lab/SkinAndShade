@@ -3,8 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Pause, Play } from "lucide-react";
 import { activeCampaigns, AMAZON_BEAUTY_DEALS_URL, AMAZON_DEALS_URL, AMAZON_FASHION_DEALS_URL, seasonalCampaigns, type SeasonalCampaign } from "@/data/deals";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
-import fashionEditorial from "@/assets/deals-fashion-editorial.webp";
-import beautyEditorial from "@/assets/skincare-editorial.jpg";
+import { beautyDealPicks, dailyDealPicks, fashionDealPicks, type DealProduct } from "@/data/deal-picks";
 
 // Render time-limited promotions on the client only, so cached HTML cannot
 // retain expired campaign names or URLs. Recheck on clock boundaries and tab focus.
@@ -72,35 +71,61 @@ type DealSlide = {
   label: string;
   url: string;
   theme: "fashion" | "beauty" | "daily";
+  items: readonly DealProduct[];
   campaign?: SeasonalCampaign;
 };
 
 const evergreenSlides: DealSlide[] = [
   {
     id: "fashion",
-    title: "Style finds worth a look",
-    description: "Clothing, handbags and accessories. Browse current women's fashion offers.",
+    title: "Women’s fashion offers",
+    description: "Explore current fashion offers on Amazon and shop our selected clothing.",
     label: "Explore fashion deals",
     url: AMAZON_FASHION_DEALS_URL,
     theme: "fashion",
+    items: fashionDealPicks,
   },
   {
     id: "beauty",
-    title: "Beauty essentials, better finds",
-    description: "Discover current offers across skincare, makeup and personal care.",
+    title: "Beauty & skincare offers",
+    description: "Discover current beauty offers on Amazon and browse our selected products.",
     label: "Explore beauty deals",
     url: AMAZON_BEAUTY_DEALS_URL,
     theme: "beauty",
+    items: beautyDealPicks,
   },
   {
     id: "today",
     title: "Today's Deals on Amazon",
-    description: "Explore Amazon's current promotions and check offer details before you shop.",
+    description: "Explore current promotions or check our featured products directly.",
     label: "Explore today's deals",
     url: AMAZON_DEALS_URL,
     theme: "daily",
+    items: dailyDealPicks,
   },
 ];
+
+export function DealProductStrip({ items, active = true }: { items: readonly DealProduct[]; active?: boolean }) {
+  if (!items.length) return null;
+  return (
+    <div className="deals-product-strip">
+      <p className="deals-product-caption">Our catalogue picks · check offers on Amazon</p>
+      <div className="deals-product-grid">
+        {items.map(item => (
+          <a key={item.asin} data-deal-product={item.asin} href={item.url} target="_blank" rel="sponsored noopener noreferrer"
+            aria-label={`View ${item.name} on Amazon`} tabIndex={active ? 0 : -1} className="deals-product">
+            <div className="deals-product-image">
+              <img src={item.image} alt={item.name} width={160} height={160} loading={active ? "eager" : "lazy"} decoding="async"
+                onError={event => { event.currentTarget.hidden = true; }} />
+              <span aria-hidden="true">View product</span>
+            </div>
+            <span className="deals-product-name">{item.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function DealsCarousel({ campaigns = [] }: { campaigns?: readonly SeasonalCampaign[] }) {
   const slides = useMemo<DealSlide[]>(() => [
@@ -112,6 +137,7 @@ export function DealsCarousel({ campaigns = [] }: { campaigns?: readonly Seasona
       label: "Explore promotion on Amazon",
       url: campaign.url,
       theme: "daily" as const,
+      items: dailyDealPicks,
       campaign,
     })),
   ], [campaigns]);
@@ -181,30 +207,24 @@ export function DealsCarousel({ campaigns = [] }: { campaigns?: readonly Seasona
                   {slide.label} <ExternalLink size={14} aria-hidden />
                 </a>
               </div>
-              <div className={`deals-slide-art ${slide.theme === "daily" ? "deals-slide-art-duo" : ""}`}>
-                {slide.theme !== "beauty" && <img src={fashionEditorial} width={1100} height={734}
-                  loading={i === 0 ? "eager" : "lazy"} decoding="async" alt="Illustrative outfit and accessories styling" />}
-                {slide.theme !== "fashion" && <img src={beautyEditorial} width={1536} height={1024}
-                  loading="lazy" decoding="async" alt="Illustrative skincare essentials styling" />}
-                <span>Style inspiration</span>
-              </div>
+              <DealProductStrip items={slide.items} active={i === index} />
             </article>
           ))}
         </div>
-        <button type="button" className="deals-arrow deals-arrow-prev" aria-label="Previous offer" onClick={() => move(-1)}>
-          <ChevronLeft size={22} aria-hidden />
-        </button>
-        <button type="button" className="deals-arrow deals-arrow-next" aria-label="Next offer" onClick={() => move(1)}>
-          <ChevronRight size={22} aria-hidden />
-        </button>
       </div>
       <div className="deals-carousel-controls">
+        <button type="button" className="deals-arrow" aria-label="Previous offer" onClick={() => move(-1)}>
+          <ChevronLeft size={20} aria-hidden />
+        </button>
         <div className="deals-carousel-dots" aria-label="Choose an offer">
           {slides.map((slide, i) => (
             <button key={slide.id} type="button" aria-label={`Show ${slide.title}`} aria-current={i === index ? "true" : undefined}
               onClick={() => setSelectedId(slide.id)}><span/></button>
           ))}
         </div>
+        <button type="button" className="deals-arrow" aria-label="Next offer" onClick={() => move(1)}>
+          <ChevronRight size={20} aria-hidden />
+        </button>
         {!reducedMotion && <button type="button" className="deals-carousel-pause" aria-label={paused ? "Play carousel" : "Pause carousel"}
           onClick={() => setPaused(value => !value)}>
           {paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}

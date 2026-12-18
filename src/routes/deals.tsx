@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ExternalLink, Tag } from "lucide-react";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
-import { AmazonDealsLink, SeasonalDealCards } from "@/components/DealsBanner";
+import { AmazonDealsLink, DealProductStrip, SeasonalDealCards } from "@/components/DealsBanner";
 import { AMAZON_BEAUTY_DEALS_URL, AMAZON_FASHION_DEALS_URL } from "@/data/deals";
 import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
-import skincareImage from "@/assets/skincare-editorial.jpg";
+import { dailyDealPicks } from "@/data/deal-picks";
 
 export const Route = createFileRoute("/deals")({
   staticData: { sitemap: true },
@@ -37,7 +37,7 @@ export function DealsPage() {
           <div className="mt-3"><AmazonDealsLink /></div>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Amazon manages its own offers and eligibility. Check the latest details on Amazon before ordering.</p>
         </div>
-        <img src="/winter-style-inspiration.jpg" alt="Seasonal outfit inspiration" width={620} height={150} className="h-36 w-full object-cover sm:h-full sm:min-h-64" />
+        <div className="flex items-center p-3 sm:p-5"><DealProductStrip items={dailyDealPicks}/></div>
       </section>
       <SeasonalDealCards />
       <section className="mt-5 grid gap-4 sm:grid-cols-2" aria-label="Amazon deals by category">
@@ -68,8 +68,7 @@ export function DealsPage() {
           ))}
         </div>
       </section>
-      <section className="mt-12 grid gap-5 rounded-2xl border border-border bg-card p-5 sm:grid-cols-[160px_1fr] sm:items-center sm:p-6" aria-labelledby="shopping-tips">
-        <img src={skincareImage} alt="Skincare routine inspiration" width={320} height={240} loading="lazy" className="h-36 w-full rounded-xl object-cover sm:h-36" />
+      <section className="mt-12 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="shopping-tips">
         <div>
           <h2 id="shopping-tips" className="text-xl font-semibold text-primary">A quick shopping checklist</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">

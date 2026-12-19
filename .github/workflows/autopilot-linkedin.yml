@@ -34,7 +34,7 @@ jobs:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
           RECOVERY_SLOT: 'am'
-          RECOVERY_DATE: '2026-12-18'
+          RECOVERY_DATE: '2026-12-19'
         run: |
           python - <<'PY'
           import os, re, json, requests, datetime, pathlib, subprocess, time

@@ -103,7 +103,20 @@ describe("Amazon Creators API safe savings", () => {
     vi.stubEnv("AMAZON_CREATORS_CREDENTIAL_VERSION","");
     const result = await offerResponse();
     expect(result.headers.get("Cache-Control")).toBe("private, no-store");
-    expect(await result.json()).toMatchObject({status:"not_configured",offers:[]});
+    expect(await result.json()).toMatchObject({status:"not_configured",offers:[],configurationIssues:["credential_id_missing","credential_secret_missing","credential_version_missing"]});
+  });
+
+  it("reads request-scoped Worker bindings without exposing their contents", async () => {
+    vi.stubEnv("AMAZON_CREATORS_CREDENTIAL_ID","");
+    vi.stubEnv("AMAZON_CREATORS_CREDENTIAL_SECRET","");
+    vi.stubEnv("AMAZON_CREATORS_CREDENTIAL_VERSION","");
+    const req = Object.assign(new Request("https://skinandshade.shop/api/deal-offers"), {
+      runtime: { cloudflare: { env: { AMAZON_CREATORS_CREDENTIAL_ID:"test-id", AMAZON_CREATORS_CREDENTIAL_SECRET:"test-secret", AMAZON_CREATORS_CREDENTIAL_VERSION:"invalid-version" } } },
+    });
+    const result = await offerResponse(req);
+    const body = await result.json();
+    expect(body).toMatchObject({status:"not_configured",offers:[],configurationIssues:["credential_version_unsupported"]});
+    expect(JSON.stringify(body)).not.toMatch(/test-id|test-secret|invalid-version/);
   });
 
   it("renders a genuine badge only during its validity and uses the returned link unchanged", () => {

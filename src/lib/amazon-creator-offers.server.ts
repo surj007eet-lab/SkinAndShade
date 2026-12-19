@@ -20,16 +20,27 @@ const list = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
 const normal = (v: unknown) => typeof v === "string" ? v.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
 const time = (v: unknown) => typeof v === "string" && /(?:Z|[+-]\d{2}:\d{2})$/.test(v) ? Date.parse(v) : NaN;
 
-function configuredCredentials(): Credentials | undefined {
-  // Nitro's Cloudflare module handler exposes Worker bindings at request time.
-  // process.env supports the local server and Cloudflare nodejs_compat.
+type ConfigurationIssue = "credential_id_missing" | "credential_secret_missing" | "credential_version_missing" | "credential_version_unsupported";
+type Configuration = { credentials: Credentials; issues: [] } | { credentials?: undefined; issues: ConfigurationIssue[] };
+
+function readConfiguration(request?: Request): Configuration {
+  // Read Nitro's request-scoped Cloudflare binding first, then its Worker-global
+  // copy and Node compatibility environment. All sources stay server-only.
+  const scoped = (request as (Request & { runtime?: { cloudflare?: { env?: Bindings } } }) | undefined)?.runtime?.cloudflare?.env;
   const worker = (globalThis as typeof globalThis & { __env__?: Bindings }).__env__;
   const local = typeof process !== "undefined" ? process.env : {};
-  const id = (worker?.AMAZON_CREATORS_CREDENTIAL_ID ?? local["AMAZON_CREATORS_CREDENTIAL_ID"] ?? "").trim();
-  const secret = (worker?.AMAZON_CREATORS_CREDENTIAL_SECRET ?? local["AMAZON_CREATORS_CREDENTIAL_SECRET"] ?? "").trim();
-  const version = (worker?.AMAZON_CREATORS_CREDENTIAL_VERSION ?? local["AMAZON_CREATORS_CREDENTIAL_VERSION"] ?? "").trim();
-  if (!id || !secret || !Object.hasOwn(TOKEN_ENDPOINTS, version)) return undefined;
-  return { id, secret, version: version as Version };
+  const read = (key: keyof Bindings) => [scoped?.[key], worker?.[key], local[key]]
+    .find(value => typeof value === "string" && value.trim())?.trim() ?? "";
+  const id = read("AMAZON_CREATORS_CREDENTIAL_ID");
+  const secret = read("AMAZON_CREATORS_CREDENTIAL_SECRET");
+  const version = read("AMAZON_CREATORS_CREDENTIAL_VERSION");
+  const issues: ConfigurationIssue[] = [];
+  if (!id) issues.push("credential_id_missing");
+  if (!secret) issues.push("credential_secret_missing");
+  if (!version) issues.push("credential_version_missing");
+  else if (!Object.hasOwn(TOKEN_ENDPOINTS, version)) issues.push("credential_version_unsupported");
+  if (issues.length) return { issues };
+  return { credentials: { id, secret, version: version as Version }, issues: [] };
 }
 
 function empty(status: OfferState, now: number, ttl = 5 * 60_000): OfferSnapshot {
@@ -168,9 +179,9 @@ function visible(snapshot: OfferSnapshot, now: number): OfferSnapshot {
     CATALOGUE_ASINS.includes(offer.asin) && isCurrentOffer(offer, now)) : [] };
 }
 
-export async function getCatalogueOffers(): Promise<OfferSnapshot> {
-  const credentials = configuredCredentials();
-  if (!credentials) return empty("not_configured", Date.now());
+export async function getCatalogueOffers(request?: Request): Promise<OfferSnapshot> {
+  const { credentials, issues } = readConfiguration(request);
+  if (!credentials) return { ...empty("not_configured", Date.now()), configurationIssues: issues };
   if (!memoryCredentials || !sameCredentials(memoryCredentials, credentials)) {
     memory = undefined;
     memoryCredentials = credentials;
@@ -209,8 +220,8 @@ export async function getCatalogueOffers(): Promise<OfferSnapshot> {
   }
 }
 
-export async function offerResponse() {
-  const result = await getCatalogueOffers();
+export async function offerResponse(request?: Request) {
+  const result = await getCatalogueOffers(request);
   return new Response(JSON.stringify(result), {
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "private, no-store",
       "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff" },

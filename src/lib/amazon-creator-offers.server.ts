@@ -14,6 +14,18 @@ type Version = keyof typeof TOKEN_ENDPOINTS;
 type Credentials = { id: string; secret: string; version: Version };
 type Bindings = { AMAZON_CREATORS_CREDENTIAL_ID?: string; AMAZON_CREATORS_CREDENTIAL_SECRET?: string; AMAZON_CREATORS_CREDENTIAL_VERSION?: string };
 type Fetcher = typeof fetch;
+// Keep the Workers runtime fetch receiver intact; dependency-injected mocks
+// still work in unit tests.
+const workerFetch: Fetcher = (input, init) => globalThis.fetch(input, init);
+async function timedFetch(fetcher: Fetcher, url: string, init: RequestInit, timeoutMs: number) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetcher(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => v && typeof v === "object" && !Array.isArray(v) ? v as Obj : {};
 const list = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
@@ -113,7 +125,7 @@ function sameCredentials(a: Credentials, b: Credentials) {
   return a.id === b.id && a.secret === b.secret && a.version === b.version;
 }
 
-export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher = fetch, clock = Date.now): Promise<OfferSnapshot> {
+export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher = workerFetch, clock = Date.now): Promise<OfferSnapshot> {
   let stage: "oauth" | "catalogue" = "oauth";
   let receivedStatus: number | undefined;
   const failure = (status: OfferState, reason: string, ttl?: number): OfferSnapshot => ({
@@ -121,14 +133,14 @@ export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher 
   });
   try {
     if (!token || !sameCredentials(token.credentials, credentials) || token.expiresAt <= clock()) {
-      const auth = await fetcher(TOKEN_ENDPOINTS[credentials.version], {
+      const auth = await timedFetch(fetcher, TOKEN_ENDPOINTS[credentials.version], {
         method: "POST", headers: { "Content-Type": "application/json" },
-        redirect: "error", signal: AbortSignal.timeout(8000),
+        redirect: "manual",
         body: JSON.stringify({ grant_type: "client_credentials", client_id: credentials.id,
           client_secret: credentials.secret, scope: "creatorsapi::default" }),
-      });
+      }, 8000);
       receivedStatus = auth.status;
-      if (!auth.ok) return failure(responseStatus(auth.status, true), "http_error");
+      if (!auth.ok) return failure(responseStatus(auth.status, true), auth.status >= 300 && auth.status < 400 ? "unexpected_redirect" : "http_error");
       const data = obj(await auth.json());
       const access = data["access_token"];
       const duration = data["expires_in"];
@@ -140,13 +152,13 @@ export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher 
     stage = "catalogue";
     receivedStatus = undefined;
     if (CATALOGUE_ASINS.length === 0 || CATALOGUE_ASINS.length > 10) return failure("unavailable", "invalid_catalogue_batch");
-    const api = await fetcher("https://creatorsapi.amazon/catalog/v1/getItems", {
-      method: "POST", redirect: "error", signal: AbortSignal.timeout(10000),
+    const api = await timedFetch(fetcher, "https://creatorsapi.amazon/catalog/v1/getItems", {
+      method: "POST", redirect: "manual",
       headers: { "Content-Type": "application/json", "x-marketplace": MARKETPLACE, Authorization: "Bearer " + token.value },
       body: JSON.stringify({ itemIds: CATALOGUE_ASINS, itemIdType: "ASIN", marketplace: MARKETPLACE, partnerTag: PARTNER_TAG,
         resources: ["offersV2.listings.price", "offersV2.listings.availability", "offersV2.listings.condition",
           "offersV2.listings.dealDetails", "offersV2.listings.isBuyBoxWinner", "offersV2.listings.type"] }),
-    });
+    }, 10000);
     receivedStatus = api.status;
     if (!api.ok) {
       if (api.status === 401) token = undefined;
@@ -167,8 +179,15 @@ export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher 
   } catch (error) {
     // Fixed categories only. Never log upstream bodies, exception messages,
     // tokens, currency values or secrets.
+    const message = error instanceof Error ? error.message : "";
     const kind = error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name)
-      ? "timeout" : receivedStatus !== undefined ? "invalid_response" : "transport_failure";
+      ? "timeout" : receivedStatus !== undefined ? "invalid_response" :
+        /illegal invocation|incorrect this/i.test(message) ? "runtime_fetch_receiver" :
+        /dns|enotfound|name resolution|resolve host/i.test(message) ? "dns_failure" :
+        /tls|ssl|certificate/i.test(message) ? "tls_failure" :
+        /not implemented|not a function|is not defined/i.test(message) ? "runtime_unsupported" :
+        /network connection lost|connection reset|connection refused/i.test(message) ? "network_connection_failure" :
+        "transport_failure";
     return failure("unavailable", kind);
   }
 }
@@ -179,7 +198,7 @@ let memoryCredentials: Credentials | undefined;
 async function makeCacheKey(credentials: Credentials) {
   const fingerprint = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(credentials.id + ":" + credentials.version + ":" + credentials.secret));
   const hex = Array.from(new Uint8Array(fingerprint), n => n.toString(16).padStart(2,"0")).join("");
-  return new Request("https://skinandshade.shop/api/deal-offers-cache-v2/" + hex + "/" + CATALOGUE_ASINS.join("-"));
+  return new Request("https://skinandshade.shop/api/deal-offers-cache-v3/" + hex + "/" + CATALOGUE_ASINS.join("-"));
 }
 const edgeCache = () => (globalThis.caches as (CacheStorage & { default?: Cache }) | undefined)?.default;
 

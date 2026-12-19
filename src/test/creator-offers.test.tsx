@@ -131,6 +131,16 @@ describe("Amazon Creators API safe savings", () => {
     expect(JSON.stringify(catalogue)).not.toContain("private upstream secret");
   });
 
+  it("uses the runtime fetch receiver and safely rejects unexpected redirects", async () => {
+    const spy = vi.spyOn(globalThis, "fetch").mockImplementation(function(this: typeof globalThis) {
+      expect(this).toBe(globalThis);
+      return Promise.resolve(new Response("", { status: 302, headers: { Location:"https://example.com" } }));
+    });
+    const result = await retrieveOffers({id:"receiver-test",secret:"secret",version:"3.2"});
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(result).toMatchObject({status:"unavailable",diagnostic:{stage:"oauth",reason:"unexpected_redirect",httpStatus:302}});
+  });
+
   it("renders a genuine badge only during its validity and uses the returned link unchanged", () => {
     vi.useFakeTimers(); vi.setSystemTime(now);
     const verified = parse({...base,dealDetails:active});

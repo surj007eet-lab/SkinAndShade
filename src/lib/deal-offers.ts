@@ -11,7 +11,7 @@ export type VerifiedOffer = {
   expiresAt: number;
 };
 export type OfferState = "ok" | "not_configured" | "auth_failed" | "access_denied" | "not_eligible" | "tag_mismatch" | "rate_limited" | "unavailable";
-export type OfferSnapshot = { status: OfferState; offers: VerifiedOffer[]; checkedAt: number; expiresAt: number; configurationIssues?: readonly string[] };
+export type OfferSnapshot = { status: OfferState; offers: VerifiedOffer[]; checkedAt: number; expiresAt: number; configurationIssues?: readonly string[]; diagnostic?: { stage: "oauth" | "catalogue"; reason: string; httpStatus?: number } };
 
 export function isAffiliateDetailUrl(value: unknown, asin: string): value is string {
   if (typeof value !== "string" || !/^[A-Z0-9]{10}$/.test(asin)) return false;

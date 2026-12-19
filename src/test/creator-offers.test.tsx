@@ -119,6 +119,18 @@ describe("Amazon Creators API safe savings", () => {
     expect(JSON.stringify(body)).not.toMatch(/test-id|test-secret|invalid-version/);
   });
 
+  it("distinguishes safe OAuth and catalogue failure stages without leaking messages", async () => {
+    const authCrash = vi.fn<typeof fetch>().mockRejectedValueOnce(new TypeError("private upstream secret"));
+    const oauth = await retrieveOffers({id:"stage-test-1",secret:"secret",version:"3.2"},authCrash,()=>now);
+    expect(oauth).toMatchObject({status:"unavailable", diagnostic:{stage:"oauth",reason:"transport_failure"}});
+    expect(JSON.stringify(oauth)).not.toContain("private upstream secret");
+    const catalogueCrash = vi.fn<typeof fetch>().mockResolvedValueOnce(json({access_token:"token",expires_in:3600}))
+      .mockResolvedValueOnce(json({reason:"FieldValidationFailed",message:"private upstream secret"},400));
+    const catalogue = await retrieveOffers({id:"stage-test-2",secret:"secret",version:"3.2"},catalogueCrash,()=>now);
+    expect(catalogue).toMatchObject({status:"unavailable", diagnostic:{stage:"catalogue",reason:"FieldValidationFailed",httpStatus:400}});
+    expect(JSON.stringify(catalogue)).not.toContain("private upstream secret");
+  });
+
   it("renders a genuine badge only during its validity and uses the returned link unchanged", () => {
     vi.useFakeTimers(); vi.setSystemTime(now);
     const verified = parse({...base,dealDetails:active});

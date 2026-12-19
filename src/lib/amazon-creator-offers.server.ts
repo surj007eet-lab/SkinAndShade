@@ -33,7 +33,9 @@ function readConfiguration(request?: Request): Configuration {
     .find(value => typeof value === "string" && value.trim())?.trim() ?? "";
   const id = read("AMAZON_CREATORS_CREDENTIAL_ID");
   const secret = read("AMAZON_CREATORS_CREDENTIAL_SECRET");
-  const version = read("AMAZON_CREATORS_CREDENTIAL_VERSION");
+  // India credential version confirmed by the owner. If a deployment removes
+  // the dashboard's non-secret variable, retain the confirmed regional default.
+  const version = read("AMAZON_CREATORS_CREDENTIAL_VERSION") || (id && secret ? "3.2" : "");
   const issues: ConfigurationIssue[] = [];
   if (!id) issues.push("credential_id_missing");
   if (!secret) issues.push("credential_secret_missing");
@@ -112,6 +114,11 @@ function sameCredentials(a: Credentials, b: Credentials) {
 }
 
 export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher = fetch, clock = Date.now): Promise<OfferSnapshot> {
+  let stage: "oauth" | "catalogue" = "oauth";
+  let receivedStatus: number | undefined;
+  const failure = (status: OfferState, reason: string, ttl?: number): OfferSnapshot => ({
+    ...empty(status, clock(), ttl), diagnostic: { stage, reason, ...(receivedStatus !== undefined ? { httpStatus: receivedStatus } : {}) },
+  });
   try {
     if (!token || !sameCredentials(token.credentials, credentials) || token.expiresAt <= clock()) {
       const auth = await fetcher(TOKEN_ENDPOINTS[credentials.version], {
@@ -120,16 +127,19 @@ export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher 
         body: JSON.stringify({ grant_type: "client_credentials", client_id: credentials.id,
           client_secret: credentials.secret, scope: "creatorsapi::default" }),
       });
-      if (!auth.ok) return empty(responseStatus(auth.status, true), clock());
+      receivedStatus = auth.status;
+      if (!auth.ok) return failure(responseStatus(auth.status, true), "http_error");
       const data = obj(await auth.json());
       const access = data["access_token"];
       const duration = data["expires_in"];
       if (typeof access !== "string" || !access || typeof duration !== "number" || !Number.isFinite(duration) || duration <= 60)
-        return empty("auth_failed", clock());
+        return failure("auth_failed", "invalid_token_response");
       token = { credentials, value: access, expiresAt: clock() + Math.min(duration, 3600) * 1000 - 60_000 };
     }
 
-    if (CATALOGUE_ASINS.length === 0 || CATALOGUE_ASINS.length > 10) return empty("unavailable", clock());
+    stage = "catalogue";
+    receivedStatus = undefined;
+    if (CATALOGUE_ASINS.length === 0 || CATALOGUE_ASINS.length > 10) return failure("unavailable", "invalid_catalogue_batch");
     const api = await fetcher("https://creatorsapi.amazon/catalog/v1/getItems", {
       method: "POST", redirect: "error", signal: AbortSignal.timeout(10000),
       headers: { "Content-Type": "application/json", "x-marketplace": MARKETPLACE, Authorization: "Bearer " + token.value },
@@ -137,24 +147,29 @@ export async function retrieveOffers(credentials: Credentials, fetcher: Fetcher 
         resources: ["offersV2.listings.price", "offersV2.listings.availability", "offersV2.listings.condition",
           "offersV2.listings.dealDetails", "offersV2.listings.isBuyBoxWinner", "offersV2.listings.type"] }),
     });
+    receivedStatus = api.status;
     if (!api.ok) {
       if (api.status === 401) token = undefined;
       // Whitelist machine-readable reasons; never echo Amazon's diagnostic text.
       const problem = obj(await api.json().catch(() => null));
       const reason = problem["reason"];
-      if (reason === "AssociateNotEligible") return empty("not_eligible", clock(), OFFER_REFRESH_MS);
-      if (reason === "InvalidAssociate" || reason === "InvalidPartnerTag") return empty("tag_mismatch", clock(), OFFER_REFRESH_MS);
-      return empty(responseStatus(api.status), clock(), api.status === 429 ? 15 * 60_000 : 5 * 60_000);
+      if (reason === "AssociateNotEligible") return failure("not_eligible", "associate_not_eligible", OFFER_REFRESH_MS);
+      if (reason === "InvalidAssociate" || reason === "InvalidPartnerTag") return failure("tag_mismatch", "partner_tag_mismatch", OFFER_REFRESH_MS);
+      const safeReason = typeof reason === "string" && ["UnknownOperation", "CannotParse", "FieldValidationFailed", "AuthorizationFailed", "TokenExpired", "InvalidToken", "InvalidIssuer", "MissingClaim", "MissingKeyId", "UnsupportedClient"].includes(reason) ? reason : "http_error";
+      return failure(responseStatus(api.status), safeReason, api.status === 429 ? 15 * 60_000 : 5 * 60_000);
     }
     const payload = obj(await api.json());
     const checkedAt = clock();
     const result = obj(payload["itemsResult"] ?? payload["itemResults"]);
-    if (!Array.isArray(result["items"])) return empty("unavailable", checkedAt);
+    if (!Array.isArray(result["items"])) return failure("unavailable", "missing_item_results");
     const offers = extractVerifiedOffers(payload, CATALOGUE_ASINS, checkedAt);
     return { status: "ok", offers, checkedAt, expiresAt: checkedAt + OFFER_REFRESH_MS };
-  } catch {
-    // Do not log upstream bodies, tokens, currency values or secrets.
-    return empty("unavailable", clock());
+  } catch (error) {
+    // Fixed categories only. Never log upstream bodies, exception messages,
+    // tokens, currency values or secrets.
+    const kind = error instanceof Error && ["TimeoutError", "AbortError"].includes(error.name)
+      ? "timeout" : receivedStatus !== undefined ? "invalid_response" : "transport_failure";
+    return failure("unavailable", kind);
   }
 }
 
@@ -164,7 +179,7 @@ let memoryCredentials: Credentials | undefined;
 async function makeCacheKey(credentials: Credentials) {
   const fingerprint = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(credentials.id + ":" + credentials.version + ":" + credentials.secret));
   const hex = Array.from(new Uint8Array(fingerprint), n => n.toString(16).padStart(2,"0")).join("");
-  return new Request("https://skinandshade.shop/api/deal-offers-cache-v1/" + hex + "/" + CATALOGUE_ASINS.join("-"));
+  return new Request("https://skinandshade.shop/api/deal-offers-cache-v2/" + hex + "/" + CATALOGUE_ASINS.join("-"));
 }
 const edgeCache = () => (globalThis.caches as (CacheStorage & { default?: Cache }) | undefined)?.default;
 

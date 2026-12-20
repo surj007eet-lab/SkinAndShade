@@ -61,7 +61,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
-          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-19':
+          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-20':
               print('Recovery date expired; skip')
               raise SystemExit(0)
           state=pathlib.Path('automation/facebook-state.json')

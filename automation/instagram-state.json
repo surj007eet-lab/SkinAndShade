@@ -246,8 +246,8 @@
   },
   "2026-12-20-am": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17959377504345191",
+    "status": "published",
+    "media_id": "17982746109158294",
     "article": "https://skinandshade.shop/guides/fleece-lined-winter-leggings-stockings-for-women-india",
     "image": "https://www.pexels.com/photo/19980514/",
     "photo_sources": [
@@ -260,6 +260,6 @@
     "voiceover": false,
     "title": "Fleece-Lined Leggings and Winter Stockings for Women in India",
     "permalink": "",
-    "recorded_at": "2026-12-20T12:07:02.104726+05:30"
+    "recorded_at": "2026-12-20T12:07:11.786885+05:30"
   }
 }

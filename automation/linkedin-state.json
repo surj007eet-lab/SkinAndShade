@@ -220,5 +220,16 @@
     "hook": "Dry skin again after washing? Cream or gel? Compare 6 moisturizers first.",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-20T19:01:24.463506+05:30"
+  },
+  "2026-12-21-am": {
+    "campaign_revision": "",
+    "slug": "simple-skincare-routine-under-1000",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Planning a simple skincare routine under \u20b91,000",
+    "photo_id": "6167446",
+    "hook": "Skincare budget of \u20b91,000? What should you buy first?",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-21T17:22:30.546985+05:30"
   }
 }

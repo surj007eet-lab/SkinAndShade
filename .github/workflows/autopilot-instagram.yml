@@ -1,6 +1,12 @@
 name: AutoPilot Instagram Publish
 on:
   workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Due slot to recover (all, am, pm)'
+        default: 'all'
+        type: choice
+        options: [all, am, pm]
   push:
     branches: [main]
     paths: ['.github/workflows/autopilot-instagram.yml']
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,9 +35,8 @@ jobs:
       - name: Publish Instagram Reel
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
-          PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'pm'
-          RECOVERY_DATE: '2026-12-20'
+          RECOVERY_PUSH: ${{ github.event.head_commit.message == 'Recover December 21 Instagram Reels and repair daily slot recovery' }}
+          RECOVERY_SLOT: ${{ inputs.slot || 'all' }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
         run: |
@@ -41,127 +46,168 @@ jobs:
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
           event=os.getenv('PUBLISH_EVENT')
-          cron=os.getenv('PUBLISH_CRON')
-          if event=='schedule':
-              # Choose only a currently due slot using IST, not a possibly mismatched cron label.
-              minute=now.hour*60+now.minute
-              suffix='pm' if minute>=1200 else 'am' if minute>=660 else ''
-          else:
-              suffix=os.getenv('RECOVERY_SLOT','')
-          if suffix not in ('am','pm') or (event!='schedule' and os.getenv('RECOVERY_DATE')!=str(day)):
-              print('No explicit valid slot; skip')
+          minute=now.hour*60+now.minute
+          if event=='push' and (day!='2026-12-21' or os.getenv('RECOVERY_PUSH')!='true'):
               raise SystemExit(0)
-          slot=str(day)+'-'+suffix
-          if now.hour*60+now.minute < (1200 if suffix=='pm' else 660):
-              print('Before intended publishing time; skip')
+          if event not in ('schedule','workflow_dispatch','push'):
               raise SystemExit(0)
-          state=pathlib.Path('automation/instagram-state.json')
-          history=json.loads(state.read_text()) if state.exists() else {}
-          if slot in history or day in history:
-              print('Already attempted today; inspect state before retrying')
-              raise SystemExit(0)
-          base='https://graph.facebook.com/v25.0/'
-          account=os.environ['INSTAGRAM_ACCOUNT_ID']
-          headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
-          source=pathlib.Path('src/data/guides.ts').read_text()
-          from automation.social_creative import topic
-          from automation.social_reel import render_reel, CREATIVE_VERSION
-          from automation.linkedin_creative import COPY, seasonal_priority
-          entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
-          recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
-          today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
-          office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-          candidates=sorted(entries,key=lambda item:(seasonal_priority(item[0], day, recent), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in recent else 3,recent.count(item[0]),item[0]))
-          for slug,title in candidates:
-              if slug in today: continue
-              try: ids,label,headline,tip=topic(title)
-              except ValueError: continue
-              url='https://skinandshade.shop/guides/'+slug
-              response=requests.get(url,timeout=20)
-              if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
-          else: raise SystemExit('No distinct live article with a relevant editorial photo')
-          graphic=pathlib.Path('/tmp/instagram-reel.mp4')
-          sources=render_reel(title,graphic,'instagram',slot,slug=slug)
-          # Normalize the concatenated animation to a single Instagram-compatible encode.
-          normalized=graphic.with_name('instagram-compatible.mp4')
-          subprocess.run(['ffmpeg','-v','error','-y','-i',str(graphic),'-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','veryfast','-profile:v','high','-level:v','4.1','-pix_fmt','yuv420p','-r','30','-fps_mode','cfr','-t','20','-g','60','-keyint_min','60','-sc_threshold','0','-flags','+cgop','-crf','23','-maxrate','8M','-bufsize','16M','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-movflags','+faststart',str(normalized)],check=True)
-          graphic=normalized
-          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(graphic)],text=True))
-          v=next(s for s in probe['streams'] if s['codec_type']=='video')
-          a=next(s for s in probe['streams'] if s['codec_type']=='audio')
-          print('Normalized probe:',json.dumps({'width':v.get('width'),'height':v.get('height'),'video_codec':v.get('codec_name'),'pixel_format':v.get('pix_fmt'),'audio_codec':a.get('codec_name'),'duration':probe['format'].get('duration'),'bytes':graphic.stat().st_size,'fps':v.get('avg_frame_rate'),'level':v.get('level')}),flush=True)
-          if (v['width'],v['height'],v['codec_name'],v['pix_fmt'],a['codec_name'])!=(1080,1920,'h264','yuv420p','aac') or not 19<=float(probe['format']['duration'])<=22 or graphic.stat().st_size>40_000_000:
-              raise SystemExit('Instagram normalized video validation failed')
-          print('Instagram normalized video:',v.get('profile'),v.get('level'),v.get('avg_frame_rate'),'bytes',graphic.stat().st_size)
-          image=sources[0]
-          hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
-          caption=hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+' — skinandshade.shop (link in bio).\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #'+tags.replace(' ',' #')
-          def call(method,path,**kwargs):
-              r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
-              if not r.ok:
+          due=[s for s,m in [('am',660),('pm',1200)] if minute>=m]
+          requested=os.getenv('RECOVERY_SLOT','all')
+          if event=='workflow_dispatch' and requested in ('am','pm'):
+              due=[s for s in due if s==requested]
+          
+          def publish(suffix):
+              slot=str(day)+'-'+suffix
+              if now.hour*60+now.minute < (1200 if suffix=='pm' else 660):
+                  print('Before intended publishing time; skip')
+                  raise SystemExit(0)
+              state=pathlib.Path('automation/instagram-state.json')
+              history=json.loads(state.read_text()) if state.exists() else {}
+              if slot in history or day in history:
+                  record=history.get(slot,history.get(day,{}))
+                  if record.get('status')=='published' and record.get('media_id'):
+                      print('Already published:',slot,record.get('media_id'))
+                      return
+                  raise RuntimeError('Unresolved prior attempt for '+slot+'; verify before retrying')
+              base='https://graph.facebook.com/v25.0/'
+              account=os.environ['INSTAGRAM_ACCOUNT_ID']
+              headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
+              source=pathlib.Path('src/data/guides.ts').read_text()
+              from automation.social_creative import topic
+              from automation.social_reel import render_reel, CREATIVE_VERSION
+              from automation.linkedin_creative import COPY, seasonal_priority
+              entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
+              recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
+              today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
+              office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
+              candidates=sorted(entries,key=lambda item:(seasonal_priority(item[0], day, recent), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in recent else 3,recent.count(item[0]),item[0]))
+              for slug,title in candidates:
+                  if slug in today: continue
+                  try: ids,label,headline,tip=topic(title)
+                  except ValueError: continue
+                  url='https://skinandshade.shop/guides/'+slug
+                  response=requests.get(url,timeout=20)
+                  if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
+              else: raise SystemExit('No distinct live article with a relevant editorial photo')
+              graphic=pathlib.Path('/tmp/instagram-reel.mp4')
+              sources=render_reel(title,graphic,'instagram',slot,slug=slug)
+              # Normalize the concatenated animation to a single Instagram-compatible encode.
+              normalized=graphic.with_name('instagram-compatible.mp4')
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(graphic),'-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','veryfast','-profile:v','high','-level:v','4.1','-pix_fmt','yuv420p','-r','30','-fps_mode','cfr','-t','20','-g','60','-keyint_min','60','-sc_threshold','0','-flags','+cgop','-crf','23','-maxrate','8M','-bufsize','16M','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-movflags','+faststart',str(normalized)],check=True)
+              graphic=normalized
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(graphic)],text=True))
+              v=next(s for s in probe['streams'] if s['codec_type']=='video')
+              a=next(s for s in probe['streams'] if s['codec_type']=='audio')
+              print('Normalized probe:',json.dumps({'width':v.get('width'),'height':v.get('height'),'video_codec':v.get('codec_name'),'pixel_format':v.get('pix_fmt'),'audio_codec':a.get('codec_name'),'duration':probe['format'].get('duration'),'bytes':graphic.stat().st_size,'fps':v.get('avg_frame_rate'),'level':v.get('level')}),flush=True)
+              if (v['width'],v['height'],v['codec_name'],v['pix_fmt'],a['codec_name'])!=(1080,1920,'h264','yuv420p','aac') or not 19<=float(probe['format']['duration'])<=22 or graphic.stat().st_size>40_000_000:
+                  raise SystemExit('Instagram normalized video validation failed')
+              print('Instagram normalized video:',v.get('profile'),v.get('level'),v.get('avg_frame_rate'),'bytes',graphic.stat().st_size)
+              image=sources[0]
+              hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
+              caption=hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+' — skinandshade.shop (link in bio).\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #'+tags.replace(' ',' #')
+              def call(method,path,**kwargs):
+                  r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
+                  if not r.ok:
+                      try:
+                          e=r.json().get('error',{})
+                          print('Meta HTTP',r.status_code,'code',e.get('code'),'subcode',e.get('error_subcode'))
+                      except Exception: print('Meta HTTP',r.status_code)
+                      raise SystemExit(1)
+                  return r.json()
+              def save(status,media_id='',permalink=''):
+                  history[slot]={'campaign_revision':('winter-office-2026-12-13' if slug=='winter-office-outfits-for-women-india' else ''),'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+                  state.parent.mkdir(exist_ok=True)
+                  state.write_text(json.dumps(history,indent=2)+'\n')
+                  subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+                  subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+                  subprocess.run(['git','add',str(state)],check=True)
+                  subprocess.run(['git','commit','-m','Instagram '+status+' '+slot],check=True)
+                  for attempt in range(6):
+                      subprocess.run(['git','pull','--rebase'],check=True)
+                      if subprocess.run(['git','push']).returncode==0: break
+                      time.sleep(2+attempt*3)
+                  else: raise RuntimeError('State push failed after retry; inspect before republishing')
+              def wait_ready(container):
+                  for i in range(30):
+                      status=call('GET',container,params={'fields':'status_code'}).get('status_code')
+                      if status=='FINISHED': return
+                      if status in ('ERROR','EXPIRED'): raise RuntimeError('Media container '+status)
+                      time.sleep(10)
+                  raise RuntimeError('Media processing timed out')
+              def hosted_container():
+                  # Only the intended public Reel is staged on an isolated temporary Git ref.
+                  import hashlib
+                  branch='reel-transfer-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+'-'+suffix
+                  ref='refs/heads/'+branch
+                  subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
+                  subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+                  blob=subprocess.check_output(['git','hash-object','-w',str(graphic)],text=True).strip()
+                  tree=subprocess.check_output(['git','mktree'],input='100644 blob '+blob+'\treel.mp4\n',text=True).strip()
+                  commit=subprocess.check_output(['git','commit-tree',tree,'-m','Temporary public Reel transfer'],text=True).strip()
+                  subprocess.run(['git','push','origin',commit+':'+ref],check=True)
                   try:
-                      e=r.json().get('error',{})
-                      print('Meta HTTP',r.status_code,'code',e.get('code'),'subcode',e.get('error_subcode'))
-                  except Exception: print('Meta HTTP',r.status_code)
-                  raise SystemExit(1)
-              return r.json()
-          def save(status,media_id='',permalink=''):
-              history[slot]={'campaign_revision':('winter-office-2026-12-13' if slug=='winter-office-outfits-for-women-india' else ''),'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
-              state.parent.mkdir(exist_ok=True)
-              state.write_text(json.dumps(history,indent=2)+'\n')
-              subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
-              subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
-              subprocess.run(['git','add',str(state)],check=True)
-              subprocess.run(['git','commit','-m','Instagram '+status+' '+slot],check=True)
-              for attempt in range(6):
-                  subprocess.run(['git','pull','--rebase'],check=True)
-                  if subprocess.run(['git','push']).returncode==0: break
-                  time.sleep(2+attempt*3)
-              else: raise RuntimeError('State push failed after retry; inspect before republishing')
-          upload=call('POST',account+'/media',data={'media_type':'REELS','upload_type':'resumable','caption':caption,'share_to_feed':'true'})
-          container=upload['id']
-          upload_url=upload['uri']
-          from urllib.parse import urlparse
-          target=urlparse(upload_url)
-          if target.scheme!='https' or target.netloc!='rupload.facebook.com' or not target.path.startswith('/ig-api-upload/'):
-              raise SystemExit('Unexpected Instagram upload destination')
-          with graphic.open('rb') as stream:
-              transfer=requests.post(upload_url,headers={'Authorization':'OAuth '+os.environ['INSTAGRAM_ACCESS_TOKEN'],'offset':'0','file_size':str(graphic.stat().st_size),'Content-Type':'application/octet-stream'},data=stream,timeout=120,allow_redirects=False)
-          try:
-              payload=transfer.json()
-          except ValueError:
-              payload={}
-          if not transfer.ok or not payload.get('success'):
-              err=payload.get('error',payload)
-              if not isinstance(err,dict): err={}
-              # Only log whitelisted diagnostic fields, never response headers or credentials.
-              print('Instagram upload diagnostic HTTP',transfer.status_code,'code',err.get('code'),'subcode',err.get('error_subcode'))
-              for key in ('message','error_user_msg','debug_info'):
-                  value=err.get(key)
-                  if isinstance(value,str):
-                      value=value.replace(os.environ['INSTAGRAM_ACCESS_TOKEN'],'[redacted]').replace(account,'[account]')
-                      value=re.sub(r'https?://\S+','[url]',value)
-                      value=re.sub(r'[A-Za-z0-9_\-]{32,}','[redacted]',value)
-                      print(key,repr(value[:400]))
-              raise SystemExit('Instagram Reel transfer rejected')
-          print('Instagram Reel video uploaded')
-          for i in range(30):
-              status=call('GET',container,params={'fields':'status_code'}).get('status_code')
-              if status=='FINISHED': break
-              if status in ('ERROR','EXPIRED'): raise SystemExit('Media container '+status)
-              time.sleep(10)
-          else: raise SystemExit('Media processing timed out')
-          save('attempted',container)
-          media=call('POST',account+'/media_publish',data={'creation_id':container})['id']
-          print('Instagram publication ID:',media)
-          save('published',media)
-          try:
-              response=requests.get(base+media,headers=headers,params={'fields':'permalink'},timeout=15)
-              if response.ok and response.json().get('permalink'):
-                  save('published',media,response.json()['permalink'])
-          except Exception:
-              print('Permalink retrieval unavailable; publication ID recorded')
-          print('Instagram publication successful (Reel)')
+                      video_url='https://raw.githubusercontent.com/'+os.environ['GITHUB_REPOSITORY']+'/'+branch+'/reel.mp4'
+                      for _ in range(12):
+                          response=requests.get(video_url,timeout=30)
+                          if response.ok and hashlib.sha256(response.content).digest()==hashlib.sha256(graphic.read_bytes()).digest(): break
+                          time.sleep(5)
+                      else: raise RuntimeError('Hosted Reel could not be verified')
+                      hosted=call('POST',account+'/media',data={'media_type':'REELS','video_url':video_url,'caption':caption,'share_to_feed':'true'})['id']
+                      wait_ready(hosted)
+                      return hosted
+                  finally:
+                      if subprocess.run(['git','push','origin',':'+ref]).returncode:
+                          print('Warning: temporary Reel ref cleanup failed:',branch)
+              try:
+                  upload=call('POST',account+'/media',data={'media_type':'REELS','upload_type':'resumable','caption':caption,'share_to_feed':'true'})
+                  container=upload['id']
+                  upload_url=upload['uri']
+                  from urllib.parse import urlparse
+                  target=urlparse(upload_url)
+                  if target.scheme!='https' or target.netloc!='rupload.facebook.com' or not target.path.startswith('/ig-api-upload/'):
+                      raise SystemExit('Unexpected Instagram upload destination')
+                  with graphic.open('rb') as stream:
+                      transfer=requests.post(upload_url,headers={'Authorization':'OAuth '+os.environ['INSTAGRAM_ACCESS_TOKEN'],'offset':'0','file_size':str(graphic.stat().st_size),'Content-Type':'application/octet-stream'},data=stream,timeout=120,allow_redirects=False)
+                  try:
+                      payload=transfer.json()
+                  except ValueError:
+                      payload={}
+                  if not transfer.ok or not payload.get('success'):
+                      err=payload.get('error',payload)
+                      if not isinstance(err,dict): err={}
+                      # Only log whitelisted diagnostic fields, never response headers or credentials.
+                      print('Instagram upload diagnostic HTTP',transfer.status_code,'code',err.get('code'),'subcode',err.get('error_subcode'))
+                      for key in ('message','error_user_msg','debug_info'):
+                          value=err.get(key)
+                          if isinstance(value,str):
+                              value=value.replace(os.environ['INSTAGRAM_ACCESS_TOKEN'],'[redacted]').replace(account,'[account]')
+                              value=re.sub(r'https?://\S+','[url]',value)
+                              value=re.sub(r'[A-Za-z0-9_\-]{32,}','[redacted]',value)
+                              print(key,repr(value[:400]))
+                      raise RuntimeError('Instagram Reel transfer rejected')
+                  print('Instagram Reel video uploaded')
+                  wait_ready(container)
+              except (RuntimeError, requests.RequestException) as exc:
+                  print('Direct pre-publication upload failed; trying hosted transfer:',type(exc).__name__)
+                  container=hosted_container()
+              save('attempted',container)
+              media=call('POST',account+'/media_publish',data={'creation_id':container})['id']
+              print('Instagram publication ID:',media)
+              save('published',media)
+              try:
+                  response=requests.get(base+media,headers=headers,params={'fields':'permalink'},timeout=15)
+                  if response.ok and response.json().get('permalink'):
+                      save('published',media,response.json()['permalink'])
+              except Exception:
+                  print('Permalink retrieval unavailable; publication ID recorded')
+              print('Instagram publication successful (Reel)')
+          
+          failures=[]
+          for suffix in due:
+              try:
+                  publish(suffix)
+              except (Exception,SystemExit) as exc:
+                  print('Slot failed:',day,suffix,type(exc).__name__,flush=True)
+                  failures.append(suffix)
+          if failures: raise SystemExit('Unrecovered Instagram slots: '+','.join(failures))
           PY
-
-# 2026-12-18 AM recovery after pre-upload holiday renderer fix.

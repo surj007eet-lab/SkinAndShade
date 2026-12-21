@@ -51,7 +51,9 @@ DETAIL = {
     'choosing-fabrics-for-indian-summers': ('Read the fibre label', 'Check thickness and lining', 'Compare summer fabrics', 'Cotton, linen & blends'),
 }
 def render_reel(title, path, platform, slot, slug=None):
-    ids,label,headline,_=topic(title)
+    # The face moisturizer guide is winter skincare, not winter clothing.
+    photo_topic = 'dry skin face moisturizers' if slug == 'best-face-moisturizers-for-dry-skin-winter-india' else title
+    ids,label,headline,_=topic(photo_topic)
     seed=int(hashlib.sha256((title+platform+slot).encode()).hexdigest()[:8],16)
     ids=ids[seed%len(ids):]+ids[:seed%len(ids)]
     photos=[]

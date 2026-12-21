@@ -1,6 +1,12 @@
 name: AutoPilot LinkedIn
 on:
   workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Due slot to recover (all, am, pm)'
+        default: 'all'
+        type: choice
+        options: [all, am, pm]
   push:
     branches: [main]
     paths: ['.github/workflows/autopilot-linkedin.yml']
@@ -18,7 +24,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,27 +38,22 @@ jobs:
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PUBLISH_EVENT: ${{ github.event_name }}
-          PUBLISH_CRON: ${{ github.event.schedule }}
-          RECOVERY_SLOT: 'pm'
-          RECOVERY_DATE: '2026-12-20'
+          RECOVERY_SLOT: ${{ inputs.slot || 'all' }}
         run: |
           python - <<'PY'
           import os, re, json, requests, datetime, pathlib, subprocess, time
           from zoneinfo import ZoneInfo
-          def main():
-              now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
-              day=now.date()
-              event=os.getenv('PUBLISH_EVENT')
-              cron=os.getenv('PUBLISH_CRON')
-              if event=='schedule':
-                  # Choose only a currently due slot using IST, not a possibly mismatched cron label.
-                  minute=now.hour*60+now.minute
-                  suffix='pm' if minute>=1093 else 'am' if minute>=587 else ''
-              else:
-                  suffix=os.getenv('RECOVERY_SLOT','')
-              if suffix not in ('am','pm') or (event!='schedule' and os.getenv('RECOVERY_DATE')!=str(day)):
-                  print('No explicit valid slot; skip')
-                  return
+          now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
+          day=now.date()
+          event=os.getenv('PUBLISH_EVENT')
+          if event not in ('schedule','workflow_dispatch'):
+              raise SystemExit(0)
+          minute=now.hour*60+now.minute
+          due=[s for s,m in [('am',587),('pm',1093)] if minute>=m]
+          requested=os.getenv('RECOVERY_SLOT','all')
+          if event=='workflow_dispatch' and requested in ('am','pm'):
+              due=[s for s in due if s==requested]
+          def main(suffix):
               slot=str(day)+'-'+suffix
               if now.hour*60+now.minute < (1093 if suffix=='pm' else 587):
                   print('Before intended publishing time; skip')
@@ -60,8 +61,11 @@ jobs:
               state=pathlib.Path('automation/linkedin-state.json')
               history=json.loads(state.read_text()) if state.exists() else {}
               if slot in history or str(day) in history:
-                  print('Already attempted today; skip to prevent duplicate')
-                  return
+                  record=history.get(slot,history.get(str(day),{}))
+                  if record.get('status')=='published' and record.get('post_id'):
+                      print('Already published:',slot,record.get('post_id'))
+                      return
+                  raise RuntimeError('Unresolved prior attempt for '+slot+'; verify before retrying')
               source=pathlib.Path('src/data/guides.ts').read_text()
               from automation.linkedin_creative import COPY, caption_for, render_linkedin, seasonal_priority
               sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
@@ -75,7 +79,9 @@ jobs:
               used=[v.get('slug') for v in history.values()]
               office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
               candidates=sorted(entries,key=lambda x:(-1 if slot=='2026-12-21-pm' and x[0]=='winter-office-outfits-for-women-india' and not any(v.get('slug')==x[0] and k.startswith(str(day)) for k,v in history.items()) else seasonal_priority(x[0], day, used), 0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1 if x[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if x[0]=='best-face-moisturizers-for-dry-skin-winter-india' and x[0] not in used else 3,used.count(x[0]),x[0]))
+              today={v.get('slug') for k,v in history.items() if k.startswith(str(day))}
               for slug,title in candidates:
+                  if slug in today: continue
                   url='https://skinandshade.shop/guides/'+slug
                   r=requests.get(url,timeout=20)
                   if r.status_code==200 and slug in r.text and not re.search(r'<title>[^<]*(?:404|not found)',r.text,re.I): break
@@ -117,11 +123,11 @@ jobs:
               print('LinkedIn publication ID:',post_id)
               save('published',post_id)
               print('LinkedIn post published successfully')
-          try: main()
-          except RuntimeError as e:
-              print(str(e))
-              raise SystemExit(1)
-          except Exception as e:
-              print('Workflow failed: '+type(e).__name__)
-              raise SystemExit(1)
+          failures=[]
+          for suffix in due:
+              try: main(suffix)
+              except Exception as e:
+                  print('Slot failed:',suffix,type(e).__name__,flush=True)
+                  failures.append(suffix)
+          if failures: raise SystemExit('Unrecovered LinkedIn slots: '+','.join(failures))
           PY

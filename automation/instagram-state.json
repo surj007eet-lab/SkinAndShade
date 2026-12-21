@@ -282,8 +282,8 @@
   },
   "2026-12-21-pm": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17959730544345191",
+    "status": "published",
+    "media_id": "18116142407220197",
     "article": "https://skinandshade.shop/guides/dry-skin-simple-moisturising-routine",
     "image": "https://www.pexels.com/photo/7691110/",
     "photo_sources": [
@@ -296,6 +296,6 @@
     "voiceover": false,
     "title": "Worried About Dry Skin? Start With a Simple Routine",
     "permalink": "",
-    "recorded_at": "2026-12-21T22:21:21.918735+05:30"
+    "recorded_at": "2026-12-21T22:21:33.515973+05:30"
   }
 }

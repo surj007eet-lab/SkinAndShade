@@ -300,8 +300,8 @@
   },
   "2026-12-21-am": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17959730613345191",
+    "status": "published",
+    "media_id": "17919932310566365",
     "article": "https://skinandshade.shop/guides/frizzy-hair-after-washing",
     "image": "https://www.pexels.com/photo/8468166/",
     "photo_sources": [
@@ -314,6 +314,6 @@
     "voiceover": false,
     "title": "Hair Gets Frizzy After Washing? Try These Small Changes",
     "permalink": "",
-    "recorded_at": "2026-12-21T22:23:11.791980+05:30"
+    "recorded_at": "2026-12-21T22:23:23.272501+05:30"
   }
 }

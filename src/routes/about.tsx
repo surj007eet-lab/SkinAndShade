@@ -4,10 +4,10 @@ export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "About SkinAndShade | Shopping Guide for Women in India" },
-      { name: "description", content: "Learn what SkinAndShade is, how we put product information together and how to contact us." },
-      { property: "og:title", content: "About SkinAndShade" },
-      { property: "og:description", content: "Learn what SkinAndShade is, how we put product information together and how to contact us." },
+      { title: "About SkinAndShade | Winter Wear & Skincare in India" },
+      { name: "description", content: "Explore SkinAndShade’s winter wear collection and skincare products for women in India. Compare jackets, thermals, moisturizers and other essentials before shopping on Amazon." },
+      { property: "og:title", content: "About SkinAndShade | Winter Wear & Skincare in India" },
+      { property: "og:description", content: "Explore SkinAndShade’s winter wear collection and skincare products for women in India. Compare jackets, thermals, moisturizers and other essentials before shopping on Amazon." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skinandshade.shop/about" },
       { name: "twitter:card", content: "summary" },
@@ -27,7 +27,7 @@ function AboutPage() {
 
       <div className="mt-8 space-y-6 leading-relaxed text-muted-foreground">
         <p>
-          SkinAndShade is a shopping guide for women in India. We put product information and buying guides together to make it easier to compare a few options before visiting a retailer. The site covers fashion and beauty, from winter layers, office wear and occasion outfits to skincare, hair care and personal care.
+          SkinAndShade helps women in India compare fashion and beauty products before shopping on Amazon. Explore our <Link to="/fashion/$category" params={{ category: "winter" }} className="font-semibold text-primary underline underline-offset-4">winter wear collection</Link> for jackets, coats, sweaters and thermals, or browse <Link to="/skincare" className="font-semibold text-primary underline underline-offset-4">skincare products</Link> for moisturizers, cleansers, sunscreen and face serums. We also cover office wear, occasion outfits, hair care and personal care.
         </p>
         <p>
           Our guides compare the details that are easy to miss when browsing: how a garment layers, what is included in a set, and which size, fabric or label details to check. We draw on product listings and the sources linked in our guides.

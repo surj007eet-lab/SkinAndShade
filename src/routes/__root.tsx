@@ -84,6 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SkinAndShade" },
       { property: "og:site_name", content: "SkinAndShade" },
+      { name: "p:domain_verify", content: "7f6125279bc4b4a067a5e313d1a93f94" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

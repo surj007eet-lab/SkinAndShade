@@ -318,8 +318,8 @@
   },
   "2026-12-22-am": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17959856943345191",
+    "status": "published",
+    "media_id": "18108185006042072",
     "article": "https://skinandshade.shop/guides/oily-skin-simple-routine",
     "image": "https://www.pexels.com/photo/8015466/",
     "photo_sources": [
@@ -332,6 +332,6 @@
     "voiceover": false,
     "title": "Face Feels Oily by Afternoon? Keep Your Routine Simple",
     "permalink": "",
-    "recorded_at": "2026-12-22T13:58:26.313212+05:30"
+    "recorded_at": "2026-12-22T13:58:34.980618+05:30"
   }
 }

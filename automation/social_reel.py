@@ -24,6 +24,7 @@ TIPS = {
 }
 # Article-specific details and value frames; only claims supported by the guides.
 DETAIL = {
+    'winter-travel-accessories-for-women-india': ('Evolon Deals hat, neck warmer & gloves', 'Dhiranjan muffler and Supersox socks', 'Compare 5 winter travel picks', 'RR DESIGN earmuffs or SWI LABEL shawl?'),
     'fleece-lined-winter-leggings-stockings-for-women-india': ('Opaque fleece or sheer-look?', 'Check lining and toe coverage', 'Compare 5 winter picks', 'Check fit and shade before ordering'),
     'christmas-new-year-party-outfits-for-women-india': ('Lunch or rooftop? Dress for the venue', 'Check fit, lining and delivery', 'Compare 5 party outfit ideas', 'SERA, Leriya or Vaararo jumpsuit?'),
     'best-face-moisturizers-for-dry-skin-winter-india': ('Cream or gel? Compare textures', 'Check ingredients and pack size', '6 face moisturizers to compare', 'Cetaphil, CeraVe, Dot & Key & more'),

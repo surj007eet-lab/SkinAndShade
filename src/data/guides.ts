@@ -9,6 +9,139 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "winter-travel-accessories-for-women-india",
+  "title": "Winter Travel Accessories for Women in India: 5 Practical Picks for Manali, Shimla & City Trips",
+  "excerpt": "Packing for a December or January trip? Compare a winter hat and gloves set, knitted muffler, cushioned socks, earmuffs and a versatile shawl. Choose accessories for your destination, not just the photos.",
+  "kind": "fashion",
+  "updated": "2026-12-22",
+  "readTime": "6 min read",
+  "productAsins": [],
+  "shopperPrompt": "Start with what your winter wardrobe is missing: ear and neck coverage for cold winds, socks that fit your shoes, or a compact layer for dinner. Compare the five options before buying a whole new travel wardrobe.",
+  "related": [
+    "best-thermal-wear-for-women-india",
+    "fleece-lined-winter-leggings-stockings-for-women-india",
+    "best-winter-jackets-for-women-india",
+    "winter-layering-without-bulk"
+  ],
+  "sources": [
+    {
+      "title": "The New Indian Express: Cold Comfort — winter layering and accessories",
+      "url": "https://www.newindianexpress.com/amp/story/magazine/2026/Nov/29/cold-comfort"
+    },
+    {
+      "title": "Newcastle Knitwears: Hill-station winter packing list",
+      "url": "https://www.newcastle.co.in/blogs/fashion/hill-station-winter-packing-list"
+    },
+    {
+      "title": "Noir & Lin: What to wear in Manali and Shimla in winter",
+      "url": "https://noirandlin.com/blogs/journal/what-to-wear-hill-station-winter-trip"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "A mountain holiday can look fabulous in photos, but an outfit that feels comfortable outdoors is much more useful. For a December or January trip from India, think about your itinerary: a morning train journey, sightseeing in Manali or Shimla, long walks in exposed areas, or an evening dinner. Start with the clothing you already own, then fill the gaps with small accessories that are easy to carry. Recent winter fashion coverage highlights knitted textures and accessories, while Indian travel packing guides emphasise hats, gloves, scarves and socks."
+    },
+    {
+      "heading": "What winter accessories should women pack for a hill-station trip?",
+      "body": "For a short trip, pack one warm hat or beanie that covers your ears, a neck warmer or scarf, a pair of well-fitting gloves and at least one spare pair of warm socks. Add a removable shawl if you will dress up for dinner. Choose according to the actual forecast and activities. Thin city gloves or fashion earmuffs are not substitutes for suitable insulated, water-resistant equipment when handling snow. Confirm delivery before departure."
+    },
+    {
+      "heading": "1. Evolon Deals hat, neck warmer and touchscreen gloves set",
+      "body": "A coordinated three-piece winter accessory set is a useful starting point if you own a jacket but lack head, hand and neck coverage. Wear the neck warmer tucked inside your coat collar; keep the hat and gloves within easy reach on the journey. Compare glove measurements, cuff length and the exact three pieces included. Touchscreen performance can vary, and the set should not be assumed waterproof or suitable for prolonged freezing conditions."
+    },
+    {
+      "heading": "2. Dhiranjan multicolour knitted winter muffler",
+      "body": "A knitted muffler offers adjustable styling and can break up an all-neutral winter outfit. Try looping it over your coat, or tuck both ends into the front of a jacket to keep them out of the way. Check the fibre content, length, width and feel against sensitive skin. An open knit can let wind through; look for a denser weave if your main concern is exposed sightseeing."
+    },
+    {
+      "heading": "3. Supersox thermal-control cushioned socks",
+      "body": "Socks are an easy detail to forget when planning outfits. A cushioned sock can make closed footwear feel more comfortable, provided the shoe still has enough room. Check the specific fabric composition, pack count, sizing and length rather than assuming these are wool or snow-rated. Take a dry spare in your day bag, especially if the trip includes wet streets or long walks."
+    },
+    {
+      "heading": "4. RR DESIGN women's plush ear muffs",
+      "body": "If a knit hat feels uncomfortable or flattens your hairstyle, plush earmuffs are an alternative for ear coverage on mild-to-cool walks. Compare the band fit and coverage around both ears. They leave the top of your head exposed, so choose a full hat and suitable layers when the forecast calls for more coverage."
+    },
+    {
+      "heading": "5. SWI LABEL embroidered shawl",
+      "body": "An embroidered shawl can work for a café outing, festive dinner or a family event without needing another dressy coat. Pick a colour you can combine with several outfits. Check the fibre, dimensions and washing instructions; a decorative shawl may not provide the same insulation as a thick wool layer. Keep your functional outer jacket for exposed evenings."
+    },
+    {
+      "heading": "What to pack for Manali and Shimla versus a city winter",
+      "body": "For a chilly Delhi commute or urban weekend, a compact scarf, gloves and comfortable socks may be enough alongside your usual layers. For hill-station travel, add head coverage, extra dry socks and a full thermal set, a mid-layer and a suitable outer jacket. For wet or snowy activities, choose footwear with grip and gloves and outerwear designed for those conditions. Do not rely on appearance alone to judge warmth."
+    },
+    {
+      "heading": "How to match winter accessories to your outfits",
+      "body": "For city travel, coordinate a neutral coat with a patterned muffler and simple gloves. For casual sightseeing, a hat and neck warmer set keeps the outfit coordinated and is easy to remove indoors. For an evening ethnic outfit, choose a shawl that complements your kurta or saree while keeping a warm outer layer nearby. Avoid overpacking accessories that serve the same purpose."
+    },
+    {
+      "heading": "Before ordering: fabric, fit and travel checklist",
+      "body": "Check actual measurements, fibre composition, lining, footwear room, the selected variant and what comes in the pack. Read recent buyer feedback for recurring fit, itchiness, stitching and touch-screen complaints, then confirm the delivery estimate and return policy. Buy only the missing items; if you already own a warm scarf, you may need socks or gloves rather than another scarf."
+    },
+    {
+      "heading": "Our recommendation",
+      "body": "If you lack several accessories, compare the Evolon Deals coordinated set first; if you own a warm hat and scarf, consider the Supersox socks or the Dhiranjan muffler instead. RR DESIGN earmuffs suit a different styling preference, while the SWI LABEL shawl can be reused over occasion wear. Each option addresses a different practical need; check the selected listing and suitability before buying. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Evolon Deals Winter Hat, Neck Warmer & Touchscreen Gloves Set",
+      "benefit": "A coordinated three-piece option for head, neck and hand coverage.",
+      "check": "Confirm the exact three items, size, selected colour and delivery estimate.",
+      "url": "https://www.amazon.in/dp/B0HM43JG5P?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/71aqYTjI2kL._SX679_.jpg",
+      "bestFor": "Travel: filling three wardrobe gaps together",
+      "topPick": true,
+      "fabric": "Knitted hat and neck warmer; confirm the material and glove lining on the current listing.",
+      "fit": "Compare head size and hand measurements; fingers should move freely.",
+      "drawback": "Touchscreen function and insulation may vary; do not assume it is waterproof."
+    },
+    {
+      "name": "Dhiranjan Multicolour Knitted Winter Muffler",
+      "benefit": "A patterned neck layer that can refresh several neutral outfits.",
+      "check": "Check dimensions, fibre composition and care instructions.",
+      "url": "https://www.amazon.in/dp/B0HMLKH621?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/51GeOf7gN-L.jpg",
+      "bestFor": "Office commute and everyday city trips",
+      "fabric": "Knitted construction; the exact fibre blend needs checking.",
+      "fit": "Check whether the length allows a comfortable loop or tuck.",
+      "drawback": "A loose knit may let more air through than a dense one."
+    },
+    {
+      "name": "Supersox Thermal-Control Cushioned Socks",
+      "benefit": "A practical option for closed shoes on travel days and winter walks.",
+      "check": "Confirm the sock length, shoe-size range, material and pack quantity.",
+      "url": "https://www.amazon.in/dp/B0CR9XFHZ4?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/91BGjOT9h0L._SX679_.jpg",
+      "bestFor": "Budget strategy: replace the missing layer first",
+      "fabric": "Marketed as thermal-control cushioned socks; confirm fibre blend rather than assuming wool.",
+      "fit": "Allow room in your shoes; avoid excessively tight layering.",
+      "drawback": "Extra cushioning can make snug footwear feel tighter."
+    },
+    {
+      "name": "RR DESIGN Women's Plush Ear Muffs",
+      "benefit": "Ear coverage for casual walks when you prefer not to wear a hat.",
+      "check": "Compare band size, material and adjustability.",
+      "url": "https://www.amazon.in/dp/B0DH8K9ZM3?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81pMlHTcyUL._SX679_.jpg",
+      "bestFor": "City walks and outfit photos",
+      "fabric": "Plush style; check the lining and fibre composition.",
+      "fit": "Check ear coverage on both sides and band pressure.",
+      "drawback": "The crown of your head remains uncovered."
+    },
+    {
+      "name": "SWI LABEL Embroidered Shawl",
+      "benefit": "A removable dressier layer for a dinner or winter family gathering.",
+      "check": "Confirm fibre, length, width and care instructions.",
+      "url": "https://www.amazon.in/dp/B083BWSPHP?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Dinner and occasion wear",
+      "fabric": "Embroidered shawl; do not assume wool or pashmina without checking.",
+      "fit": "Compare dimensions with how you want to drape it.",
+      "drawback": "A decorative shawl may not offer enough insulation outdoors."
+    }
+  ]
+},
+{
   "slug": "best-face-moisturizers-for-dry-skin-winter-india",
   "title": "6 Best Face Moisturizers for Dry Skin in Winter in India (2026): Buying Guide",
   "excerpt": "Compare six winter face moisturizers in India, from rich creams and ceramide moisturizers to lighter gels. Find a suitable texture, ingredients and pack size for your dry-skin routine.",

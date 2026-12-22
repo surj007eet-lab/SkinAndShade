@@ -35,7 +35,7 @@ jobs:
       - name: Publish Instagram Reel
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
-          RECOVERY_PUSH: ${{ github.event.head_commit.message == 'Recover December 21 Instagram Reels and repair daily slot recovery' }}
+          RECOVERY_PUSH: ${{ github.event.head_commit.message == 'Recover December 22 instagram AM slot only' }}
           RECOVERY_SLOT: ${{ inputs.slot || 'all' }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
@@ -47,11 +47,13 @@ jobs:
           day=str(now.date())
           event=os.getenv('PUBLISH_EVENT')
           minute=now.hour*60+now.minute
-          if event=='push' and (day!='2026-12-21' or os.getenv('RECOVERY_PUSH')!='true'):
+          if event=='push' and (day!='2026-12-22' or os.getenv('RECOVERY_PUSH')!='true'):
               raise SystemExit(0)
           if event not in ('schedule','workflow_dispatch','push'):
               raise SystemExit(0)
           due=[s for s,m in [('am',660),('pm',1200)] if minute>=m]
+          if event=='push':
+              due=[s for s in due if s=='am']
           requested=os.getenv('RECOVERY_SLOT','all')
           if event=='workflow_dispatch' and requested in ('am','pm'):
               due=[s for s in due if s==requested]

@@ -23,7 +23,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Check saved Page connection without publishing
-        if: github.event_name == 'push' && github.event.head_commit.message != 'Recover only missed Facebook 2026-12-21 PM Reel'
+        if: github.event_name == 'push' && github.event.head_commit.message != 'Recover only missed Facebook 2026-12-23 PM Reel'
         env:
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
@@ -44,12 +44,12 @@ jobs:
               raise SystemExit('Facebook token belongs to a different Page')
           print('Saved Facebook token authenticated the intended Page; no post requested.')
           PY
-      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-21 PM Reel'
+      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-23 PM Reel'
         run: pip install requests Pillow
-      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-21 PM Reel'
+      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-23 PM Reel'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Verify Page and publish daily Reel
-        if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-21 PM Reel'
+        if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-23 PM Reel'
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
@@ -61,7 +61,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
-          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-21':
+          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-23':
               print('Recovery date expired; skip')
               raise SystemExit(0)
           state=pathlib.Path('automation/facebook-state.json')

@@ -354,8 +354,8 @@
   },
   "2026-12-23-am": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17960013864345191",
+    "status": "published",
+    "media_id": "17936450415164263",
     "article": "https://skinandshade.shop/guides/simple-skincare-routine-under-1000",
     "image": "https://www.pexels.com/photo/6167446/",
     "photo_sources": [
@@ -368,6 +368,6 @@
     "voiceover": false,
     "title": "Planning a simple skincare routine under \u20b91,000",
     "permalink": "",
-    "recorded_at": "2026-12-23T14:11:26.769345+05:30"
+    "recorded_at": "2026-12-23T14:11:38.575789+05:30"
   }
 }

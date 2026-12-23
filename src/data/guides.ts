@@ -9,6 +9,124 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "winter-cardigans-sweaters-for-women-india",
+  "title": "Winter Cardigans & Sweaters for Women in India: 4 Practical Picks (2026)",
+  "excerpt": "Compare four women's winter knitwear picks for chilly offices, kurtas, weekends and travel. Learn how to choose a cardigan or pullover by fabric, fit, warmth and layering.",
+  "kind": "fashion",
+  "updated": "2026-12-23",
+  "readTime": "6 min read",
+  "productAsins": [],
+  "shopperPrompt": "Already have a winter jacket? Start with one versatile knit that works with clothes you own. Our top office pick is the Pivl button-front cardigan; compare the other three options for your wardrobe and weather before ordering.",
+  "related": [
+    "winter-office-outfits-for-women-india",
+    "affordable-winter-outfits-for-women-in-india",
+    "best-thermal-wear-for-women-india",
+    "winter-layering-without-bulk"
+  ],
+  "sources": [
+    {
+      "title": "The New Indian Express: Knit Wit, December 2026",
+      "url": "https://www.newindianexpress.com/amp/story/cities/delhi/2026/Dec/01/knit-wit"
+    },
+    {
+      "title": "Apparel Resources: Cable knits return for A/W 2026",
+      "url": "https://in.apparelresources.com/fashion-news/trends/w-2026-cable-knits-return-contemporary-makeover/"
+    },
+    {
+      "title": "Blue Cheese: Amazon India fashion search trends, week to 12 December 2026",
+      "url": "https://bluecheese.in/insights/what-india-searched/fashion-and-accessories/week-to-12-dec-2026/"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "Cold morning commutes and warmer indoor spaces make removable layers especially practical in Indian winters. Recent December fashion coverage from The New Indian Express highlights heritage knits and textured jumpers, while Apparel Resources discusses the return of cable knits. Blue Cheese's analysis of Amazon India searches placed women's sweaters and pullovers at 88th for the week ending 12 December, up from 896th the previous week. That is a category-level signal, not a bestseller ranking for these four products. The picks below come from our existing shopping catalogue."
+    },
+    {
+      "heading": "Cardigan or pullover: which should you choose?",
+      "body": "Choose a button-front cardigan if you frequently move between the cold outdoors and a warm office. A pullover is simpler for layering over a thin base and under a coat. A longline cardigan can work with kurtas, while a shorter knit can balance high-waisted trousers. For wind or very cold conditions, add a suitable outer layer; a fashionable knit is not necessarily wind-resistant."
+    },
+    {
+      "heading": "1. Pivl button-front cardigan for the office",
+      "body": "Pair it with a plain collared shirt, straight trousers and closed shoes. If you wear kurtas to work, try a cardigan with enough room through the shoulder and arm to avoid bunching. It is our first option to compare for everyday layering because it has a removable button-front design. The exact neckline and fabric should be checked on the listing. A fitted button front may pull if you wear a thick layer underneath."
+    },
+    {
+      "heading": "2. Ladywillington rainbow cardigan for smart-casual outfits",
+      "body": "A multicolour cardigan can make plain black trousers, a cream kurta or dark denim feel less repetitive. Keep the accessories simple and pick a colour from the knit for your inner layer. Check pocket dimensions and knit thickness. If your workplace has a conservative dress code, a neutral single-colour cardigan may be a more versatile choice."
+    },
+    {
+      "heading": "3. Acrylic cardigan for mild winter and budget-conscious layering",
+      "body": "A versatile cardigan can work across more outfits than several trend-led pieces. Acrylic knitwear varies in feel and warmth, so check yarn composition, knit density and washing instructions; don't assume the fibre label alone guarantees insulation. Wear it over a long-sleeve tee or shirt on mild days and add a coat outdoors when the weather calls for one. Friction from bags can contribute to pilling."
+    },
+    {
+      "heading": "4. Pullover sweater for everyday wear and travel",
+      "body": "Combine a pullover knit with straight jeans and closed shoes or with trousers for a casual office. Leave room for a thin inner layer on colder days. Check the exact shape, fibre and size before choosing: oversized styling may suit relaxed outfits, but a bulky knit can be difficult to fit under a coat. A pullover also takes more effort to remove indoors."
+    },
+    {
+      "heading": "How to style winter cardigans with kurtis",
+      "body": "Choose a cardigan length that works with your kurta hem rather than creating an awkward overlap. A plain knit with a printed kurta, or a patterned knit with an understated kurta, keeps the outfit balanced. Test whether the sleeves slide comfortably over each other, and consider a longer removable coat for colder commutes."
+    },
+    {
+      "heading": "Cable knit, Fair Isle and sweater vests: what to look for",
+      "body": "These are seasonal style directions, not claims about the individual products above. Cable stitches add texture, Fair Isle and Argyle introduce traditional patterns, and sleeveless sweater vests can layer over a shirt. Before buying, decide whether you need warmth or simply a different styling detail. Check the exact construction, coverage and materials rather than buying only because a design is trending."
+    },
+    {
+      "heading": "Before buying a winter sweater online",
+      "body": "Measure your bust, shoulders, sleeve and preferred length over your intended inner layer. Compare the garment size chart rather than relying only on S, M or L. Read current customer feedback for fit, itchiness, pilling and stitching, and check the selected variant, availability, delivery and return conditions. The drawbacks above are practical considerations, not verified review quotations. If you already own a similar knit, choose only the item that fills a genuine wardrobe gap."
+    },
+    {
+      "heading": "Which of the four picks should you compare first?",
+      "body": "For a removable office layer, start with the Pivl button-front cardigan. For a colourful weekend look, compare Ladywillington. If you want simple everyday layering, compare the acrylic cardigan or pullover according to how often you need to remove a layer. Use the product cards to check the current listing; stock and delivery have not been independently confirmed today. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Pivl Women's Full Sleeve Cardigan Sweater",
+      "benefit": "Button-front layer for a chilly desk, commute or a kurta-and-trouser outfit.",
+      "check": "Compare the current neckline, garment measurements, fibre content, delivery and returns.",
+      "bestFor": "Office and everyday layering",
+      "topPick": true,
+      "fabric": "Full-sleeve knit; confirm exact fibre blend and thickness on the listing.",
+      "fit": "Measure over the shirt or kurta you plan to wear; check buttons do not pull.",
+      "drawback": "A regular-fit button front may feel tight over thicker clothing.",
+      "url": "https://www.amazon.in/dp/B0HCYWZX7H?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/91PrOBdzQEL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Ladywillington Women's Rainbow Cardigan with Pockets",
+      "benefit": "A colourful piece that works over a neutral kurta, tee or plain trousers.",
+      "check": "Check the chosen colour, pocket size, length, material and return policy.",
+      "bestFor": "Smart-casual and weekend styling",
+      "fabric": "Knitted cardigan; verify the fibre and care instructions.",
+      "fit": "Check shoulder width and sleeve length with an underlayer.",
+      "drawback": "Multiple colours may not suit a strict office dress code.",
+      "url": "https://www.amazon.in/dp/B0HJJTZWDN?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/616p5bHWIcL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Acrylic Cardigan",
+      "benefit": "An easy removable layer for mild winter afternoons and indoor temperature changes.",
+      "check": "Compare fastening, size chart, thickness and washing directions.",
+      "bestFor": "Budget-conscious wardrobe planning: start with a versatile layer",
+      "fabric": "Listed as acrylic; check the actual blend and knit density.",
+      "fit": "Choose enough room for a shirt without making the cardigan loose at the shoulders.",
+      "drawback": "Acrylic knit warmth varies by thickness and may pill with abrasion.",
+      "url": "https://www.amazon.in/dp/B0H6BX87C9?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg"
+    },
+    {
+      "name": "Pullover Knitwear",
+      "benefit": "A simple sweater option for pairing with straight-leg trousers or jeans.",
+      "check": "Verify exact neckline, material, listing variant, fit and current delivery.",
+      "bestFor": "Everyday outfits and travel layering",
+      "fabric": "Knit pullover; compare current fibre composition and garment thickness.",
+      "fit": "Allow room for a thin base layer and check neck opening.",
+      "drawback": "A pullover is less convenient to remove indoors than a button-front cardigan.",
+      "url": "https://www.amazon.in/dp/B0HDDC3DCM?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81qRChMJdML._SX679_.jpg"
+    }
+  ]
+},
+{
   "slug": "winter-travel-accessories-for-women-india",
   "title": "Winter Travel Accessories for Women in India: 5 Practical Picks for Manali, Shimla & City Trips",
   "excerpt": "Packing for a December or January trip? Compare a winter hat and gloves set, knitted muffler, cushioned socks, earmuffs and a versatile shawl. Choose accessories for your destination, not just the photos.",
@@ -453,6 +571,7 @@ export const guides: Guide[] = [
   "readTime": "9 min read",
   "productAsins": [],
   "related": [
+    "winter-cardigans-sweaters-for-women-india",
     "winter-layering-without-bulk",
     "best-winter-jackets-for-women-india",
     "best-thermal-wear-for-women-india"
@@ -1085,6 +1204,7 @@ export const guides: Guide[] = [
   "readTime": "5 min read",
   "productAsins": [],
   "related": [
+    "winter-cardigans-sweaters-for-women-india",
     "winter-layering-without-bulk",
     "building-a-versatile-everyday-wardrobe"
   ],

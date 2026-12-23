@@ -8,6 +8,7 @@ from automation.social_creative import topic
 # Each entry is grounded in the corresponding published guide. No claimed testing,
 # current prices, discounts or guaranteed results. Unknown articles fail closed.
 COPY = {
+'winter-cardigans-sweaters-for-women-india': ("Cardigan or pullover this winter?", "Choose the knit you will actually wear.", "Compare four existing cardigan and sweater options for work, kurtas, travel and everyday outfits. Check fabric, fit and layering before ordering; choose the one that fills a gap in your wardrobe.", "Compare 4 winter knitwear picks", "WinterCardigan SweatersForWomen WinterFashion IndiaShopping"),
 'winter-travel-accessories-for-women-india': ("Winter trip coming up?", "Pack for the weather, not just the photos.", "Compare the Evolon Deals hat/gloves set, Dhiranjan knitted muffler, Supersox cushioned socks, RR DESIGN earmuffs and SWI LABEL shawl. Choose useful layers for your city or hill-station trip.", "Compare 5 winter travel accessories", "WinterTravel WinterAccessories WomenFashion IndiaTravel"),
 'christmas-new-year-party-outfits-for-women-india': ("Sequins or a jumpsuit?", "Dress for the party you’re actually going to.", "Compare five looks for Christmas lunch and New Year’s Eve, including SERA shimmer, a Vaararo jumpsuit and a Miss Chase daytime dress.", "See 5 holiday party outfits", "NewYearOutfit ChristmasStyle PartyWear"),
 'fleece-lined-winter-leggings-stockings-for-women-india': ("Sheer look or fleece lining?", "Check this before buying winter tights.", "Compare five options including LEBAMI, HSR, London Hills and Kaththai. Check the lining, fit and foot coverage before buying.", "Compare 5 winter leggings and stockings", "WinterFashion ThermalLeggings WomenFashion"),
@@ -41,6 +42,8 @@ DEC18_CAMPAIGNS = ("christmas-new-year-party-outfits-for-women-india", "elegant-
 
 def seasonal_priority(slug, day, used):
     # Prioritise this new seasonal guide once per platform, then resume rotation.
+    if '2026-12-23' <= str(day) <= '2027-01-15' and slug == 'winter-cardigans-sweaters-for-women-india' and slug not in used:
+        return -3
     if "2026-12-22" <= str(day) <= "2027-01-15" and slug == "winter-travel-accessories-for-women-india" and slug not in used:
         return -2
     if str(day) == "2026-12-18" and slug in DEC18_CAMPAIGNS and slug not in used:

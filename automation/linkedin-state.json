@@ -268,12 +268,12 @@
   "2026-12-23-am": {
     "campaign_revision": "",
     "slug": "sunscreen-101-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7541374363925889024",
     "title": "Sunscreen in India: SPF, PA ratings and reapplication",
     "photo_id": "26793146",
     "hook": "SPF 50 on the label? Check UVA protection too",
     "creative_version": "conversion-v2",
-    "recorded_at": "2026-12-23T10:59:18.433237+05:30"
+    "recorded_at": "2026-12-23T10:59:20.672227+05:30"
   }
 }

@@ -264,5 +264,16 @@
     "hook": "Winter trip coming up? Pack for the weather, not just the photos.",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-22T19:53:11.445471+05:30"
+  },
+  "2026-12-23-am": {
+    "campaign_revision": "",
+    "slug": "sunscreen-101-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Sunscreen in India: SPF, PA ratings and reapplication",
+    "photo_id": "26793146",
+    "hook": "SPF 50 on the label? Check UVA protection too",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-23T10:59:18.433237+05:30"
   }
 }

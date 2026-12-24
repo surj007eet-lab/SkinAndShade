@@ -96,13 +96,14 @@ jobs:
           import requests
           from automation.social_creative import topic
           from automation.social_reel import render_reel, CREATIVE_VERSION
-          from automation.linkedin_creative import COPY, seasonal_priority, campaign_revision
+          from automation.linkedin_creative import COPY, seasonal_priority, campaign_revision, eligible_for_campaign, copy_for
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
           used=[v.get('slug') for v in history.values()]
           office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
           choices=sorted(dict(entries).items(),key=lambda item:(seasonal_priority(item[0], day, used, [v.get('campaign_revision') for v in history.values()]), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in used else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in used else 3,used.count(item[0])))
           for slug,title in choices:
+              if not eligible_for_campaign(slug, day): continue
               if campaign_revision(slug, day).startswith('holiday-') and any(v.get('campaign_revision')==campaign_revision(slug, day) for v in history.values()): continue
               try: topic(title)
               except ValueError: continue
@@ -125,7 +126,7 @@ jobs:
                   if subprocess.run(['git','push']).returncode==0: break
                   time.sleep(2+attempt*3)
               else: raise SystemExit('State push failed; inspect before republishing')
-          hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',title,'Read the guide','ShoppingGuide'))
+          hook,subhook,value,cta,tags=copy_for(slug, slot, (title,'Check before buying.',title,'Read the guide','ShoppingGuide'))
           start=call(page+'/video_reels',{'upload_phase':'start'})
           video_id=str(start['video_id'])
           upload_url=start['upload_url']

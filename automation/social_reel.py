@@ -4,7 +4,7 @@ from io import BytesIO
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from automation.social_creative import topic
-from automation.linkedin_creative import COPY
+from automation.linkedin_creative import COPY, copy_for, holiday_detail
 
 CREATIVE_VERSION = 'six-scene-motion-v3'
 TIPS = {
@@ -70,12 +70,13 @@ def render_reel(title, path, platform, slot, slug=None):
         except (requests.RequestException,OSError,ValueError): continue
     if len(photos)<2: raise RuntimeError('Need two relevant editorial photos; no placeholder')
     if slug and slug in COPY:
-        hook,subhook,_,cta,_=COPY[slug]
+        hook,subhook,_,cta,_=copy_for(slug, slot)
     else:
         hook,subhook='Before you buy: '+title.split(':')[0], 'Check these 2 things first'
         cta='Explore the full guide'
-    first,second,value,compare=DETAIL[slug] if slug in DETAIL else (*TIPS[label],'Compare your options','See what to check before buying')
-    if slug=='best-winter-jackets-for-women-india':
+    festive_detail=holiday_detail(slug, slot)
+    first,second,value,compare=festive_detail or (DETAIL[slug] if slug in DETAIL else (*TIPS[label],'Compare your options','See what to check before buying'))
+    if slug=='best-winter-jackets-for-women-india' and not festive_detail:
         hook,subhook='Buying a winter jacket?', 'Check these 2 things first'
     scenes=[
         (hook,subhook,'',3.2),

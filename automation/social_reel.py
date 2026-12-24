@@ -26,7 +26,7 @@ TIPS = {
 DETAIL = {
     'winter-travel-accessories-for-women-india': ('Evolon Deals hat, neck warmer & gloves', 'Dhiranjan muffler and Supersox socks', 'Compare 5 winter travel picks', 'RR DESIGN earmuffs or SWI LABEL shawl?'),
     'fleece-lined-winter-leggings-stockings-for-women-india': ('Opaque fleece or sheer-look?', 'Check lining and toe coverage', 'Compare 5 winter picks', 'Check fit and shade before ordering'),
-    'christmas-new-year-party-outfits-for-women-india': ('Lunch or rooftop? Dress for the venue', 'Check fit, lining and delivery', 'Compare 5 party outfit ideas', 'SERA, Leriya or Vaararo jumpsuit?'),
+    'christmas-new-year-party-outfits-for-women-india': ('Style a dress you already own', 'Check layers, fit and delivery', 'Compare 5 festive party looks', 'SERA shimmer or Vaararo jumpsuit?'),
     'best-face-moisturizers-for-dry-skin-winter-india': ('Cream or gel? Compare textures', 'Check ingredients and pack size', '6 face moisturizers to compare', 'Cetaphil, CeraVe, Dot & Key & more'),
     'best-thermal-wear-for-women-india': ('Compare sleeve length', 'Top or complete set?', 'Compare 6 thermal options', 'Jockey, Lux, Bodycare & more'),
     'best-winter-jackets-for-women-india': ('Check lining & warmth', 'Leave room for layers', 'Compare 8 jacket ideas', 'Puffer, fleece, long coat & more'),
@@ -37,7 +37,7 @@ DETAIL = {
     'budget-serums-that-actually-work': ('Start with your skincare goal', 'Compare the actual formula', 'Compare serum options', 'Vitamin C or niacinamide?'),
     'dandruff-or-dry-scalp': ('Flakes can have different causes', 'Read the shampoo directions', 'Compare shampoo options', 'Check active ingredients & intended use'),
     'elegant-wedding-guest-outfits': ('Dress for the function', 'Check comfort & fit', 'Explore 7 wedding looks', 'Traditional & contemporary ideas'),
-    'affordable-beauty-gift-sets-for-women': ('Consider her everyday routine', 'Check pack sizes & ingredients', 'Explore 6 beauty gift ideas', 'Fragrance, bath & hair care'),
+    'affordable-beauty-gift-sets-for-women': ('Choose for her everyday routine', 'Check contents, scent and delivery', '6 festive beauty gift ideas', 'Bryan & Candy or Engage fragrance?'),
     'simple-skincare-routine-under-1000': ('Prioritise basic skincare', 'Keep sunscreen in your budget', 'Plan a ₹1,000 shopping target', 'Cleanser, moisturiser & sunscreen'),
     'frizzy-hair-after-washing': ('Avoid rough towel rubbing', 'Check conditioner directions', 'Explore gentler hair care', 'Drying, conditioning & serum'),
     'dry-skin-simple-moisturising-routine': ('Choose gentle cleansing', 'Moisturise slightly damp skin', 'Simplify your dry-skin routine', 'Compare moisturiser options'),

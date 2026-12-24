@@ -10,7 +10,7 @@ from automation.social_creative import topic
 COPY = {
 'winter-cardigans-sweaters-for-women-india': ("Cardigan or pullover this winter?", "Choose the knit you will actually wear.", "Compare four existing cardigan and sweater options for work, kurtas, travel and everyday outfits. Check fabric, fit and layering before ordering; choose the one that fills a gap in your wardrobe.", "Compare 4 winter knitwear picks", "WinterCardigan SweatersForWomen WinterFashion IndiaShopping"),
 'winter-travel-accessories-for-women-india': ("Winter trip coming up?", "Pack for the weather, not just the photos.", "Compare the Evolon Deals hat/gloves set, Dhiranjan knitted muffler, Supersox cushioned socks, RR DESIGN earmuffs and SWI LABEL shawl. Choose useful layers for your city or hill-station trip.", "Compare 5 winter travel accessories", "WinterTravel WinterAccessories WomenFashion IndiaTravel"),
-'christmas-new-year-party-outfits-for-women-india': ("Sequins or a jumpsuit?", "Dress for the party you’re actually going to.", "Compare five looks for Christmas lunch and New Year’s Eve, including SERA shimmer, a Vaararo jumpsuit and a Miss Chase daytime dress.", "See 5 holiday party outfits", "NewYearOutfit ChristmasStyle PartyWear"),
+'christmas-new-year-party-outfits-for-women-india': ("Party invite? Start with what you own.", "Daytime lunch or midnight countdown?", "Style a familiar dress or trousers first. Compare five options if you need something new, including SERA shimmer, a Vaararo jumpsuit and a Miss Chase daytime dress. Check fit, winter layers and delivery for your PIN code.", "See 5 festive party outfit ideas", "ChristmasStyle NewYearOutfit PartyWear WomenFashionIndia"),
 'fleece-lined-winter-leggings-stockings-for-women-india': ("Sheer look or fleece lining?", "Check this before buying winter tights.", "Compare five options including LEBAMI, HSR, London Hills and Kaththai. Check the lining, fit and foot coverage before buying.", "Compare 5 winter leggings and stockings", "WinterFashion ThermalLeggings WomenFashion"),
 'best-face-moisturizers-for-dry-skin-winter-india': ('Dry skin again after washing?', 'Cream or gel? Compare 6 moisturizers first.', 'Compare Cetaphil, Dot & Key, CeraVe, NIVEA, Bioderma and Minimalist for winter skincare. Choose a texture that suits your skin and check ingredients and pack size before buying.', 'See the 6 face moisturizer comparisons', 'WinterSkincare DrySkin FaceMoisturizer SkincareIndia'),
 'best-thermal-wear-for-women-india': ('Cold commute? Warm office?', 'Start with the right thermal layer.', 'Compare six thermal options from Bodycare, Boldfit, Jockey, Lux Cottswool, Symbol and Celary. Choose sleeve length and coverage for your daily routine.', 'Compare 6 thermal options', 'ThermalWear WinterFashion IndiaShopping'),
@@ -33,14 +33,32 @@ COPY = {
 'budget-serums-that-actually-work': ('Vitamin C or niacinamide?', 'Compare before spending on serum', 'Choose an ingredient for your actual goal rather than assuming an expensive serum works better. Compare the listings and their limitations.', 'Read the serum comparison', 'FaceSerum BudgetSkincare'),
 'elegant-wedding-guest-outfits': ("Outdoor sangeet in December?", "Choose the layer before the outfit.", "Compare a velvet sharara, an embroidered Anarkali and a shawl you can wear again. Seven options for daytime pheras, evening receptions and everything in between.", "See 7 winter wedding looks", "WinterWedding WeddingGuest IndianFashion"),
 'affordable-winter-outfits-for-women-in-india': ('Tired of repeating winter outfits?', '8 ideas for your everyday wardrobe', 'Cardigans, sweaters, jackets and knitted co-ords can create different looks for work and weekends. Compare options for your local winter.', 'See 8 winter outfit ideas', 'WinterFashion WomenFashion'),
-'affordable-beauty-gift-sets-for-women': ('Buying a beauty gift?', '6 ideas beyond pretty packaging', 'Consider what she already enjoys using. Compare fragrance sets, bath hampers, facial care kits and hair care duos.', 'Explore 6 gift ideas', 'BeautyGifts ShoppingIndia'),
+'affordable-beauty-gift-sets-for-women': ("Need a thoughtful festive gift?", "Choose for her everyday routine.", "Compare six beauty gift ideas for a Christmas, Secret Santa or New Year exchange, including Bryan & Candy bath sets, Engage fragrances and hair-care duos. Check scent preferences, exact contents and delivery before ordering.", "Compare 6 beauty gift ideas", "ChristmasGifts SecretSanta NewYearGifts BeautyGifts ShoppingIndia"),
 '16-winter-jackets-coats-for-women': ('One coat for every occasion?', '16 winter styles worth comparing', 'Explore puffers, quilted layers, trench coats and denim jackets for office, party and everyday outfits.', 'Compare 16 winter styles', 'WinterFashion WomenFashion'),
 }
 
 # Owner's dated Product Bank campaign. Entries are still subject to the publisher's live URL check.
 DEC18_CAMPAIGNS = ("christmas-new-year-party-outfits-for-women-india", "elegant-wedding-guest-outfits", "fleece-lined-winter-leggings-stockings-for-women-india", "dry-lips-everyday-care")
 
-def seasonal_priority(slug, day, used):
+def campaign_revision(slug, day):
+    day = str(day)
+    if '2026-12-24' <= day <= '2026-12-31' and slug == 'christmas-new-year-party-outfits-for-women-india':
+        return 'holiday-party-2026-12-24'
+    if '2026-12-24' <= day <= '2026-12-26' and slug == 'affordable-beauty-gift-sets-for-women':
+        return 'holiday-gifts-2026-12-24'
+    if slug == 'winter-office-outfits-for-women-india':
+        return 'winter-office-2026-12-13'
+    return ''
+
+def seasonal_priority(slug, day, used, revisions=None):
+    # Promote each refreshed festive guide once per platform, only during its window.
+    revision = campaign_revision(slug, day)
+    if revision in ('holiday-party-2026-12-24', 'holiday-gifts-2026-12-24'):
+        unseen = revision not in revisions if revisions is not None else slug not in used[-3:]
+        if unseen:
+            return -5 if revision == 'holiday-party-2026-12-24' else -4
+        # Do not select the same festive revision again ahead of other guides.
+        return 100
     # Prioritise this new seasonal guide once per platform, then resume rotation.
     if '2026-12-23' <= str(day) <= '2027-01-15' and slug == 'winter-cardigans-sweaters-for-women-india' and slug not in used:
         return -3

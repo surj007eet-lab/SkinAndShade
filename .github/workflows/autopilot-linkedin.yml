@@ -72,7 +72,7 @@ jobs:
                       return
                   raise RuntimeError('Unresolved prior attempt for '+slot+'; verify before retrying')
               source=pathlib.Path('src/data/guides.ts').read_text()
-              from automation.linkedin_creative import COPY, caption_for, render_linkedin, seasonal_priority, campaign_revision
+              from automation.linkedin_creative import COPY, caption_for, render_linkedin, seasonal_priority, campaign_revision, eligible_for_campaign, copy_for
               sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
               entries=[]
               for section in sections:
@@ -87,6 +87,7 @@ jobs:
               today={v.get('slug') for k,v in history.items() if k.startswith(str(day))}
               for slug,title in candidates:
                   if slug in today: continue
+                  if not eligible_for_campaign(slug, day): continue
                   if campaign_revision(slug, day).startswith('holiday-') and any(v.get('campaign_revision')==campaign_revision(slug, day) for v in history.values()): continue
                   url='https://skinandshade.shop/guides/'+slug
                   r=requests.get(url,timeout=20)
@@ -97,9 +98,9 @@ jobs:
               if not r.ok: raise RuntimeError('LinkedIn identity HTTP '+str(r.status_code))
               author='urn:li:person:'+r.json()['sub']
               caption=caption_for(slug,url,slot)
-              print('Quality hook:',COPY[slug][0],COPY[slug][1])
+              print('Quality hook:',copy_for(slug, slot)[0],copy_for(slug, slot)[1])
               def save(status,post_id=''):
-                  history[slot]={'campaign_revision':campaign_revision(slug, day),'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'hook':COPY[slug][0]+' '+COPY[slug][1],'creative_version':'conversion-v2','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+                  history[slot]={'campaign_revision':campaign_revision(slug, day),'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'hook':copy_for(slug, slot)[0]+' '+copy_for(slug, slot)[1],'creative_version':'conversion-v2','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
                   state.parent.mkdir(exist_ok=True)
                   state.write_text(json.dumps(history,indent=2)+'\n')
                   subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)

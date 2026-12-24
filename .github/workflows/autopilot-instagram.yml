@@ -77,7 +77,7 @@ jobs:
               source=pathlib.Path('src/data/guides.ts').read_text()
               from automation.social_creative import topic
               from automation.social_reel import render_reel, CREATIVE_VERSION
-              from automation.linkedin_creative import COPY, seasonal_priority, campaign_revision
+              from automation.linkedin_creative import COPY, seasonal_priority, campaign_revision, eligible_for_campaign, copy_for
               entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
               recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
               today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
@@ -85,6 +85,7 @@ jobs:
               candidates=sorted(entries,key=lambda item:(seasonal_priority(item[0], day, recent, [v.get('campaign_revision') for v in history.values()]), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in recent else 3,recent.count(item[0]),item[0]))
               for slug,title in candidates:
                   if slug in today: continue
+                  if not eligible_for_campaign(slug, day): continue
                   if campaign_revision(slug, day).startswith('holiday-') and any(v.get('campaign_revision')==campaign_revision(slug, day) for v in history.values()): continue
                   try: ids,label,headline,tip=topic(title)
                   except ValueError: continue
@@ -106,7 +107,7 @@ jobs:
                   raise SystemExit('Instagram normalized video validation failed')
               print('Instagram normalized video:',v.get('profile'),v.get('level'),v.get('avg_frame_rate'),'bytes',graphic.stat().st_size)
               image=sources[0]
-              hook,subhook,value,cta,tags=COPY.get(slug,(title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
+              hook,subhook,value,cta,tags=copy_for(slug, slot, (title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
               caption=hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+' — skinandshade.shop (link in bio).\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #'+tags.replace(' ',' #')
               def call(method,path,**kwargs):
                   r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)

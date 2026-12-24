@@ -407,8 +407,8 @@
   },
   "2026-12-24-pm": {
     "campaign_revision": "holiday-party-2026-12-24",
-    "status": "attempted",
-    "media_id": "17960268651345191",
+    "status": "published",
+    "media_id": "18092813759713284",
     "article": "https://skinandshade.shop/guides/christmas-new-year-party-outfits-for-women-india",
     "image": "https://www.pexels.com/photo/14271734/",
     "photo_sources": [
@@ -421,6 +421,6 @@
     "voiceover": false,
     "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
     "permalink": "",
-    "recorded_at": "2026-12-24T20:07:55.779223+05:30"
+    "recorded_at": "2026-12-24T20:08:06.494868+05:30"
   }
 }

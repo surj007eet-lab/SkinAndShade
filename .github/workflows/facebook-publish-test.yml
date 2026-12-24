@@ -23,7 +23,7 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Check saved Page connection without publishing
-        if: github.event_name == 'push' && github.event.head_commit.message != 'Recover only missed Facebook 2026-12-23 PM Reel'
+        if: github.event_name == 'push' && github.event.head_commit.message != 'Recover only missed Facebook 2026-12-24 PM holiday Reel'
         env:
           PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
@@ -44,12 +44,12 @@ jobs:
               raise SystemExit('Facebook token belongs to a different Page')
           print('Saved Facebook token authenticated the intended Page; no post requested.')
           PY
-      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-23 PM Reel'
+      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-24 PM holiday Reel'
         run: pip install requests Pillow
-      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-23 PM Reel'
+      - if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-24 PM holiday Reel'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Verify Page and publish daily Reel
-        if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-23 PM Reel'
+        if: github.event_name != 'push' || github.event.head_commit.message == 'Recover only missed Facebook 2026-12-24 PM holiday Reel'
         env:
           PUBLISH_EVENT: ${{ github.event_name }}
           PUBLISH_CRON: ${{ github.event.schedule }}
@@ -61,7 +61,7 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=str(now.date())
-          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-23':
+          if os.getenv('PUBLISH_EVENT')=='push' and day!='2026-12-24':
               print('Recovery date expired; skip')
               raise SystemExit(0)
           state=pathlib.Path('automation/facebook-state.json')
@@ -96,13 +96,14 @@ jobs:
           import requests
           from automation.social_creative import topic
           from automation.social_reel import render_reel, CREATIVE_VERSION
-          from automation.linkedin_creative import COPY, seasonal_priority
+          from automation.linkedin_creative import COPY, seasonal_priority, campaign_revision
           source=pathlib.Path('src/data/guides.ts').read_text()
           entries=re.findall(r'(?:\"slug\"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:\"title\"|title)\s*:\s*"([^"\n]+)"',source)
           used=[v.get('slug') for v in history.values()]
           office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-          choices=sorted(dict(entries).items(),key=lambda item:(seasonal_priority(item[0], day, used), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in used else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in used else 3,used.count(item[0])))
+          choices=sorted(dict(entries).items(),key=lambda item:(seasonal_priority(item[0], day, used, [v.get('campaign_revision') for v in history.values()]), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in used else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in used else 3,used.count(item[0])))
           for slug,title in choices:
+              if campaign_revision(slug, day).startswith('holiday-') and any(v.get('campaign_revision')==campaign_revision(slug, day) for v in history.values()): continue
               try: topic(title)
               except ValueError: continue
               url='https://skinandshade.shop/guides/'+slug
@@ -112,7 +113,7 @@ jobs:
           video=pathlib.Path('/tmp/facebook-reel.mp4')
           sources=render_reel(title,video,'facebook',slot,slug=slug)
           def save(status,post_id=''):
-              history[slot]={'campaign_revision':('winter-office-2026-12-13' if slug=='winter-office-outfits-for-women-india' else ''),'slug':slug,'title':title,'status':status,'post_id':post_id,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'photo_sources':sources,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+              history[slot]={'campaign_revision':campaign_revision(slug, day),'slug':slug,'title':title,'status':status,'post_id':post_id,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'photo_sources':sources,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
               state.parent.mkdir(exist_ok=True)
               state.write_text(json.dumps(history,indent=2)+'\n')
               subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)

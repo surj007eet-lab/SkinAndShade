@@ -40,17 +40,263 @@ COPY = {
 # Owner's dated Product Bank campaign. Entries are still subject to the publisher's live URL check.
 DEC18_CAMPAIGNS = ("christmas-new-year-party-outfits-for-women-india", "elegant-wedding-guest-outfits", "fleece-lined-winter-leggings-stockings-for-women-india", "dry-lips-everyday-care")
 
+# Sustained holiday programme. Each day has two distinct, article-grounded angles.
+# Keep insertion order; LinkedIn/Instagram choose both, Facebook chooses the first.
+# Research automation may replace future entries with newly verified seasonal guides.
+HOLIDAY_PLAN = {
+    "2026-12-25": {
+        "affordable-beauty-gift-sets-for-women": {
+            "copy": [
+                "A thoughtful Christmas gift?",
+                "Choose for her routine.",
+                "Compare Bryan & Candy bath sets, Engage fragrances and other beauty gift ideas. Check the contents and notes; if same-day delivery is unavailable, choose a gift for the New Year exchange instead.",
+                "Compare 6 festive gift ideas",
+                "ChristmasGifts BeautyGifts NewYearGifts"
+            ],
+            "detail": [
+                "Choose for her everyday routine",
+                "Check scent, contents and delivery",
+                "6 festive gift ideas",
+                "Bryan & Candy or Engage?"
+            ]
+        },
+        "christmas-new-year-party-outfits-for-women-india": {
+            "copy": [
+                "Christmas outfit at the last minute?",
+                "Start with clothes you own.",
+                "Pair a familiar dress or trousers with a festive accessory and a removable layer. Compare five outfit ideas for lunch or dinner; only order if your chosen size arrives when you need it.",
+                "See 5 Christmas party outfit ideas",
+                "ChristmasStyle ChristmasOutfit WomenFashionIndia"
+            ],
+            "detail": [
+                "Style your own dress first",
+                "Add a festive accessory and layer",
+                "5 Christmas outfit ideas",
+                "Daytime dress or dinner jumpsuit?"
+            ]
+        }
+    },
+    "2026-12-26": {
+        "fleece-lined-winter-leggings-stockings-for-women-india": {
+            "copy": [
+                "Party dress in cold weather?",
+                "Opaque or sheer-look tights?",
+                "Compare five winter tights and leggings for a dress or skirt. Check lining, coverage, shade and fit before choosing for an outdoor New Year party.",
+                "Compare 5 winter tights",
+                "NewYearOutfit WinterParty FestiveLayers"
+            ],
+            "detail": [
+                "Check warmth and lining",
+                "Test coverage with your dress",
+                "5 winter tights to compare",
+                "Opaque fleece or sheer-look?"
+            ]
+        },
+        "winter-travel-accessories-for-women-india": {
+            "copy": [
+                "A New Year getaway on the calendar?",
+                "Pack for the weather.",
+                "Compare five travel accessories, including a knitted muffler, socks, earmuffs and shawl. Choose layers suited to your local weather and the trip, not just the photos.",
+                "Compare 5 winter travel accessories",
+                "NewYearTravel WinterTravel WinterAccessories"
+            ],
+            "detail": [
+                "Choose layers for the destination",
+                "Check sizes and coverage",
+                "5 winter travel picks",
+                "Muffler, socks, earmuffs or shawl?"
+            ]
+        }
+    },
+    "2026-12-27": {
+        "christmas-new-year-party-outfits-for-women-india": {
+            "copy": [
+                "New Year's Eve: dress or jumpsuit?",
+                "Consider where you will celebrate.",
+                "Compare the SERA shimmer dress, Vaararo jumpsuit and three other options. Try the outfit with your existing shoes, coat and bag, and check delivery for your PIN code.",
+                "Compare 5 New Year party looks",
+                "NewYearOutfit PartyWear WomenFashionIndia"
+            ],
+            "detail": [
+                "Choose for the venue",
+                "Test fit with your coat",
+                "5 New Year outfit options",
+                "SERA shimmer or Vaararo?"
+            ]
+        },
+        "winter-cardigans-sweaters-for-women-india": {
+            "copy": [
+                "Dinner outfit needs a warm layer?",
+                "Cardigan or pullover?",
+                "A removable cardigan can complement an existing party outfit for a chilly journey. Compare four knitwear picks and check fabric, fit and whether the knit layers comfortably.",
+                "Compare 4 winter knitwear picks",
+                "NewYearStyle WinterParty WinterLayering"
+            ],
+            "detail": [
+                "Choose a removable layer",
+                "Check how the knit fits over clothes",
+                "4 knitwear picks",
+                "Cardigan or pullover?"
+            ]
+        }
+    },
+    "2026-12-28": {
+        "affordable-beauty-gift-sets-for-women": {
+            "copy": [
+                "New Year gift exchange soon?",
+                "Pick something useful.",
+                "Compare six beauty gifting ideas by the recipient's preferences. Consider familiar bath sets or a fragrance sampler; check exact contents and delivery before ordering.",
+                "Compare 6 New Year gift ideas",
+                "NewYearGifts BeautyGiftSet ShoppingIndia"
+            ],
+            "detail": [
+                "Match the recipient's preferences",
+                "Check the exact pack contents",
+                "6 New Year gift ideas",
+                "Bath gift or fragrance set?"
+            ]
+        },
+        "dry-lips-everyday-care": {
+            "copy": [
+                "Dry lips before party makeup?",
+                "Keep lip care simple.",
+                "Compare six everyday lip balm options, including Himalaya, NIVEA, Vaseline and SPF-labelled formats. Avoid picking or licking dry lips; choose a format you tolerate and check the label.",
+                "Compare 6 winter lip balms",
+                "NewYearBeauty LipCare WinterSkincare"
+            ],
+            "detail": [
+                "Keep lip care simple",
+                "Check balm ingredients and format",
+                "6 winter lip balm options",
+                "Tube, stick or SPF-labelled balm?"
+            ]
+        }
+    },
+    "2026-12-29": {
+        "christmas-new-year-party-outfits-for-women-india": {
+            "copy": [
+                "Sequins for New Year's Eve?",
+                "Let one statement piece shine.",
+                "Compare the SERA shimmer and Leriya sequin dress with more understated alternatives. Check lining, measurements and return terms, and style the look with shoes and a bag you own.",
+                "See 5 party dress and jumpsuit ideas",
+                "NewYearFashion PartyOutfit PartyDress"
+            ],
+            "detail": [
+                "Let one statement piece shine",
+                "Check lining and measurements",
+                "5 partywear options",
+                "Shimmer dress or understated look?"
+            ]
+        },
+        "best-winter-jackets-for-women-india": {
+            "copy": [
+                "Rooftop countdown in winter?",
+                "Plan the coat before the outfit.",
+                "Compare eight jackets and coats by lining, fit and warmth. Check that your coat closes comfortably over your intended party outfit; choose for the actual weather.",
+                "Compare 8 winter jacket ideas",
+                "NewYearParty WinterCoats PartyLayering"
+            ],
+            "detail": [
+                "Check the coat closes over layers",
+                "Choose for the actual weather",
+                "8 winter jacket ideas",
+                "Puffer, fleece or long coat?"
+            ]
+        }
+    },
+    "2026-12-30": {
+        "christmas-new-year-party-outfits-for-women-india": {
+            "copy": [
+                "Ordering for New Year's Eve?",
+                "Check delivery before styling.",
+                "Compare five dresses and jumpsuits only if the selected size can arrive in time. If not, rewear a favourite outfit with a different accessory. Check fit, lining and return terms.",
+                "See the 5 party outfit ideas",
+                "NewYearEve LastMinuteOutfit PartyWear"
+            ],
+            "detail": [
+                "Check your PIN-code delivery",
+                "Rewear if delivery is too late",
+                "5 party outfit ideas",
+                "Dress, jumpsuit or your own look?"
+            ]
+        },
+        "winter-travel-accessories-for-women-india": {
+            "copy": [
+                "New Year plans outdoors?",
+                "Remember the small winter layers.",
+                "Compare practical accessories such as a shawl, muffler, socks and earmuffs for travelling between venues or taking a winter trip. Check coverage and choose for the weather.",
+                "Compare 5 winter accessories",
+                "NewYearEve WinterAccessories WinterTravel"
+            ],
+            "detail": [
+                "Pack a useful shawl or muffler",
+                "Check warmth and foot coverage",
+                "5 practical winter accessories",
+                "Shawl, socks or ear coverage?"
+            ]
+        }
+    },
+    "2026-12-31": {
+        "christmas-new-year-party-outfits-for-women-india": {
+            "copy": [
+                "Tonight's outfit: no time to shop?",
+                "Make your existing pieces work.",
+                "Start with a familiar dress or trousers and a statement top. Choose a comfortable shoe, simple bag and removable winter layer. Save the five partywear ideas for future occasions if delivery is too late.",
+                "Explore 5 festive style ideas",
+                "NewYearEve LastMinuteStyle PartyOutfit"
+            ],
+            "detail": [
+                "Start with clothes you own",
+                "Choose comfortable shoes and layers",
+                "5 party outfit ideas",
+                "A familiar dress or trousers?"
+            ]
+        },
+        "fleece-lined-winter-leggings-stockings-for-women-india": {
+            "copy": [
+                "Dressing up for the countdown?",
+                "Don't forget practical warmth.",
+                "If you already own winter tights, test them with your dress and shoes before leaving. Compare five styles for future winter parties by lining, shade and coverage.",
+                "Compare 5 winter leggings and stockings",
+                "NewYearEve WinterParty WinterTights"
+            ],
+            "detail": [
+                "Try tights with your outfit",
+                "Check comfort and shoe fit",
+                "5 winter tights for comparison",
+                "Sheer-look or opaque fleece?"
+            ]
+        }
+    }
+}
+
+def campaign_entry(slug, slot):
+    return HOLIDAY_PLAN.get(str(slot)[:10], {}).get(slug)
+
+def eligible_for_campaign(slug, day):
+    planned = HOLIDAY_PLAN.get(str(day))
+    return planned is None or slug in planned
+
+def holiday_detail(slug, slot):
+    entry = campaign_entry(slug, slot)
+    return tuple(entry['detail']) if entry else None
+
 def campaign_revision(slug, day):
     day = str(day)
-    if '2026-12-24' <= day <= '2026-12-31' and slug == 'christmas-new-year-party-outfits-for-women-india':
+    if campaign_entry(slug, day):
+        return 'holiday-' + day + '-' + slug
+    if day == '2026-12-24' and slug == 'christmas-new-year-party-outfits-for-women-india':
         return 'holiday-party-2026-12-24'
-    if '2026-12-24' <= day <= '2026-12-26' and slug == 'affordable-beauty-gift-sets-for-women':
+    if day == '2026-12-24' and slug == 'affordable-beauty-gift-sets-for-women':
         return 'holiday-gifts-2026-12-24'
     if slug == 'winter-office-outfits-for-women-india':
         return 'winter-office-2026-12-13'
     return ''
 
 def seasonal_priority(slug, day, used, revisions=None):
+    planned = HOLIDAY_PLAN.get(str(day))
+    if planned is not None:
+        return -10 + list(planned).index(slug) if slug in planned else 1000
     # Promote each refreshed festive guide once per platform, only during its window.
     revision = campaign_revision(slug, day)
     if revision in ('holiday-party-2026-12-24', 'holiday-gifts-2026-12-24'):
@@ -74,16 +320,19 @@ def seasonal_priority(slug, day, used, revisions=None):
         return weekend.index(slug) + (len(weekend) if slug in used else 0)
     return max(len(DEC18_CAMPAIGNS), 2 * len(weekend))
 
-def copy_for(slug):
-    return COPY[slug]
+def copy_for(slug, slot=None, fallback=None):
+    entry = campaign_entry(slug, slot)
+    if entry:
+        return tuple(entry['copy'])
+    return COPY[slug] if fallback is None else COPY.get(slug, fallback)
 
 def caption_for(slug, url, slot):
-    first, second, value, cta, tags=copy_for(slug)
+    first, second, value, cta, tags=copy_for(slug, slot)
     tracked=url+'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=shopping_guides&utm_content='+slot
     return first+'\n'+second+'\n\n'+value+'\n\n'+cta+': '+tracked+'\n\nAffiliate disclosure: Our website contains affiliate links.\n#SkinAndShade #'+tags.replace(' ',' #')
 
 def render_linkedin(slug,title,path,slot):
-    first,second,value,cta,tags=copy_for(slug)
+    first,second,value,cta,tags=copy_for(slug, slot)
     try:
         ids,label,_,_=topic(title)
     except ValueError:

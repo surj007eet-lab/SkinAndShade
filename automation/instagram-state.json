@@ -390,8 +390,8 @@
   },
   "2026-12-24-am": {
     "campaign_revision": "",
-    "status": "attempted",
-    "media_id": "17960223024345191",
+    "status": "published",
+    "media_id": "18041258960911446",
     "article": "https://skinandshade.shop/guides/simple-sunscreen-habit",
     "image": "https://www.pexels.com/photo/16378484/",
     "photo_sources": [
@@ -403,6 +403,6 @@
     "voiceover": false,
     "title": "Keep Forgetting Sunscreen? Make It an Easy Daily Habit",
     "permalink": "",
-    "recorded_at": "2026-12-24T16:04:23.861535+05:30"
+    "recorded_at": "2026-12-24T16:04:35.180768+05:30"
   }
 }

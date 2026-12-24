@@ -286,5 +286,16 @@
     "hook": "Cardigan or pullover this winter? Choose the knit you will actually wear.",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-23T19:33:51.553806+05:30"
+  },
+  "2026-12-24-am": {
+    "campaign_revision": "",
+    "slug": "what-to-wear-to-a-job-interview",
+    "status": "attempted",
+    "post_id": "",
+    "title": "What to Wear to a Job Interview",
+    "photo_id": "28917076",
+    "hook": "Interview tomorrow? Test your outfit before buying another",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-24T16:03:28.526263+05:30"
   }
 }

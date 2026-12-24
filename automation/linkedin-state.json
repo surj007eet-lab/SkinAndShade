@@ -297,5 +297,16 @@
     "hook": "Interview tomorrow? Test your outfit before buying another",
     "creative_version": "conversion-v2",
     "recorded_at": "2026-12-24T16:03:30.230578+05:30"
+  },
+  "2026-12-24-pm": {
+    "campaign_revision": "",
+    "slug": "what-to-wear-to-an-indian-wedding",
+    "status": "attempted",
+    "post_id": "",
+    "title": "What to Wear to an Indian Wedding",
+    "photo_id": "31957369",
+    "hook": "Wedding invitation in hand? Choose the function before the outfit",
+    "creative_version": "conversion-v2",
+    "recorded_at": "2026-12-24T19:37:00.143856+05:30"
   }
 }

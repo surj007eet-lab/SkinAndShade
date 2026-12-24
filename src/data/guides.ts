@@ -1018,19 +1018,26 @@ export const guides: Guide[] = [
 {
   "slug": "christmas-new-year-party-outfits-for-women-india",
   "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
-  "excerpt": "Compare five Christmas and New Year party outfits, including sequin dresses, a jumpsuit and easy options for a daytime get-together.",
+  "excerpt": "Find last-minute Christmas party outfits and New Year’s Eve looks for women in India: five dresses and jumpsuits, styling ideas for clothes you own, winter layering and delivery checks.",
   "kind": "fashion",
-  "updated": "2026-12-18",
-  "readTime": "4 min read",
+  "updated": "2026-12-24",
+  "readTime": "6 min read",
   "productAsins": [],
   "related": [
     "elegant-wedding-guest-outfits",
-    "affordable-winter-outfits-for-women-in-india"
+    "affordable-winter-outfits-for-women-in-india",
+    "winter-cardigans-sweaters-for-women-india",
+    "fleece-lined-winter-leggings-stockings-for-women-india",
+    "affordable-beauty-gift-sets-for-women"
   ],
   "sources": [],
   "blocks": [
     {
       "body": "Choose for the kind of party you’re actually going to. A daytime Christmas lunch, restaurant dinner and rooftop countdown all call for different levels of shine and warmth. These five picks give you options without buying a whole new outfit around one dress."
+    },
+    {
+      "heading": "Last-minute Christmas party outfits from your own wardrobe",
+      "body": "If the party is tomorrow, make the clothes you already own the starting point. For a family lunch, wear a cream or off-white dress with a red scarf or your favourite cardigan. For an office Christmas party, try black trousers with a satin-look or solid-colour blouse and a small bag. For an evening dinner, add earrings and a dressy shoe to a familiar dark dress. Lay everything out tonight and try the entire look together; buying one missing piece is more useful than ordering a complete outfit that may not arrive."
     },
     {
       "heading": "Christmas lunch or family dinner",
@@ -1041,8 +1048,20 @@ export const guides: Guide[] = [
       "body": "Try the SERA or Leriya dress if you want the outfit to do all the styling. Keep the shoes and bag simple so the shine stands out. Pick the Vaararo jumpsuit if you prefer trousers or want a look you can rewear for dinner. For a rooftop or an open-air party, check that your coat closes over the outfit."
     },
     {
+      "heading": "New Year party outfit ideas for different winter climates in India",
+      "body": "For a restaurant party in a milder city, let a statement dress or jumpsuit carry the outfit and take a removable wrap. For a colder rooftop countdown or travel between venues, test your existing coat over the shoulders, add comfortable closed shoes and consider opaque thermal tights where they fit the dress. Skip delicate heels if you will walk or stand for long stretches. Choose the outfit you can comfortably sit, dance and get home in."
+    },
+    {
+      "heading": "Five outfit checks before you order",
+      "body": "1. Match the outfit to the invitation and indoor or outdoor venue. 2. Measure bust, waist, hips and torso rather than assuming your usual size fits every brand. 3. Check lining and whether sequins touch the skin. 4. Try the look with the shoes, bag and layer you already own. 5. Check estimated delivery for your PIN code and the return window before ordering for New Year’s Eve."
+    },
+    {
       "heading": "Check delivery before choosing the outfit",
       "body": "Compare the estimated delivery for your PIN code and selected size, lining, fit and return terms. If the arrival date is too close to the event, rewear a dress or jumpsuit you own and change one accessory instead."
+    },
+    {
+      "heading": "Frequently asked questions",
+      "body": "What should I wear to a last-minute Christmas party? A familiar dress, or trousers and a statement top, is a reliable starting point. Can I wear a jumpsuit on New Year’s Eve? Yes, if the inseam, torso fit and fastening suit you and you can layer it comfortably. How can I style sequins without looking overdone? Keep the rest of your outfit plain and select one accessory as the finishing touch."
     }
   ],
   "fashionPicks": [
@@ -1103,7 +1122,7 @@ export const guides: Guide[] = [
       "drawback": "A close fit is less forgiving for sitting or dancing if the lining has limited stretch."
     }
   ],
-  "shopperPrompt": "Christmas lunch, dinner or a rooftop countdown? Choose by venue, layering and what you can wear again, not just by the photo."
+  "shopperPrompt": "Christmas party tomorrow or New Year’s Eve next week? Start with pieces you own; choose a dress or jumpsuit by venue, fit and winter layering if you need something new."
 },
 {
   "slug": "elegant-wedding-guest-outfits",
@@ -1288,10 +1307,10 @@ export const guides: Guide[] = [
 {
   "slug": "affordable-beauty-gift-sets-for-women",
   "title": "Affordable Beauty Gift Sets for Women in India: 6 Thoughtful Ideas",
-  "excerpt": "Looking for a thoughtful gift without overspending? Compare fragrance sets, bath and body hampers, facial care kits and hair care duos for birthdays and festive occasions.",
+  "excerpt": "Compare six thoughtful beauty gift sets for women in India, including Christmas, Secret Santa and New Year gifts: fragrance, bath and body, facial care and hair care.",
   "kind": "beauty",
-  "updated": "2026-11-27",
-  "readTime": "5 min read",
+  "updated": "2026-12-24",
+  "readTime": "6 min read",
   "productAsins": [
     "B09QD29JRP",
     "B07N74S6MZ",
@@ -1301,12 +1320,17 @@ export const guides: Guide[] = [
     "B0FSKGNCQB"
   ],
   "related": [
-    "dry-skin-simple-moisturising-routine"
+    "dry-skin-simple-moisturising-routine",
+    "christmas-new-year-party-outfits-for-women-india"
   ],
   "sources": [],
   "blocks": [
     {
       "body": "Finding the perfect gift can be confusing. We want something that looks attractive, feels special and is useful at the same time. Whether you are shopping for a friend, sister, mother or partner, start with what she already enjoys using rather than choosing packaging alone."
+    },
+    {
+      "heading": "Last-minute Christmas and Secret Santa beauty gift ideas",
+      "body": "For a colleague or a Secret Santa exchange, a familiar bath-and-body set is often easier to choose than a specialised facial routine. For a close friend who enjoys discovering scents, compare the assorted Engage set with the Bella Vita duo, checking the exact fragrance notes and whether she likes them. If you know she already uses a particular shampoo and conditioner, a matched hair-care duo can be practical. If you do not know her skin or fragrance preferences, avoid a surprise multi-step active skincare kit."
     },
     {
       "heading": "1. Lavender body care gift set",
@@ -1333,6 +1357,10 @@ export const guides: Guide[] = [
       "body": "A matching hair care duo is a practical alternative to decorative hampers. Choose according to the recipient's existing hair care preferences and check the exact brand, pack sizes and ingredients."
     },
     {
+      "heading": "New Year gifting: make a practical gift feel personal",
+      "body": "Use what you know about the recipient rather than choosing the biggest package. For a relaxing at-home evening, compare the lavender and cocoa-shea Bryan & Candy sets by fragrance and actual contents. For someone who likes to travel, confirm the bottle sizes and secure closures of a fragrance set. Add a small handwritten note, check the seller, sealed packaging, expiry details and whether the selected pack can arrive at her PIN code before your exchange. If delivery is too late, opt for an existing gift or share the guide as an idea for a later occasion."
+    },
+    {
       "heading": "How to choose a beauty gift on a budget",
       "body": "Set your total budget first, including delivery and wrapping. Compare the current merchant price and included quantities rather than assuming a larger hamper offers better value. Check expiry dates, seller details and return terms. Check current prices against your budget."
     },
@@ -1340,7 +1368,8 @@ export const guides: Guide[] = [
       "heading": "Frequently asked questions",
       "body": "What if I do not know her favourite fragrance? Consider a small assorted set if she enjoys perfume, or choose a familiar unscented product instead. Is skincare a good gift for sensitive skin? Only when you know the recipient tolerates the formula. What is a practical beauty gift? A familiar body care or hair care duo can be useful without requiring a complicated routine."
     }
-  ]
+  ],
+  "shopperPrompt": "For a Christmas, Secret Santa or New Year gift, choose something the recipient already enjoys using. Compare fragrance preferences, exact contents and delivery dates."
 },
 {
   "slug": "16-winter-jackets-coats-for-women",

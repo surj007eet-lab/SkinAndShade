@@ -329,5 +329,26 @@
     "hook": "Christmas dinner look?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-25T12:25:31.274035+05:30"
+  },
+  "2026-12-25-pm": {
+    "campaign_revision": "2026-12-25-season-best-thermal-wear-for-women-india",
+    "slug": "best-thermal-wear-for-women-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/A1GgmyiNTXL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/41MTwymZhFL._AC_AIweblab1392912,T3_FMavif_SF823.5,1201.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/81PB2fxKxQL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B014SQJEVC",
+      "B0FSDY199X",
+      "B08M3KRYF9"
+    ],
+    "track": "season",
+    "hook": "Cold outside? Start with thermals",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-25T19:34:02.621850+05:30"
   }
 }

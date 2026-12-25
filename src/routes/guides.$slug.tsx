@@ -34,7 +34,8 @@ function GuidePage() {
       <p className="mt-4 text-xs text-muted-foreground">Editorially updated <time dateTime={guide.updated}>{new Date(guide.updated + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · {guide.readTime}</p>
       <h1 className="mt-3 text-2xl font-semibold leading-tight text-primary sm:text-4xl">{guide.title}</h1>
       <p className="mt-2 text-sm leading-relaxed sm:text-base text-muted-foreground">{guide.excerpt}</p>
-      {hasPicks && <section className="mt-5" aria-labelledby="quick-picks">
+      {guide.inlineFashionPicks && hasPicks && <div className="mt-5"><AffiliateNotice compact /></div>}
+      {hasPicks && !guide.inlineFashionPicks && <section className="mt-5" aria-labelledby="quick-picks">
         <h2 id="quick-picks" className="text-2xl font-semibold text-primary">Products at a glance</h2>
         {guide.shopperPrompt && <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{guide.shopperPrompt}</p>}
         <AffiliateNotice compact />
@@ -59,15 +60,20 @@ function GuidePage() {
       <div id="guide-details" className="mt-10 max-w-3xl space-y-9 scroll-mt-24">
         {guide.blocks.map((block, i) => {
           const headingId = block.heading?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          const inlinePick = guide.inlineFashionPicks && block.fashionPickAsin ? fashionPicks.find(p => listingAsin(p.url) === block.fashionPickAsin) : undefined;
           return (
             <section key={i} aria-labelledby={headingId}>
               {block.heading && <h2 id={headingId} className="mb-3 scroll-mt-24 text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{block.heading}</h2>}
               <p className="text-[15px] leading-8 text-muted-foreground">{block.body}</p>
+              {inlinePick && <div className="mt-4 max-w-sm">
+                {inlinePick.image && <img src={inlinePick.image} alt={inlinePick.name} loading="lazy" decoding="async" width={679} height={679} referrerPolicy="no-referrer" className="aspect-square w-full rounded-xl border border-border bg-white object-contain" />}
+                <a className="shopping-button shopping-buy mt-3 inline-flex" href={inlinePick.url} target="_blank" rel="sponsored noopener noreferrer" aria-label={`View ${inlinePick.name} on Amazon (opens in a new tab)`}>View on Amazon ↗</a>
+              </div>}
             </section>
           );
         })}
       </div>
-      {hasMore && <section id="more-picks" className="mt-12 scroll-mt-24" aria-label="More products to compare">
+      {hasMore && !guide.inlineFashionPicks && <section id="more-picks" className="mt-12 scroll-mt-24" aria-label="More products to compare">
         <h2 className="text-2xl font-semibold text-primary">More products to compare</h2>
         <AffiliateNotice compact />
         <div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2">

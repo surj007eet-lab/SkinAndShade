@@ -7,6 +7,7 @@ from automation.campaign_tracks import PARTY, GIFTS, WEDDING
 
 # Visually distinctive photographs first; rotate eligible sets in product_assets.
 VISUAL_ORDER = {
+    "new-years-eve-party-outfits-women-india-2027": ["B0HHSJPR7N","B0G92SFVSX","B0BF5XKSXW","B083BWSPHP","B0DPX3NJN8","B0D7HXF7L4","B0FCMKRLPL","B0H6BX87C9","B0CQ8GC7TC","B007E9JC7W"],
     PARTY: ["B0HHSJPR7N","B0BF5XKSXW","B0G92SFVSX","B0DPX3NJN8","B0D7HXF7L4"],
     "best-thermal-wear-for-women-india": ["B0FSDY199X","B0DJLTRZXV","B014SQJEVC","B0CDRBJB8X","B08M3KRYF9","B098Q7NC2X"],
     "winter-travel-accessories-for-women-india": ["B0HMLKH621","B0DH8K9ZM3","B083BWSPHP","B0HM43JG5P","B0CR9XFHZ4"],
@@ -22,6 +23,7 @@ VISUAL_ORDER = {
 }
 # ASIN: (brand-free label, catchy editorial headline, short relevant styling/detail cue)
 EDITORIAL = {
+"B0FCMKRLPL":("Silver glitter evening clutch","Small detail. Big sparkle.","Check phone fit and clasp"),
 "B0HHSJPR7N":("Red shimmer evening dress","Own the evening","A bold look for a dressy dinner"),
 "B0G92SFVSX":("Sequin bodycon dress","Bring on the sparkle","A fitted silhouette for party plans"),
 "B0BF5XKSXW":("V-neck jumpsuit","One piece. Big impact.","Style it for dinner and beyond"),

@@ -3,7 +3,7 @@ export interface Guide {
   slug: string; title: string; excerpt: string; readTime: string; kind?: "beauty" | "fashion";
   shopperPrompt?: string;
   inlineFashionPicks?: boolean;
-  updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string; bestFor?: string; topPick?: boolean; fabric?: string; fit?: string; drawback?: string }[];
+  published?: string; updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string; bestFor?: string; topPick?: boolean; fabric?: string; fit?: string; drawback?: string }[];
   sources: { title: string; url: string }[]; related: string[];
 }
 const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" };
@@ -11,6 +11,7 @@ const oilySource = { title: "AAD: How to control oily skin", url: "https://www.a
 export const guides: Guide[] = [
 {
   "slug": "new-year-dinner-outfits-women-india-2027",
+  "published": "2026-12-25",
   "title": "New Year’s Eve Dinner Outfits for Women in India 2027: 4 No-Sequin Looks",
   "excerpt": "What to wear for a New Year dinner, cocktail evening, family celebration or house party in India: four distinct outfit ideas with real product photos, fit tips and winter layering advice.",
   "kind": "fashion",
@@ -111,6 +112,7 @@ export const guides: Guide[] = [
 },
 {
   "slug": "new-years-eve-party-outfits-women-india-2027",
+  "published": "2026-12-25",
   "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
   "excerpt": "Find what to wear on 31 December 2026: compare ten party dresses, jumpsuits, winter layers, accessories and lip-care picks for Indian dinner, club, rooftop and house parties.",
   "kind": "fashion",
@@ -1305,6 +1307,7 @@ export const guides: Guide[] = [
 },
 {
   "slug": "christmas-new-year-party-outfits-for-women-india",
+  "published": "2026-12-17",
   "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
   "excerpt": "Find last-minute Christmas party outfits and New Year’s Eve looks for women in India: five dresses and jumpsuits, styling ideas for clothes you own, winter layering and delivery checks.",
   "kind": "fashion",
@@ -1934,3 +1937,16 @@ export const guides: Guide[] = [
   ]
 },
 ];
+
+
+// Historical guides only record their editorial update date; use that as a
+// fallback until their original publication date is known. Stable sorting
+// keeps newly prepended same-day guides in their editorial order.
+export function guideListingDate(guide: Guide): string {
+  return guide.published ?? guide.updated;
+}
+
+export function guidesNewestFirst(kind: "fashion" | "beauty"): Guide[] {
+  return guides.filter(guide => (guide.kind ?? "beauty") === kind)
+    .sort((a, b) => guideListingDate(b).localeCompare(guideListingDate(a)));
+}

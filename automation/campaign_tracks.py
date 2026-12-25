@@ -9,7 +9,7 @@ WEDDING = "elegant-wedding-guest-outfits"
 # from verified product/keyword research. Expired or unplanned days fail closed.
 TRACK_PLAN = {
     "2026-12-25": (PARTY, "best-thermal-wear-for-women-india"),
-    "2026-12-26": (PARTY, "winter-travel-accessories-for-women-india"),
+    "2026-12-26": ("new-years-eve-party-outfits-women-india-2027", "winter-travel-accessories-for-women-india"),
     "2026-12-27": (PARTY, "winter-cardigans-sweaters-for-women-india"),
     "2026-12-28": (GIFTS, "dry-lips-everyday-care"),
     "2026-12-29": (PARTY, "best-winter-jackets-for-women-india"),
@@ -22,7 +22,7 @@ TRACK_PLAN = {
 # Short fresh hooks, grounded in the same live product guides.
 OCCASION_HOOKS = {
     "2026-12-25": "Christmas dinner look?",
-    "2026-12-26": "New Year plans? Pick your outfit.",
+    "2026-12-26": "New Year plans? Match your venue.",
     "2026-12-27": "Sequins or a jumpsuit?",
     "2026-12-28": "New Year beauty gift ideas",
     "2026-12-29": "Dinner or rooftop countdown?",
@@ -48,7 +48,7 @@ def planned_track(day, slot, platform):
     if platform == "facebook":
         # One daily slot: alternate occasion and season, and use a distinct
         # composition and product order, not the Instagram file.
-        return "occasion" if date.fromisoformat(day).day % 2 else "season"
+        return "occasion" if (date.fromisoformat(day) - date(2026, 12, 25)).days % 2 == 0 else "season"
     if not str(slot).endswith(("-am", "-pm")):
         raise ValueError("Expected a dated AM or PM slot")
     return "occasion" if str(slot).endswith("-am") else "season"

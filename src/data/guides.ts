@@ -9,6 +9,212 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "new-year-eve-party-outfits-women-india-2027",
+  "title": "New Year’s Eve Party Outfits for Women in India 2027: 10 Style Essentials",
+  "excerpt": "Choose your New Year’s Eve party outfit by venue: dinner dresses, sequin partywear, jumpsuits, winter layers, accessories and lip care, with practical style and fit checks.",
+  "kind": "fashion",
+  "updated": "2026-12-25",
+  "readTime": "7 min read",
+  "productAsins": [],
+  "shopperPrompt": "Pick the look that suits your celebration. Compare ten essentials and three alternatives from our existing catalogue.",
+  "related": [
+    "christmas-new-year-party-outfits-for-women-india",
+    "fleece-lined-winter-leggings-stockings-for-women-india",
+    "winter-cardigans-sweaters-for-women-india",
+    "best-winter-jackets-for-women-india",
+    "dry-lips-everyday-care"
+  ],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "Celebrating on 31 December 2026 to welcome 2027? Start with your venue rather than just the dress code. An indoor dinner, a night dancing and a cold rooftop countdown call for different clothing choices. Here are ten fashion and beauty essentials, plus three alternatives, to help you get ready without replacing everything in your wardrobe."
+    },
+    {
+      "heading": "Match your New Year plans to your outfit",
+      "body": "Romantic dinner: brown backless dress and a wrap. Club night: fitted sequin dress and comfortable shoes. Cocktail party: red shimmer dress. House party: jumpsuit and removable cardigan. Family celebration: off-white dress or embroidered shawl. Rooftop countdown: thermal leggings and a suitable jacket. Last-minute styling: a silver clutch. Makeup preparation: an everyday lip balm."
+    },
+    {
+      "heading": "1. Aahwan brown backless dress — Indoor dinner dates",
+      "body": "For understated evening styling, add gold-toned earrings and a wrap for the journey. Confirm back opening, bust fit and suitable innerwear. Open backs limit bra options and outdoor coverage."
+    },
+    {
+      "heading": "2. Leriya sequin bodycon dress — Clubbing and DJ nights",
+      "body": "Pair with simple jewellery and shoes comfortable for dancing. Check stretch, lining and size chart; try sitting and moving. Close fits can limit movement if the fabric has little stretch."
+    },
+    {
+      "heading": "3. SERA red shimmer evening dress — Cocktail celebrations",
+      "body": "Let red shimmer supply the focal point; pair with a neutral bag and simple earrings. Check bust, waist, hip, lining and hem length. Decorated edges may rub bare skin."
+    },
+    {
+      "heading": "4. Vaararo V-neck jumpsuit — House parties and repeat wear",
+      "body": "A trouser-based alternative to a dress; pair with block heels or flats. Measure torso length, waist, hip and inseam; inspect fastening. One-piece fastenings can be less convenient than separates."
+    },
+    {
+      "heading": "5. Miss Chase sleeveless off-white dress — Minimalist family celebrations",
+      "body": "Reuse with tonal accessories and a cardigan. Check opacity, armholes and bust measurements in daylight. Light fabric may show dark underlayers."
+    },
+    {
+      "heading": "6. HSR thermal fleece leggings — Cold outdoor celebrations",
+      "body": "Layer under a suitable dress or skirt, or with trousers when needed. Compare waist, inseam and fleece thickness. Thick lining may feel too warm indoors. Alternatively, compare Kaththai thermal-style translucent leggings. Compare if you prefer the appearance of translucent stockings. Confirm lining, footed or footless design and inside-leg fit. Translucent appearance does not establish insulation."
+    },
+    {
+      "heading": "7. Acrylic cardigan — Mild winter house parties",
+      "body": "Use a removable knit over a dress or jumpsuit. Check knit density, shoulder fit and washing directions. Acrylic may pill and warmth varies by construction. Alternatively, compare Qube by Fort Collins women’s jacket (BE89402BT). Compare a more substantial outer layer for cold journeys. Check lining and shoulder room with your planned layers. A close fit can restrict movement when layered."
+    },
+    {
+      "heading": "8. SWI LABEL embroidered shawl — Ethnic or fusion partywear",
+      "body": "Drape over a plain kurta, saree or dress; coordinate with a colour you already wear. Confirm fibre, dimensions and care instructions. Decorative shawls may not protect against cold winds."
+    },
+    {
+      "heading": "9. SLARA silver glitter evening clutch — Last-minute accessory upgrade",
+      "body": "Refresh a familiar black, red or navy outfit with a metallic accent. Check phone fit, clasp, strap and selected finish. Compact clutches may not fit large phones."
+    },
+    {
+      "heading": "10. NIVEA Original Care Lip Balm — Lip preparation before lipstick",
+      "body": "Keep an everyday stick handy for winter lip-care touch-ups. Read ingredients and check the selected pack. Untinted balm does not provide lipstick colour. Alternatively, compare Minimalist Ceramides and Hyaluronic Lip Balm. Compare another lip-care formula. Check the current pack, directions and ingredients. Texture and tolerance vary."
+    },
+    {
+      "heading": "Three New Year fashion mistakes to avoid",
+      "body": "Avoid buying without checking movement and sitting comfort, relying on thin festive clothing outdoors, or over-accessorising a decorated dress. Try your full look, including shoes, layers and bag, before leaving home."
+    },
+    {
+      "heading": "What colours work for New Year 2027?",
+      "body": "Black, red, wine, emerald, silver and champagne gold are versatile choices. Brown and off-white work beautifully for understated dinners. Choose a colour that coordinates with your existing accessories."
+    },
+    {
+      "heading": "Can I wear jeans to a New Year party?",
+      "body": "For a casual house party, try dark jeans, a satin blouse or fitted knit and ankle boots. Confirm the dress code for formal venues."
+    },
+    {
+      "heading": "What if delivery is too late?",
+      "body": "Confirm availability, selected size, return terms and delivery estimate for your PIN code. Keep a backup outfit from your own wardrobe instead of relying on a last-minute order."
+    },
+    {
+      "heading": "Final countdown checklist",
+      "body": "Choose the venue, layers, fit, shoes and one statement accessory. Buy only the item that solves a specific styling problem. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "SERA red shimmer evening dress",
+      "bestFor": "Cocktail celebrations",
+      "benefit": "Let red shimmer supply the focal point; pair with a neutral bag and simple earrings.",
+      "check": "Check bust, waist, hip, lining and hem length.",
+      "drawback": "Decorated edges may rub bare skin.",
+      "url": "https://www.amazon.in/dp/B0HHSJPR7N?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Vaararo V-neck jumpsuit",
+      "bestFor": "House parties and repeat wear",
+      "benefit": "A trouser-based alternative to a dress; pair with block heels or flats.",
+      "check": "Measure torso length, waist, hip and inseam; inspect fastening.",
+      "drawback": "One-piece fastenings can be less convenient than separates.",
+      "url": "https://www.amazon.in/dp/B0BF5XKSXW?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/61tsSnFip8L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Leriya sequin bodycon dress",
+      "bestFor": "Clubbing and DJ nights",
+      "benefit": "Pair with simple jewellery and shoes comfortable for dancing.",
+      "check": "Check stretch, lining and size chart; try sitting and moving.",
+      "drawback": "Close fits can limit movement if the fabric has little stretch.",
+      "url": "https://www.amazon.in/dp/B0G92SFVSX?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81titb5Z2PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Aahwan brown backless dress",
+      "bestFor": "Indoor dinner dates",
+      "benefit": "For understated evening styling, add gold-toned earrings and a wrap for the journey.",
+      "check": "Confirm back opening, bust fit and suitable innerwear.",
+      "drawback": "Open backs limit bra options and outdoor coverage.",
+      "url": "https://www.amazon.in/dp/B0DPX3NJN8?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81AyeR2i-ML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Miss Chase sleeveless off-white dress",
+      "bestFor": "Minimalist family celebrations",
+      "benefit": "Reuse with tonal accessories and a cardigan.",
+      "check": "Check opacity, armholes and bust measurements in daylight.",
+      "drawback": "Light fabric may show dark underlayers.",
+      "url": "https://www.amazon.in/dp/B0D7HXF7L4?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/910AcjObVYL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "HSR thermal fleece leggings",
+      "bestFor": "Cold outdoor celebrations",
+      "benefit": "Layer under a suitable dress or skirt, or with trousers when needed.",
+      "check": "Compare waist, inseam and fleece thickness.",
+      "drawback": "Thick lining may feel too warm indoors.",
+      "url": "https://www.amazon.in/dp/B0CQ8GC7TC?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81d7rbOKAhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Kaththai thermal-style translucent leggings",
+      "bestFor": "Alternative for dresses",
+      "benefit": "Compare if you prefer the appearance of translucent stockings.",
+      "check": "Confirm lining, footed or footless design and inside-leg fit.",
+      "drawback": "Translucent appearance does not establish insulation.",
+      "url": "https://www.amazon.in/dp/B0DS2SLBKC?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/51r7FP5Ht9L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Acrylic cardigan",
+      "bestFor": "Mild winter house parties",
+      "benefit": "Use a removable knit over a dress or jumpsuit.",
+      "check": "Check knit density, shoulder fit and washing directions.",
+      "drawback": "Acrylic may pill and warmth varies by construction.",
+      "url": "https://www.amazon.in/dp/B0H6BX87C9?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg"
+    },
+    {
+      "name": "Qube by Fort Collins women’s jacket (BE89402BT)",
+      "bestFor": "Outdoor party travel",
+      "benefit": "Compare a more substantial outer layer for cold journeys.",
+      "check": "Check lining and shoulder room with your planned layers.",
+      "drawback": "A close fit can restrict movement when layered.",
+      "url": "https://www.amazon.in/dp/B0FPBN6YP2?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/918PkXJi5-L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "SWI LABEL embroidered shawl",
+      "bestFor": "Ethnic or fusion partywear",
+      "benefit": "Drape over a plain kurta, saree or dress; coordinate with a colour you already wear.",
+      "check": "Confirm fibre, dimensions and care instructions.",
+      "drawback": "Decorative shawls may not protect against cold winds.",
+      "url": "https://www.amazon.in/dp/B083BWSPHP?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "SLARA silver glitter evening clutch",
+      "bestFor": "Last-minute accessory upgrade",
+      "benefit": "Refresh a familiar black, red or navy outfit with a metallic accent.",
+      "check": "Check phone fit, clasp, strap and selected finish.",
+      "drawback": "Compact clutches may not fit large phones.",
+      "url": "https://www.amazon.in/dp/B0FCMKRLPL?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/71j7uucrhFL._SY575_.jpg"
+    },
+    {
+      "name": "NIVEA Original Care Lip Balm",
+      "bestFor": "Lip preparation before lipstick",
+      "benefit": "Keep an everyday stick handy for winter lip-care touch-ups.",
+      "check": "Read ingredients and check the selected pack.",
+      "drawback": "Untinted balm does not provide lipstick colour.",
+      "url": "https://www.amazon.in/dp/B007E9JC7W?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51TQLJhBtEL._SL1000_.jpg"
+    },
+    {
+      "name": "Minimalist Ceramides and Hyaluronic Lip Balm",
+      "bestFor": "Alternative everyday lip care",
+      "benefit": "Compare another lip-care formula.",
+      "check": "Check the current pack, directions and ingredients.",
+      "drawback": "Texture and tolerance vary.",
+      "url": "https://www.amazon.in/dp/B0BJ6XPC77?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51HtHNQvRdL._SL1500_.jpg"
+    }
+  ]
+},
+{
   "slug": "new-years-eve-party-outfits-women-india-2027",
   "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
   "excerpt": "Find what to wear on 31 December 2026: compare ten party dresses, jumpsuits, winter layers, accessories and lip-care picks for Indian dinner, club, rooftop and house parties.",
@@ -1211,6 +1417,7 @@ export const guides: Guide[] = [
   "readTime": "6 min read",
   "productAsins": [],
   "related": [
+    "new-year-eve-party-outfits-women-india-2027",
     "new-years-eve-party-outfits-women-india-2027",
     "elegant-wedding-guest-outfits",
     "affordable-winter-outfits-for-women-in-india",

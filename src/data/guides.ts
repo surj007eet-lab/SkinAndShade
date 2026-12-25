@@ -1020,7 +1020,7 @@ export const guides: Guide[] = [
   "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
   "excerpt": "Find last-minute Christmas party outfits and New Year’s Eve looks for women in India: five dresses and jumpsuits, styling ideas for clothes you own, winter layering and delivery checks.",
   "kind": "fashion",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "readTime": "6 min read",
   "productAsins": [],
   "related": [
@@ -1037,11 +1037,15 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Last-minute Christmas party outfits from your own wardrobe",
-      "body": "If the party is tomorrow, make the clothes you already own the starting point. For a family lunch, wear a cream or off-white dress with a red scarf or your favourite cardigan. For an office Christmas party, try black trousers with a satin-look or solid-colour blouse and a small bag. For an evening dinner, add earrings and a dressy shoe to a familiar dark dress. Lay everything out tonight and try the entire look together; buying one missing piece is more useful than ordering a complete outfit that may not arrive."
+      "body": "For Christmas dinner tonight, start with black trousers and a blouse you already own. Add one pair of statement earrings and a small bag. If you’re wearing a shimmer dress instead, try a smooth wrap over it first. A loose knit can catch on sequins. Check that the wrap stays in place when you reach across the table."
     },
     {
       "heading": "Christmas lunch or family dinner",
       "body": "Try an off-white dress with a dark cardigan for a daytime get-together. For an indoor dinner where you want a dressier look, the brown backless dress works with a wrap you can take off when you get there."
+    },
+    {
+      "heading": "How to layer a party dress for a winter evening",
+      "body": "Put your base layer on under the dress and take a photo with flash. Check the neckline, straps and hem for visible edges. A backless dress leaves little room to hide a thermal top, so try a lined coat for the journey instead. For a rooftop countdown, test fleece tights with the shoes you plan to wear. If the toes feel cramped, switch shoes before leaving."
     },
     {
       "heading": "New Year’s Eve: sequins or a jumpsuit?",

@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { guides } from "@/data/guides";
+import { guideListingDate, guidesNewestFirst } from "@/data/guides";
 
 export const Route = createFileRoute("/guides/")({
   staticData: { sitemap: true },
@@ -26,11 +26,11 @@ function GuidesPage() {
         Beauty guides for everyday skin and hair concerns
       </h1>
       <p className="mt-4 text-muted-foreground">
-        Dry skin, oily skin, frizzy hair or dry lips? Start with a simple explanation, practical steps and optional products to compare. Fashion articles are in our Fashion section.
+        Dry skin, oily skin, frizzy hair or dry lips? Start with a simple explanation, practical steps and optional products to compare. Fashion articles are in our <Link to="/fashion" hash="fashion-articles" className="text-primary underline underline-offset-4">Fashion section</Link>.
       </p>
 
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
-        {guides.filter(g => g.kind !== "fashion").map((g) => (
+        {guidesNewestFirst("beauty").map((g) => (
           <li key={g.slug}>
             <Link
               to="/guides/$slug"
@@ -38,12 +38,12 @@ function GuidesPage() {
               className="block rounded-2xl border border-border bg-card p-4 h-full transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring"
             >
               <p className="text-xs text-muted-foreground">
-                {new Date(g.updated).toLocaleDateString("en-IN", {
+                {g.published ? "Published" : "Updated"} <time dateTime={guideListingDate(g)}>{new Date(guideListingDate(g) + "T00:00:00").toLocaleDateString("en-IN", {
                   day: "numeric",
                   month: "long",
                   year: "numeric",
-                })}{" "}
-                · Editorial update · {g.readTime}
+                })}</time>{" "}
+                · {g.readTime}
               </p>
               <h2 className="mt-2 text-xl font-semibold leading-snug text-card-foreground">
                 {g.title}

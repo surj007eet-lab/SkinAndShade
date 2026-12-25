@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/reel-render-validation.yml']
+    paths: ['.github/workflows/reel-render-validation.yml', 'automation/social_reel.py', 'automation/product_*.py', 'automation/campaign_tracks.py', 'automation/test_product_creatives.py']
 permissions:
   contents: read
 jobs:
@@ -28,13 +28,17 @@ jobs:
               assert script, name
               compile(textwrap.dedent(script.group(1)),name,'exec')
               print('Production script syntax verified:',name)
-          render_reel('8 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks','preview/reel.mp4','instagram','validation',slug='best-winter-jackets-for-women-india')
+          from automation.test_product_creatives import fixture_photos, SLUG, SLOT
+          import unittest
+          suite=unittest.defaultTestLoader.loadTestsFromName('automation.test_product_creatives')
+          assert unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+          render_reel('TEST ONLY product layout','preview/reel.mp4','instagram',SLOT,slug=SLUG,photos=fixture_photos(SLUG,'instagram',SLOT))
           import subprocess,hashlib
           def frame(at):
               return subprocess.check_output(['ffmpeg','-v','error','-ss',str(at),'-i','preview/reel.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
           assert hashlib.sha256(frame(.1)).digest()!=hashlib.sha256(frame(.7)).digest()
-          assert hashlib.sha256(frame(1)).digest()!=hashlib.sha256(frame(2)).digest()
-          print('Independent motion verified within first scene; silent six-scene preview completed; no publication.')
+          assert hashlib.sha256(frame(.25)).digest()!=hashlib.sha256(frame(.8)).digest()
+          print('Independent motion verified within first scene; silent six-scene fixture preview completed; not a real campaign; no publication.')
           PY
       - uses: actions/upload-artifact@v4
         with:

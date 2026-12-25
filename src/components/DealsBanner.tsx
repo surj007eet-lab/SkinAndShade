@@ -254,8 +254,8 @@ export function DealsBanner() {
   return (
     <section className="deals-banner" aria-labelledby="home-deals-heading">
       <div className="shopping-heading">
-        <h2 id="home-deals-heading">The Deals Edit</h2>
-        <Link to="/deals" className="shopping-more inline-flex items-center gap-1">View all deals <ArrowRight size={15} aria-hidden /></Link>
+        <h2 id="home-deals-heading">Seasonal offers & everyday finds</h2>
+        <Link to="/deals" className="shopping-more inline-flex items-center gap-1">Explore current offers <ArrowRight size={15} aria-hidden /></Link>
       </div>
       <DealsCarousel campaigns={campaigns} offers={offers} />
       <AffiliateNotice compact />

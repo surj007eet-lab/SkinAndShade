@@ -48,3 +48,8 @@ These historical design notes are retained for reference; the active operating p
 - Strengthen buying guides, category SEO, affiliate disclosures, privacy and technical SEO.
 - Add individually verified fashion products and category-specific affiliate links when provided; avoid implying generic Amazon catalogue links are curated product selections.
 - Keep Beauty and Fashion product catalogues separate: beauty products never appear in Fashion listings, fashion products never appear in Beauty filters/grids. Fashion has its own /fashion page with six subcategory tiles and 5 planned occasion/style article topics; publish articles only when written and reviewed.
+
+## Quality-first conversion sprint — 25 December 2026
+- Occasion versus season: separate one daily occasion slot and one seasonal slot on LinkedIn and Instagram; Facebook rotates a distinct occasion or seasonal creative. The 25 Dec–2 Jan dated plan lives in automation/campaign_tracks.py. Research and maintain the next seven days; preserve the owner’s fourteen-day occasion lead time rule.
+- Homepage begins with Shop by occasion and actual catalogue products, with Winter picks and buying guides next, then seasonal offers. Do not introduce prices or unverified discounts.
+- Product-first quality gates: exact social-cleared real product photos, no stock fallback, no crop or text overlap, fresh cover and distinct product set, captions naming visible products, correct live URL/UTM; hold rather than publish poor creative. Verify publication IDs and referral outcomes. Existing platform scope and owner manual responsibilities remain unchanged.

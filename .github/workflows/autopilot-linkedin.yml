@@ -71,36 +71,27 @@ jobs:
                       print('Already published:',slot,record.get('post_id'))
                       return
                   raise RuntimeError('Unresolved prior attempt for '+slot+'; verify before retrying')
-              source=pathlib.Path('src/data/guides.ts').read_text()
-              from automation.linkedin_creative import COPY, caption_for, render_linkedin, seasonal_priority, campaign_revision, eligible_for_campaign, copy_for
-              sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
-              entries=[]
-              for section in sections:
-                  match=re.match(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"',section)
-                  title_match=re.search(r'(?:"title"|\btitle)\s*:\s*"([^"\n]+)"',section)
-                  if match and title_match and match[1] in COPY: entries.append((match[1],title_match[1]))
-              entries=list(dict(entries).items())
-              if not entries: raise RuntimeError('No article entries found')
-              used=[v.get('slug') for v in history.values()]
-              office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-              candidates=sorted(entries,key=lambda x:(-1 if slot=='2026-12-21-pm' and x[0]=='winter-office-outfits-for-women-india' and not any(v.get('slug')==x[0] and k.startswith(str(day)) for k,v in history.items()) else seasonal_priority(x[0], day, used, [v.get('campaign_revision') for v in history.values()]), 0 if x[0]=='best-thermal-wear-for-women-india' and x[0] not in used else 1 if x[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if x[0]=='best-face-moisturizers-for-dry-skin-winter-india' and x[0] not in used else 3,used.count(x[0]),x[0]))
-              today={v.get('slug') for k,v in history.items() if k.startswith(str(day))}
-              for slug,title in candidates:
-                  if slug in today: continue
-                  if not eligible_for_campaign(slug, day): continue
-                  if campaign_revision(slug, day).startswith('holiday-') and any(v.get('campaign_revision')==campaign_revision(slug, day) for v in history.values()): continue
-                  url='https://skinandshade.shop/guides/'+slug
-                  r=requests.get(url,timeout=20)
-                  if r.status_code==200 and slug in r.text and not re.search(r'<title>[^<]*(?:404|not found)',r.text,re.I): break
-              else: raise RuntimeError('No live article verified')
+              from automation.campaign_tracks import planned_slug, planned_track, hook_for
+              from automation.product_assets import select_photos, _sections, _field
+              from automation.product_caption import product_caption
+              from automation.linkedin_creative import render_linkedin
+              slug=planned_slug(day,slot,"linkedin")
+              track=planned_track(day,slot,"linkedin")
+              title=_field(_sections()[slug],"title")
+              url='https://skinandshade.shop/guides/'+slug
+              r=requests.get(url,timeout=20)
+              if not r.ok or slug not in r.text or re.search(r'<title>[^<]*(?:404|not found)',r.text,re.I):
+                  raise RuntimeError('Planned guide is not live')
+              photos=select_photos(slug,"linkedin",slot)
+              if not all(p.asin in r.text for p in photos): raise RuntimeError('Product not verified in live guide')
               headers={'Authorization':'Bearer '+os.environ['LINKEDIN_ACCESS_TOKEN']}
               r=requests.get('https://api.linkedin.com/v2/userinfo',headers=headers,timeout=20)
               if not r.ok: raise RuntimeError('LinkedIn identity HTTP '+str(r.status_code))
               author='urn:li:person:'+r.json()['sub']
-              caption=caption_for(slug,url,slot)
-              print('Quality hook:',copy_for(slug, slot)[0],copy_for(slug, slot)[1])
+              caption=product_caption(slug,url,slot,"linkedin",photos)
+              print('Quality hook:',hook_for(str(day),slot,'linkedin'),track)
               def save(status,post_id=''):
-                  history[slot]={'campaign_revision':campaign_revision(slug, day),'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_id':photo_id,'hook':copy_for(slug, slot)[0]+' '+copy_for(slug, slot)[1],'creative_version':'conversion-v2','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+                  history[slot]={'campaign_revision':str(day)+'-'+track+'-'+slug,'slug':slug,'status':status,'post_id':post_id,'title':title,'photo_sources':photo_sources,'product_asins':[p.asin for p in photos],'track':track,'hook':hook_for(str(day),slot,'linkedin'),'creative_version':'product-first-v3','recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
                   state.parent.mkdir(exist_ok=True)
                   state.write_text(json.dumps(history,indent=2)+'\n')
                   subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)
@@ -112,7 +103,7 @@ jobs:
                       if subprocess.run(['git','push']).returncode==0: break
                       time.sleep(2+attempt*3)
                   else: raise RuntimeError('State push failed after retry; inspect before republishing')
-              photo_id=render_linkedin(slug,title,'/tmp/linkedin-creative.jpg',slot)
+              photo_sources=render_linkedin(slug,title,'/tmp/linkedin-creative.jpg',slot,photos=photos)
               registration=requests.post('https://api.linkedin.com/v2/assets?action=registerUpload',headers={**headers,'X-Restli-Protocol-Version':'2.0.0'},json={'registerUploadRequest':{'recipes':['urn:li:digitalmediaRecipe:feedshare-image'],'owner':author,'serviceRelationships':[{'relationshipType':'OWNER','identifier':'urn:li:userGeneratedContent'}]}},timeout=30)
               if not registration.ok: raise RuntimeError('LinkedIn image registration HTTP '+str(registration.status_code))
               value=registration.json()['value']
@@ -134,7 +125,7 @@ jobs:
           for suffix in due:
               try: main(suffix)
               except Exception as e:
-                  print('Slot failed:',suffix,type(e).__name__,flush=True)
+                  print('Slot held/failed:',suffix,type(e).__name__,str(e) if 'Slot held:' in str(e) or 'dated occasion/season plan' in str(e) else '',flush=True)
                   failures.append(suffix)
           if failures: raise SystemExit('Unrecovered LinkedIn slots: '+','.join(failures))
           PY

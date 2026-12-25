@@ -1,0 +1,51 @@
+name: Product-first quality gate
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'automation/**'
+      - '.github/workflows/product-quality.yml'
+      - '.github/workflows/autopilot-*.yml'
+      - '.github/workflows/facebook-publish-test.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow requests
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python -m unittest automation.test_product_creatives -v
+      - name: Render real approved product previews (no publication)
+        run: |
+          python - <<'PYTEST'
+          from automation.product_assets import select_photos
+          from automation.social_reel import render_reel
+          from automation.linkedin_creative import render_linkedin
+          from automation.campaign_tracks import TRACK_PLAN
+          day='2026-12-25'
+          for suffix, slug in zip(('am','pm'), TRACK_PLAN[day]):
+              slot=day+'-'+suffix
+              photos=select_photos(slug,'instagram',slot,history={})
+              render_reel(slug,'preview/instagram-'+suffix+'.mp4','instagram',slot,slug,photos=photos)
+              photos=select_photos(slug,'linkedin',slot,history={})
+              render_linkedin(slug,slug,'preview/linkedin-'+suffix+'.jpg',slot,photos=photos)
+          from automation.campaign_tracks import planned_slug
+          slot=day+'-pm'; slug=planned_slug(day,slot,'facebook')
+          photos=select_photos(slug,'facebook',slot,history={})
+          render_reel(slug,'preview/facebook.mp4','facebook',slot,slug,photos=photos)
+          PYTEST
+      - uses: actions/upload-artifact@v4
+        with:
+          name: product-first-real-previews
+          path: preview/
+          retention-days: 7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build

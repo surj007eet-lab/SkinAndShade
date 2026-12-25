@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/linkedin-creative-validation.yml']
+    paths: ['.github/workflows/linkedin-creative-validation.yml', 'automation/linkedin_creative.py', 'automation/product_*.py', 'automation/campaign_tracks.py']
 permissions:
   contents: read
 jobs:
@@ -33,15 +33,16 @@ jobs:
               if m and t: entries[m[1]]=t[1]
           assert set(entries)<=set(COPY),set(entries)-set(COPY)
           print('Article-specific hooks covered:',len(entries))
-          p=pathlib.Path('preview');p.mkdir()
-          for slug in ('dandruff-or-dry-scalp','best-body-lotions-for-dry-skin-in-winter-india','budget-serums-that-actually-work'):
-              url='https://skinandshade.shop/guides/'+slug
-              caption=caption_for(slug,url,'2026-12-13-preview')
-              assert 'utm_source=linkedin' in caption and 'Affiliate disclosure' in caption
-              (p/(slug+'.txt')).write_text(caption)
-              render_linkedin(slug,entries[slug],p/(slug+'.jpg'),'2026-12-13-preview')
-              print('Preview:',slug)
-          print('Preview only; no publication')
+          from automation.test_product_creatives import fixture_photos, SLUG, SLOT
+          from automation.product_caption import product_caption
+          p=pathlib.Path('preview');p.mkdir(exist_ok=True)
+          photos=fixture_photos(SLUG,'linkedin',SLOT)
+          url='https://skinandshade.shop/guides/'+SLUG
+          caption=product_caption(SLUG,url,SLOT,'linkedin',photos)
+          assert 'utm_source=linkedin' in caption and 'affiliate links' in caption
+          (p/'TEST-ONLY-caption.txt').write_text(caption)
+          render_linkedin(SLUG,entries[SLUG],p/'TEST-ONLY-layout.jpg',SLOT,photos=photos)
+          print('Fixture preview only; publication never attempted')
           PY
       - uses: actions/upload-artifact@v4
         with:

@@ -29,7 +29,7 @@ function GuidePage() {
   const hasPicks = fashionPicks.length > 0 || catalogue.length > 0;
   const hasMore = (fashionPicks.length || catalogue.length) > topCount;
   return <main id="main-content" className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-    <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-primary"><Link to="/">Home</Link><span aria-hidden>/</span><Link to={guide.kind === "fashion" ? "/fashion" : "/guides"}>{guide.kind === "fashion" ? "Fashion" : "Beauty guides"}</Link><span aria-hidden>/</span><span className="text-muted-foreground">{guide.title}</span></nav>
+    <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-primary"><Link to="/">Home</Link><span aria-hidden>/</span>{guide.kind === "fashion" ? <Link to="/fashion" hash="fashion-articles">Fashion articles</Link> : <Link to="/guides">Beauty guides</Link>}<span aria-hidden>/</span><span className="text-muted-foreground">{guide.title}</span></nav>
     <article>
       <p className="mt-4 text-xs text-muted-foreground">Editorially updated <time dateTime={guide.updated}>{new Date(guide.updated + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · {guide.readTime}</p>
       <h1 className="mt-3 text-2xl font-semibold leading-tight text-primary sm:text-4xl">{guide.title}</h1>

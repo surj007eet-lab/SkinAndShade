@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/reel-render-validation.yml', 'automation/social_reel.py', 'automation/product_*.py', 'automation/campaign_tracks.py', 'automation/test_product_creatives.py']
+    paths: ['.github/workflows/reel-render-validation.yml', 'automation/social_reel.py', 'automation/approved-occasion-instrumental.m4a.b64', 'automation/product_*.py', 'automation/campaign_tracks.py', 'automation/test_product_creatives.py']
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,7 @@ jobs:
               return subprocess.check_output(['ffmpeg','-v','error','-ss',str(at),'-i','preview/reel.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
           assert hashlib.sha256(frame(.1)).digest()!=hashlib.sha256(frame(.7)).digest()
           assert hashlib.sha256(frame(.25)).digest()!=hashlib.sha256(frame(.8)).digest()
-          print('Independent motion verified within first scene; silent four-scene fixture preview completed; not a real campaign; no publication.')
+          print('Independent motion verified within first scene; four-scene fixture preview with approved original soundtrack completed; not a real campaign; no publication.')
           PY
       - uses: actions/upload-artifact@v4
         with:

@@ -312,8 +312,8 @@
   "2026-12-25-am": {
     "campaign_revision": "2026-12-25-occasion-christmas-new-year-party-outfits-for-women-india",
     "slug": "christmas-new-year-party-outfits-for-women-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7542120826775621633",
     "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -328,6 +328,6 @@
     "track": "occasion",
     "hook": "Christmas dinner look?",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-25T12:25:29.386701+05:30"
+    "recorded_at": "2026-12-25T12:25:31.274035+05:30"
   }
 }

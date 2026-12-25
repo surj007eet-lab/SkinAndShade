@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Heart } from "lucide-react";
 import { products, amazonUrl } from "@/data/products";
 import { guides } from "@/data/guides";
 import { DealsBanner } from "@/components/DealsBanner";
+import { OccasionEdit } from "@/components/OccasionEdit";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { ShoppingPick, ShoppingGrid } from "@/components/ShoppingPick";
 
@@ -73,7 +74,7 @@ function Home() {
         </div>
         <div className="shopping-hero-art"><img src="/winter-style-inspiration.jpg" alt="Illustrative winter outfit inspiration" fetchPriority="high" width={620} height={150} className="shopping-hero-image"/><span>Style inspiration</span></div>
       </section>
-      <DealsBanner />
+      <OccasionEdit />
       <section className="shopping-section" aria-labelledby="seasonal-heading">
         <div className="shopping-heading"><h2 id="seasonal-heading">Winter picks</h2><Link to="/fashion/$category" params={{category:"winter"}} className="shopping-more">View all →</Link></div>
         <AffiliateNotice compact />
@@ -83,6 +84,7 @@ function Home() {
         <div className="shopping-heading"><h2 id="winter-guides">Winter buying guides</h2><a href="/fashion#fashion-articles" className="shopping-more">All guides →</a></div>
         <div className="grid gap-3 md:grid-cols-3">{winterGuides.map(g => <Link key={g.slug} to="/guides/$slug" params={{slug:g.slug}} className="shopping-guide-link">{g.fashionPicks?.find(p=>p.image)?.image && <img src={g.fashionPicks.find(p=>p.image)?.image} alt="" width={96} height={96} loading="lazy"/>}<span>{g.title}<small>Read guide →</small></span></Link>)}</div>
       </section>
+      <DealsBanner />
       <section className="mx-auto max-w-6xl px-5 pt-16 sm:px-6" aria-labelledby="fashion-heading">
         <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-primary">Find your look</p><h2 id="fashion-heading" className="mt-2 text-3xl font-semibold text-primary sm:text-4xl">What are you dressing for?</h2><p className="mt-3 max-w-2xl text-muted-foreground">A family function, a workday or a quiet weekend? Start with what feels right for you.</p></div><Link to="/fashion" className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">See all fashion <ArrowRight size={16}/></Link></div>
         <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-6">

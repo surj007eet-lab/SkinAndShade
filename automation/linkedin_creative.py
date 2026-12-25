@@ -1,9 +1,4 @@
 """Article-specific LinkedIn hooks, truthful value propositions and tracked CTAs."""
-import hashlib, pathlib, textwrap
-from io import BytesIO
-import requests
-from PIL import Image, ImageDraw, ImageFont, ImageOps
-from automation.social_creative import topic
 
 # Each entry is grounded in the corresponding published guide. No claimed testing,
 # current prices, discounts or guaranteed results. Unknown articles fail closed.
@@ -331,69 +326,15 @@ def caption_for(slug, url, slot):
     tracked=url+'?utm_source=linkedin&utm_medium=organic_social&utm_campaign=shopping_guides&utm_content='+slot
     return first+'\n'+second+'\n\n'+value+'\n\n'+cta+': '+tracked+'\n\nAffiliate disclosure: Our website contains affiliate links.\n#SkinAndShade #'+tags.replace(' ',' #')
 
-def render_linkedin(slug,title,path,slot):
-    first,second,value,cta,tags=copy_for(slug, slot)
-    try:
-        ids,label,_,_=topic(title)
-    except ValueError:
-        if slug not in ('what-to-wear-to-a-job-interview','choosing-fabrics-for-indian-summers','building-a-versatile-everyday-wardrobe'): raise
-        ids,label=[7222947,18512526,10815475] if 'interview' in slug else [28917076,8989483,8368060,14271734], 'STYLE GUIDE'
-    # Prefer beauty imagery over winter clothing for skincare titles.
-    if 'skin' in slug and 'winter' in slug and 'body-lotions' not in slug:
-        ids=[8101520,6167442,8102135,8015466,7691110,6167446]
-    seed=int(hashlib.sha256((slug+slot).encode()).hexdigest()[:8],16)
-    ids=ids[seed%len(ids):]+ids[:seed%len(ids)]
-    photo=None
-    for asset in ids:
-        try:
-            response=requests.get(f'https://images.pexels.com/photos/{asset}/pexels-photo-{asset}.jpeg?auto=compress&cs=tinysrgb&w=1600',timeout=15)
-            response.raise_for_status()
-            with Image.open(BytesIO(response.content)) as im:
-                im.load()
-                if min(im.size)<600: continue
-                photo=ImageOps.exif_transpose(im).convert('RGB')
-                break
-        except (requests.RequestException,OSError,ValueError): continue
-    if photo is None: raise RuntimeError('No relevant photo; skip rather than publish placeholder')
-    bg,ink,accent=[('#FFF6EA','#291D24','#85254F'),('#F3F1EA','#1E332C','#365D4C'),('#FAEBDD','#39251D','#985436')][seed%3]
-    canvas=Image.new('RGB',(1080,1350),bg)
-    d=ImageDraw.Draw(canvas)
-    def font(n,bold=True):
-        return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if bold else '')+'.ttf',n)
-    def wrapped(t,rect,size,color,bold=True):
-        x,y,w,h=rect
-        while size>=20:
-            f=font(size,bold); lines=[]; line=''
-            for word in t.split():
-                test=(line+' '+word).strip()
-                if line and d.textlength(test,font=f)>w: lines.append(line);line=word
-                else: line=test
-            if line: lines.append(line)
-            step=int(size*1.2)
-            if len(lines)*step<=h and all(d.textlength(l,font=f)<=w for l in lines): break
-            size-=2
-        else: raise RuntimeError('Headline does not fit')
-        for i,l in enumerate(lines): d.text((x,y+i*step),l,font=f,fill=color,anchor='lt')
-    # Two distinct compositions: image-first or headline-first. Both use large type.
-    d.rectangle((0,0,1080,88),fill=accent)
-    wrapped('SKINANDSHADE / '+label,(52,25,976,56),31,'white')
-    if seed%2:
-        canvas.paste(ImageOps.fit(photo,(1080,620),method=Image.Resampling.LANCZOS,centering=(.5,.4)),(0,88))
-        d=ImageDraw.Draw(canvas)
-        wrapped(first,(55,740,970,170),76,ink)
-        wrapped(second,(55,925,970,152),52,accent)
-        d.rectangle((0,667,1080,708),fill=ink)
-        wrapped('EDITORIAL INSPIRATION • NOT A PRODUCT PHOTO',(52,675,976,30),25,'white')
-    else:
-        wrapped(first,(55,125,970,180),78,ink)
-        wrapped(second,(55,325,970,125),55,accent)
-        canvas.paste(ImageOps.fit(photo,(1080,600),method=Image.Resampling.LANCZOS,centering=(.5,.4)),(0,460))
-        d=ImageDraw.Draw(canvas)
-        d.rectangle((0,1020,1080,1060),fill=ink)
-        wrapped('EDITORIAL INSPIRATION • NOT A PRODUCT PHOTO',(52,1028,976,30),25,'white')
-    d.rounded_rectangle((50,1100,1030,1210),radius=20,fill=accent)
-    wrapped(cta+' →',(83,1132,900,60),43,'white')
-    wrapped('skinandshade.shop',(55,1250,970,70),50,ink)
-    canvas.save(path,'JPEG',quality=93,optimize=True)
-    print('LinkedIn creative validated: article-specific headline, CTA, photo source',asset)
-    return str(asset)
+def render_linkedin(slug,title,path,slot, *, photos=None):
+    from automation.campaign_tracks import planned_slug, planned_track, hook_for
+    from automation.product_assets import select_photos
+    from automation.product_layout import linkedin_frame
+    day=slot[:10]
+    if slug!=planned_slug(day,slot,"linkedin"):
+        raise RuntimeError("Guide does not match the dated occasion/season track")
+    photos=photos if photos is not None else select_photos(slug,"linkedin",slot)
+    if len(photos)!=3 or len({p.asin for p in photos})!=3 or len({p.fingerprint for p in photos})!=3:
+        raise RuntimeError("Need three distinct photo assets")
+    linkedin_frame(planned_track(day,slot,"linkedin"),hook_for(day,slot,"linkedin"),photos,"Compare the real picks →",path)
+    return [p.source for p in photos]

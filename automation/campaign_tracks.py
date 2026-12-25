@@ -1,0 +1,65 @@
+"""Owner-approved daily occasion/season pair. Dates are IST, not generic rotation."""
+from datetime import date
+
+PARTY = "christmas-new-year-party-outfits-for-women-india"
+GIFTS = "affordable-beauty-gift-sets-for-women"
+WEDDING = "elegant-wedding-guest-outfits"
+
+# Each pair is (occasion guide, seasonal guide). Maintain a rolling dated plan
+# from verified product/keyword research. Expired or unplanned days fail closed.
+TRACK_PLAN = {
+    "2026-12-25": (PARTY, "best-thermal-wear-for-women-india"),
+    "2026-12-26": (PARTY, "winter-travel-accessories-for-women-india"),
+    "2026-12-27": (PARTY, "winter-cardigans-sweaters-for-women-india"),
+    "2026-12-28": (GIFTS, "dry-lips-everyday-care"),
+    "2026-12-29": (PARTY, "best-winter-jackets-for-women-india"),
+    "2026-12-30": (PARTY, "best-face-moisturizers-for-dry-skin-winter-india"),
+    "2026-12-31": (PARTY, "fleece-lined-winter-leggings-stockings-for-women-india"),
+    "2027-01-01": (GIFTS, "best-body-lotions-for-dry-skin-in-winter-india"),
+    "2027-01-02": (WEDDING, "winter-office-outfits-for-women-india"),
+}
+
+# Short fresh hooks, grounded in the same live product guides.
+OCCASION_HOOKS = {
+    "2026-12-25": "Christmas dinner look?",
+    "2026-12-26": "New Year plans? Pick your outfit.",
+    "2026-12-27": "Sequins or a jumpsuit?",
+    "2026-12-28": "New Year beauty gift ideas",
+    "2026-12-29": "Dinner or rooftop countdown?",
+    "2026-12-30": "One statement outfit for NYE",
+    "2026-12-31": "Last-minute party styling",
+    "2027-01-01": "A thoughtful New Year gift",
+    "2027-01-02": "Winter wedding guest looks",
+}
+SEASON_HOOKS = {
+    "2026-12-25":"Cold outside? Start with thermals",
+    "2026-12-26":"Heading on a winter trip?",
+    "2026-12-27":"Cardigan or pullover?",
+    "2026-12-28":"Dry lips in winter?",
+    "2026-12-29":"Which winter jacket fits your day?",
+    "2026-12-30":"Winter skin feeling dry?",
+    "2026-12-31":"Fleece tights for chilly evenings?",
+    "2027-01-01":"Winter body-care picks",
+    "2027-01-02":"Warm looks for the office",
+}
+
+def planned_track(day, slot, platform):
+    day = str(day)
+    if platform == "facebook":
+        # One daily slot: alternate occasion and season, and use a distinct
+        # composition and product order, not the Instagram file.
+        return "occasion" if date.fromisoformat(day).day % 2 else "season"
+    if not str(slot).endswith(("-am", "-pm")):
+        raise ValueError("Expected a dated AM or PM slot")
+    return "occasion" if str(slot).endswith("-am") else "season"
+
+def planned_slug(day, slot, platform):
+    day = str(day)
+    pair = TRACK_PLAN.get(day)
+    if not pair:
+        raise RuntimeError("No dated occasion/season plan; hold slot for research")
+    return pair[0 if planned_track(day, slot, platform) == "occasion" else 1]
+
+def hook_for(day, slot, platform):
+    table = OCCASION_HOOKS if planned_track(day, slot, platform) == "occasion" else SEASON_HOOKS
+    return table[str(day)]

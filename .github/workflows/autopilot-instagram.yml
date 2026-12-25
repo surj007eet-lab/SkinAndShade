@@ -74,27 +74,21 @@ jobs:
               base='https://graph.facebook.com/v25.0/'
               account=os.environ['INSTAGRAM_ACCOUNT_ID']
               headers={'Authorization':'Bearer '+os.environ['INSTAGRAM_ACCESS_TOKEN']}
-              source=pathlib.Path('src/data/guides.ts').read_text()
-              from automation.social_creative import topic
+              from automation.campaign_tracks import planned_slug, planned_track
+              from automation.product_assets import select_photos, _sections, _field
+              from automation.product_caption import product_caption
               from automation.social_reel import render_reel, CREATIVE_VERSION
-              from automation.linkedin_creative import COPY, seasonal_priority, campaign_revision, eligible_for_campaign, copy_for
-              entries=list(dict(re.findall(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"\s*,\s*(?:"title"|title)\s*:\s*"([^"\n]+)"',source)).items())
-              recent=[v.get('article','').rsplit('/',1)[-1] for v in history.values()]
-              today={v.get('article','').rsplit('/',1)[-1] for k,v in history.items() if k.startswith(day)}
-              office_refresh_seen=any(v.get('campaign_revision')=='winter-office-2026-12-13' for v in history.values())
-              candidates=sorted(entries,key=lambda item:(seasonal_priority(item[0], day, recent, [v.get('campaign_revision') for v in history.values()]), 0 if item[0]=='best-thermal-wear-for-women-india' and item[0] not in recent else 1 if item[0]=='winter-office-outfits-for-women-india' and not office_refresh_seen else 2 if item[0]=='best-face-moisturizers-for-dry-skin-winter-india' and item[0] not in recent else 3,recent.count(item[0]),item[0]))
-              for slug,title in candidates:
-                  if slug in today: continue
-                  if not eligible_for_campaign(slug, day): continue
-                  if campaign_revision(slug, day).startswith('holiday-') and any(v.get('campaign_revision')==campaign_revision(slug, day) for v in history.values()): continue
-                  try: ids,label,headline,tip=topic(title)
-                  except ValueError: continue
-                  url='https://skinandshade.shop/guides/'+slug
-                  response=requests.get(url,timeout=20)
-                  if response.ok and slug in response.text and not re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I): break
-              else: raise SystemExit('No distinct live article with a relevant editorial photo')
+              slug=planned_slug(day,slot,"instagram")
+              track=planned_track(day,slot,"instagram")
+              title=_field(_sections()[slug],"title")
+              url='https://skinandshade.shop/guides/'+slug
+              response=requests.get(url,timeout=20)
+              if not response.ok or slug not in response.text or re.search(r'<title>[^<]*(?:404|not found)',response.text,re.I):
+                  raise RuntimeError('Planned guide is not live')
+              photos=select_photos(slug,"instagram",slot)
+              if not all(p.asin in response.text for p in photos): raise RuntimeError('Product not verified in live guide')
               graphic=pathlib.Path('/tmp/instagram-reel.mp4')
-              sources=render_reel(title,graphic,'instagram',slot,slug=slug)
+              sources=render_reel(title,graphic,'instagram',slot,slug=slug,photos=photos)
               # Normalize the concatenated animation to a single Instagram-compatible encode.
               normalized=graphic.with_name('instagram-compatible.mp4')
               subprocess.run(['ffmpeg','-v','error','-y','-i',str(graphic),'-map','0:v:0','-map','0:a:0','-c:v','libx264','-preset','veryfast','-profile:v','high','-level:v','4.1','-pix_fmt','yuv420p','-r','30','-fps_mode','cfr','-t','20','-g','60','-keyint_min','60','-sc_threshold','0','-flags','+cgop','-crf','23','-maxrate','8M','-bufsize','16M','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-movflags','+faststart',str(normalized)],check=True)
@@ -107,8 +101,7 @@ jobs:
                   raise SystemExit('Instagram normalized video validation failed')
               print('Instagram normalized video:',v.get('profile'),v.get('level'),v.get('avg_frame_rate'),'bytes',graphic.stat().st_size)
               image=sources[0]
-              hook,subhook,value,cta,tags=copy_for(slug, slot, (title,'Check before buying.',tip,'Read the guide','ShoppingGuide'))
-              caption=hook+'\n'+subhook+'\n\n'+value+'\n\n'+cta+' — skinandshade.shop (link in bio).\n\nEditorial inspiration, not a product photograph. Our website contains affiliate links. #SkinAndShade #'+tags.replace(' ',' #')
+              caption=product_caption(slug,url,slot,"instagram",photos)
               def call(method,path,**kwargs):
                   r=requests.request(method,base+path,headers=headers,timeout=30,**kwargs)
                   if not r.ok:
@@ -119,7 +112,7 @@ jobs:
                       raise SystemExit(1)
                   return r.json()
               def save(status,media_id='',permalink=''):
-                  history[slot]={'campaign_revision':campaign_revision(slug, day),'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
+                  history[slot]={'campaign_revision':day+'-'+track+'-'+slug,'status':status,'media_id':media_id,'article':url,'image':image,'photo_sources':sources,'product_asins':[p.asin for p in photos],'track':track,'format':'reel','creative_version':CREATIVE_VERSION,'voiceover':False,'title':title,'permalink':permalink,'recorded_at':datetime.datetime.now(ZoneInfo('Asia/Kolkata')).isoformat()}
                   state.parent.mkdir(exist_ok=True)
                   state.write_text(json.dumps(history,indent=2)+'\n')
                   subprocess.run(['git','config','user.name','github-actions[bot]'],check=True)

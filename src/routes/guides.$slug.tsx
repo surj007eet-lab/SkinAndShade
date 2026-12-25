@@ -1,3 +1,4 @@
+import { featuredVisualSort, listingAsin } from "@/data/visual-merchandising";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { guides } from "@/data/guides";
 import { products } from "@/data/products";
@@ -20,9 +21,9 @@ export const Route = createFileRoute("/guides/$slug")({
 });
 function GuidePage() {
   const guide = Route.useLoaderData();
-  const fashionPicks = [...new Map((guide.fashionPicks ?? []).map(p => [p.url, p])).values()];
+  const fashionPicks = featuredVisualSort([...new Map((guide.fashionPicks ?? []).map(p => [p.url, p])).values()], p=>listingAsin(p.url), guide.slug);
   const asins = [...new Set([...guide.productAsins, ...guide.blocks.flatMap(block => block.productAsin ? [block.productAsin] : [])])];
-  const catalogue = asins.flatMap(asin => products.filter(p => p.asin === asin));
+  const catalogue = featuredVisualSort(asins.flatMap(asin => products.filter(p => p.asin === asin)),p=>p.asin,guide.slug);
   const fullCompare = guide.slug === "dry-lips-everyday-care" || fashionPicks.some(p => p.topPick);
   const topCount = fullCompare ? Math.max(fashionPicks.length, catalogue.length) : 4;
   const hasPicks = fashionPicks.length > 0 || catalogue.length > 0;
@@ -78,4 +79,5 @@ function GuidePage() {
     <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Continue reading</h2><ul className="mt-4 space-y-3">{guide.related.map(slug => { const related = guides.find(g => g.slug === slug); return related ? <li key={slug}><Link to="/guides/$slug" params={{slug}} className="text-primary underline">{related.title}</Link></li> : null; })}</ul>{guide.kind === "fashion" ? <p className="mt-5"><Link to="/fashion" className="text-primary underline">Explore fashion collections</Link> · <Link to="/fashion/ethnic" className="text-primary underline">Ethnic wear</Link> · <Link to="/fashion/western" className="text-primary underline">Western wear</Link></p> : <p className="mt-5"><Link to="/skincare" className="text-primary underline">Skincare</Link> · <Link to="/sunscreen" className="text-primary underline">Sunscreen</Link> · <Link to="/serums" className="text-primary underline">Serums</Link> · <Link to="/moisturizers" className="text-primary underline">Moisturizers</Link></p>}</section>
   </main>;
 }
+
 

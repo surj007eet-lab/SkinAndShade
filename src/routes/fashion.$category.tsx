@@ -1,3 +1,4 @@
+import { featuredVisualSort } from "@/data/visual-merchandising";
 import { guides } from "@/data/guides";
 import { useState } from "react";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
@@ -196,7 +197,7 @@ function FashionCategoryContent({category}: {category:string}) {
     return <main className="mx-auto max-w-6xl px-4 py-16"><h1 className="text-3xl font-semibold text-primary">Category not found</h1><Link to="/fashion" className="mt-6 inline-block underline">Browse Fashion categories</Link></main>;
   }
   if (category === "everyday" || category === "formal" || category === "winter" || category === "accessories") {
-    const currentProducts = category === "formal" ? formalProducts : category === "winter" ? winterProducts : category === "accessories" ? accessoryProducts : everydayProducts;
+    const currentProducts = featuredVisualSort(category === "formal" ? formalProducts : category === "winter" ? winterProducts : category === "accessories" ? accessoryProducts : everydayProducts,p=>p.asin);
     const isFormal = category === "formal";
     const isWinter = category === "winter";
     const isAccessories = category === "accessories";
@@ -282,4 +283,5 @@ function FashionCategoryContent({category}: {category:string}) {
     </main>
   );
 }
+
 

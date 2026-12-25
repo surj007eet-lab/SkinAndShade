@@ -101,14 +101,18 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
     seen_counts={}
     for i,record in enumerate(prior[:10]):
         for asin in record.get("product_asins",[]): seen_counts[asin]=seen_counts.get(asin,0)+(10-i)
+    from automation.reel_editorial import EDITORIAL, visual_rank
+    visual = platform in ("instagram","facebook")
     candidates=[]
     for asin,name,source,note in bare_products(slug):
         record=approved.get(asin,{})
         if record.get("source")!=source or platform not in record.get("channels",[]) or not record.get("permission"):
             continue
+        if visual and asin not in EDITORIAL:
+            continue
         candidates.append((asin,name,source,note))
     seed=lambda asin: hashlib.sha256((platform+slot+asin).encode()).hexdigest()
-    candidates.sort(key=lambda p:(seen_counts.get(p[0],0),seed(p[0])))
+    candidates.sort(key=lambda p:(visual_rank(slug,p[0]),seen_counts.get(p[0],0),seed(p[0])) if visual else (seen_counts.get(p[0],0),seed(p[0])))
     photos=[]; urls=set(); hashes=set()
     for asin,name,source,note in candidates:
         key=image_key(source)
@@ -121,12 +125,27 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
         photos.append(ProductPhoto(asin,name,source,note,im,fp)); urls.add(key); hashes.add(fp)
     if len(photos)<count:
         raise RuntimeError(f"Slot held: need {count} distinct social-cleared photos for {slug}; found {len(photos)}")
+    # Reserve Instagram's visually strongest default set for Instagram even if
+    # its earlier publication is missing; Facebook picks another eligible set.
+    # Keep a strong alternate hero and a distinct visual order on Facebook.
+    if platform=="facebook":
+        top=sorted(photos,key=lambda p:visual_rank(slug,p.asin))[:count]
+        if len(photos)>count:
+            other_sets.append(set(p.asin for p in top))
+    def platform_rank(asin):
+        rank=visual_rank(slug,asin)
+        if platform=="facebook" and rank in (0,1): return 1-rank
+        return rank
     # No repeated product within a Reel; choose a fresh hero and different set.
     import itertools
-    combos=sorted(itertools.combinations(photos,count),key=lambda combo:set(p.asin for p in combo) in other_sets)
+    combos=sorted(itertools.combinations(photos,count),key=lambda combo:(
+        set(p.asin for p in combo) in other_sets,
+        sum(platform_rank(p.asin) for p in combo) if visual else 0,
+        sum(seen_counts.get(p.asin,0) for p in combo) if visual else 0))
+
     for combo in combos:
         if set(p.asin for p in combo) in previous_sets: continue
-        order=sorted(combo,key=lambda p:(p.asin in recent_heroes,seen_counts.get(p.asin,0),seed(p.asin)))
+        order=sorted(combo,key=lambda p:(p.asin in recent_heroes,platform_rank(p.asin),seen_counts.get(p.asin,0),seed(p.asin)) if visual else (p.asin in recent_heroes,seen_counts.get(p.asin,0),seed(p.asin)))
         if order[0].asin in recent_heroes: continue
         return order
     raise RuntimeError("Slot held: recent creative product set/hero would repeat; add a fresh approved asset")

@@ -10,6 +10,106 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "new-year-dinner-outfits-women-india-2027",
+  "title": "New Year’s Eve Dinner Outfits for Women in India 2027: 4 No-Sequin Looks",
+  "excerpt": "What to wear for a New Year dinner, cocktail evening, family celebration or house party in India: four distinct outfit ideas with real product photos, fit tips and winter layering advice.",
+  "kind": "fashion",
+  "updated": "2026-12-25",
+  "readTime": "5 min read",
+  "inlineFashionPicks": true,
+  "productAsins": [],
+  "related": [
+    "new-years-eve-party-outfits-women-india-2027",
+    "christmas-new-year-party-outfits-for-women-india",
+    "winter-cardigans-sweaters-for-women-india"
+  ],
+  "sources": [
+    {
+      "title": "Amazon India — Shasmi listing, checked 25 Dec 2026",
+      "url": "https://www.amazon.in/dp/B0FLK651CH"
+    },
+    {
+      "title": "Myntra — Aahwan bodycon maxi style reference",
+      "url": "https://www.myntra.com/dress/aahwan/aahwan-bodycon-maxi-dress/42757773/buy"
+    },
+    {
+      "title": "AJIO TRNDIN — November 2026 New Year style coverage",
+      "url": "https://blog.ajio.com/2026/11/12/new-years-eve-outfit-ideas-best-party-dresses-and-looks-to-ring-in-the-new-year/"
+    },
+    {
+      "title": "Go Colors — December 2026 partywear editorial",
+      "url": "https://gocolors.com/blogs/news/the-partywear-edit-what-to-wear-for-nye-2027"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "Planning a New Year’s Eve dinner on 31 December 2026? You do not need a sequin dress for every celebration. Choose a silhouette that suits the venue, seating, weather and dress code. This edit focuses on four different outfits for Indian dinners and small celebrations, from a bright A-line dress to a comfortable jumpsuit and a festive palazzo look. All links go to the corresponding listing; stock, sizes and delivery can change by postcode."
+    },
+    {
+      "heading": "1. Restaurant countdown: magenta A-line dress",
+      "body": "For a New Year’s Eve restaurant dinner, this magenta Shasmi V-neck dress brings colour without relying on sequins. The gathered waist, puff sleeves and flared skirt make it an alternative to a closely fitted dress, especially if you plan to sit for a long meal. The listing describes a polyester–spandex blend (95% polyester, 5% spandex); check the size chart against your waist and bust and confirm the hem length, as the seller uses both midi and maxi wording. Pair it with neutral block heels and a short coat. The trade-off is that short sleeves and a V-neck offer little warmth outdoors.",
+      "fashionPickAsin": "B0FLK651CH"
+    },
+    {
+      "heading": "2. Cocktail dinner: maroon mermaid maxi dress",
+      "body": "If your plan is a dressier indoor dinner or cocktail event, the Aahwan maroon square-neck maxi has a fitted body and flared mermaid hem rather than glitter. A matching style is described as cotton-rich with stretch, but verify the composition for the Amazon colour and size you select. Measure bust, waist and hips before choosing; the narrower cut can restrict stride and it is worth testing sitting and walking once it arrives. A small structured bag and minimal jewellery keep attention on the shape. Bring a wrap for the trip home because the dress is sleeveless.",
+      "fashionPickAsin": "B0H3LLC473"
+    },
+    {
+      "heading": "3. Family gathering: embroidered palazzo outfit",
+      "body": "For a family countdown or an Indian dinner where a western dress feels too formal, the HAUTEMODA embroidered palazzo outfit is a useful fusion alternative. The embroidery gives the look a festive detail while loose trousers can leave room for movement. Keep jewellery simple and pair with flats or low heels. Confirm the exact pieces included, fabric, lining, trouser length and waist fit on the listing before buying; do not assume the image includes every accessory. Check whether the embroidery can snag on a shawl or bag strap. Add a plain outer layer if travelling in cold weather.",
+      "fashionPickAsin": "B0HK91TKBT"
+    },
+    {
+      "heading": "4. House party: comfortable maroon jumpsuit",
+      "body": "For a casual house party or a relaxed countdown with friends, the TOPLOT maroon jumpsuit is a one-piece alternative to a fitted party dress. The model 5225 is described as sleeveless with a square neckline and loose, wide-leg trousers. A tailored jacket, simple earrings and flat or low-heeled shoes can make it feel dinner-ready. Check the exact fabric composition, torso length and waist measurements; a jumpsuit can be awkward if the torso is too short, and wide legs can trail when wearing flats. Bring a jacket for an outdoor terrace and check how the fastening works before committing.",
+      "fashionPickAsin": "B0DSW9DC1V"
+    },
+    {
+      "heading": "How to choose when the party is only a few days away",
+      "body": "Check the estimated delivery for your PIN code and the seller’s return policy before ordering. Compare actual garment measurements with an outfit that already fits, not just the letter on the size label. For North Indian outdoor travel, plan a removable coat or shawl and warm closed shoes. For a heated venue, take a layer that can be stored easily. If the delivery estimate misses your celebration, restyle an outfit you own instead."
+    },
+    {
+      "heading": "Which dinner outfit is right for you?",
+      "body": "The A-line dress is our editorial pick for smart-casual restaurant plans; choose the mermaid maxi when you prefer a fitted cocktail look, the palazzo outfit for a family celebration, and the jumpsuit for a relaxed house party. Match shoes and layers to the venue, and check the product listing for current colours, sizes and availability before ordering."
+    }
+  ],
+  "fashionPicks": [
+    {
+      "name": "Shasmi magenta V-neck A-line dress",
+      "benefit": "Restaurant dinner and smart-casual countdown",
+      "check": "Compare waist and bust measurements and check the exact hem length.",
+      "url": "https://www.amazon.in/dp/B0FLK651CH?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81idfCqKUkL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Restaurant dinner and smart-casual countdown"
+    },
+    {
+      "name": "Aahwan maroon square-neck mermaid maxi dress",
+      "benefit": "Dressy indoor dinner or cocktail party",
+      "check": "Check size chart, stretch, exact fabric composition and walking room.",
+      "url": "https://www.amazon.in/dp/B0H3LLC473?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81aq-E6yXyL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Dressy indoor dinner or cocktail party"
+    },
+    {
+      "name": "HAUTEMODA embroidered palazzo outfit",
+      "benefit": "Family dinner and Indo-western celebration",
+      "check": "Confirm included pieces, fabric, lining, waist and trouser length.",
+      "url": "https://www.amazon.in/dp/B0HK91TKBT?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81YFYkd9r1L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Family dinner and Indo-western celebration"
+    },
+    {
+      "name": "TOPLOT maroon wide-leg jumpsuit",
+      "benefit": "Relaxed house party or casual dinner",
+      "check": "Verify torso and inseam measurements, fabric and fastening.",
+      "url": "https://www.amazon.in/dp/B0DSW9DC1V?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81jJi65qEkL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Relaxed house party or casual dinner"
+    }
+  ]
+},
+{
   "slug": "new-years-eve-party-outfits-women-india-2027",
   "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
   "excerpt": "Find what to wear on 31 December 2026: compare ten party dresses, jumpsuits, winter layers, accessories and lip-care picks for Indian dinner, club, rooftop and house parties.",

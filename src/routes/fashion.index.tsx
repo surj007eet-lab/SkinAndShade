@@ -1,4 +1,4 @@
-import { guides } from "@/data/guides";
+import { guideListingDate, guidesNewestFirst } from "@/data/guides";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shirt, BookOpen } from "lucide-react";
@@ -12,20 +12,6 @@ const sections = [
   { id: "winter", title: "Winter Wear", description: "Sweaters, jackets and layering essentials" },
   { id: "accessories", title: "Fashion Accessories", description: "Bags, jewellery and finishing touches" },
 ] as const;
-
-const plannedGuides = [
-  {"title":"Winter Office Wear for Women in India (2026): 5 Stylish Outfit Ideas & Shopping Guide","detail":"Five practical office outfit ideas with cardigans, blazers and winter layering options.","slug":"winter-office-outfits-for-women-india"},
-  {"title":"6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers","detail":"Cold mornings and chilly commutes? Compare six women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.","slug":"best-thermal-wear-for-women-india"},
-  { title: "8 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks", detail: "Compare eight winter wear options for office, commuting and casual layering, with Amazon shopping links.", slug: "best-winter-jackets-for-women-india" },
-  { title: "16 Stylish Winter Jackets & Coats for Women: Office, Party & Everyday Winter Fashion 2026", detail: "Explore 16 puffer jackets, quilted jackets, long coats, trench coats and denim jackets with individual Amazon shopping links.", slug: "16-winter-jackets-coats-for-women" },
-  { title: "Affordable Winter Outfits for Women in India: 8 Stylish Ideas", detail: "Sweaters, cardigans, jackets and knitted co-ord sets for everyday winter styling", slug: "affordable-winter-outfits-for-women-in-india" },
-  { title: "7 Elegant Wedding Guest Outfit Ideas for Women in India", detail: "Seven traditional and fusion looks with styling tips and Amazon shopping links", slug: "elegant-wedding-guest-outfits" },
-  { title: "What to Wear to a Job Interview", detail: "Choosing comfortable, polished outfits for different workplaces" , slug: "what-to-wear-to-a-job-interview" },
-  { title: "What to Wear to an Indian Wedding", detail: "Outfit ideas for daytime, evening and festive functions" , slug: "what-to-wear-to-an-indian-wedding" },
-  { title: "Choosing Fabrics for Indian Summers", detail: "Cotton, linen and breathable fabric considerations" , slug: "choosing-fabrics-for-indian-summers" },
-  { title: "Building a Versatile Everyday Wardrobe", detail: "How to choose pieces that work together" , slug: "building-a-versatile-everyday-wardrobe" },
-  { title: "Winter Layering Without Bulk", detail: "Practical layering tips for different temperatures" , slug: "winter-layering-without-bulk" },
-];
 
 export const Route = createFileRoute("/fashion/")({
   staticData: { sitemap: true },
@@ -56,11 +42,11 @@ function FashionPage() {
         <div className="flex items-center gap-3"><BookOpen className="h-6 w-6 text-accent" aria-hidden /><h2 id="fashion-guides" className="text-2xl font-semibold text-primary">Fashion & Occasion Guides</h2></div>
         <p className="mt-3 max-w-3xl text-sm text-muted-foreground">Read simple, practical guides for work, celebrations, summer weather and everyday outfits. Each article includes shopping considerations and optional Amazon product links.</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[...plannedGuides,...guides.filter(g=>g.kind==="fashion" && !plannedGuides.some(p=>p.slug===g.slug)).map(g=>({title:g.title,detail:g.excerpt,slug:g.slug}))].map((guide) => (
-            <Link key={guide.title} to="/guides/$slug" params={{ slug: guide.slug }} className="block rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring">
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">Read the guide</p>
+          {guidesNewestFirst("fashion").map((guide) => (
+            <Link key={guide.slug} to="/guides/$slug" params={{ slug: guide.slug }} className="block rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-ring">
+              <p className="text-xs text-muted-foreground">{guide.published ? "Published" : "Updated"} <time dateTime={guideListingDate(guide)}>{new Date(guideListingDate(guide) + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · {guide.readTime}</p>
               <h3 className="mt-2 text-lg font-semibold text-primary">{guide.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{guide.detail}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{guide.excerpt}</p>
               <span className="mt-4 inline-block text-sm font-semibold text-primary underline">Read article →</span>
             </Link>
           ))}

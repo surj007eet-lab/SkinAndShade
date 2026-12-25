@@ -34,12 +34,12 @@ export function occasionCollections(now = Date.now()) {
   return [
     ...(isHoliday ? [
       { slug: party, title: "New Year party looks", text: "Dinner, dancing or a rooftop countdown? Compare dresses and jumpsuits.", asins: ["B0HHSJPR7N", "B0BF5XKSXW", "B0G92SFVSX"] },
-      { slug: gifts, title: "Festive beauty gifts", text: "Compare thoughtful beauty sets and fragrances for a gift exchange.", asins: ["B09QD29JRP", "B07N74S6MZ", "B0CSK7YP3H"] },
+      { slug: gifts, title: "Festive beauty gifts", text: "Compare thoughtful beauty sets and fragrances for a gift exchange.", asins: ["B0CSK7YP3H", "B09QD29JRP", "B07N74S6MZ"] },
     ] : [
       { slug: party, title: "Party & dinner looks", text: "Compare dresses and jumpsuits for your next evening out.", asins: ["B0HHSJPR7N", "B0BF5XKSXW", "B0G92SFVSX"] },
-      { slug: gifts, title: "Beauty gifts", text: "Compare beauty sets and fragrances for a thoughtful gift.", asins: ["B09QD29JRP", "B07N74S6MZ", "B0CSK7YP3H"] },
+      { slug: gifts, title: "Beauty gifts", text: "Compare beauty sets and fragrances for a thoughtful gift.", asins: ["B0CSK7YP3H", "B09QD29JRP", "B07N74S6MZ"] },
     ]),
-    { slug: wedding, title: "Wedding guest outfits", text: "Choose for the ceremony, reception and venue.", asins: ["B0HTV5FDND", "B0FFBL5S74", "B0CDQBG1BV"] },
+    { slug: wedding, title: "Wedding guest outfits", text: "Choose for the ceremony, reception and venue.", asins: ["B0H1W8GQMC", "B0HTV5FDND", "B0CDQBG1BV"] },
   ];
 }
 export function OccasionEdit() {
@@ -47,7 +47,7 @@ export function OccasionEdit() {
   useEffect(() => { const update = () => setNow(Date.now()); const timer = window.setInterval(update, 60_000); window.addEventListener("focus", update); return () => { window.clearInterval(timer); window.removeEventListener("focus", update); }; }, []);
   return (
     <section className="shopping-section" aria-labelledby="occasion-heading">
-      <div className="shopping-heading"><h2 id="occasion-heading">Shop by occasion</h2><Link to="/fashion" className="shopping-more">Explore fashion <ArrowRight size={15} aria-hidden /></Link></div>
+      <div className="shopping-heading"><div><h2 id="occasion-heading">Shop by occasion</h2><Link to="/deals" className="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">Check the latest discounts on Amazon <ArrowRight size={14} aria-hidden /></Link></div><Link to="/fashion" className="shopping-more">Explore fashion <ArrowRight size={15} aria-hidden /></Link></div>
       <AffiliateNotice compact />
       <div className="grid gap-3 md:grid-cols-3">
         {occasionCollections(now).map(c => {
@@ -61,7 +61,7 @@ export function OccasionEdit() {
                 {picks.map(p => (
                   <a key={p.asin} href={p.url} data-occasion-product={p.asin} target="_blank" rel="sponsored noopener noreferrer" aria-label={`View ${p.name} on Amazon`} className="group min-w-0 rounded-lg border border-border bg-background p-1 focus-visible:outline-2 focus-visible:outline-ring">
                     <div className="aspect-[3/4] rounded-md bg-white">
-                      <img src={p.image} alt={p.name} loading="lazy" decoding="async" width={160} height={214} className="h-full w-full rounded-md object-contain" />
+                      <img src={p.image} alt={p.name} loading="lazy" decoding="async" width={160} height={214} className="h-full w-full rounded-md object-contain transition-transform duration-300 group-hover:scale-[1.025]" />
                     </div>
                     <span className="mt-1 block break-words px-1 text-center text-xs leading-snug text-foreground">{p.name}</span>
                   </a>

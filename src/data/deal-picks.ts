@@ -24,8 +24,8 @@ export const fashionDealPicks = available([
   fashionPick("B0FFBL5S74"), // MOKOSH Anarkali
 ]);
 export const beautyDealPicks = available([
-  beautyPick("B01HMLB0LW"), // Cetaphil moisturiser
   beautyPick("B0BDVG99J5"), // Dot & Key barrier repair
+  beautyPick("B01HMLB0LW"), // Cetaphil moisturiser
   beautyPick("B0BJ6XPC77"), // Minimalist lip balm
 ]);
 export const dailyDealPicks = available([

@@ -1,3 +1,4 @@
+import { visualMerchandisingRank } from "@/data/visual-merchandising";
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { collections, collectionProducts } from "@/data/collections";
@@ -26,7 +27,7 @@ export function CollectionPage({ slug }: { slug: string }) {
         const priceOf = (product: typeof allProducts[number]) => product.price ?? Number.MAX_SAFE_INTEGER;
         if (sort === "price-low") return priceOf(a) - priceOf(b);
         if (sort === "price-high") return priceOf(b) - priceOf(a);
-        return 0;
+        return visualMerchandisingRank(a.asin)-visualMerchandisingRank(b.asin);
       });
   }, [allProducts, query, concern, sort]);
 
@@ -73,7 +74,7 @@ export function CollectionPage({ slug }: { slug: string }) {
         <label className="text-sm font-medium text-foreground">
           Sort products
           <select value={sort} onChange={event => setSort(event.target.value)} className="mt-2 w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <option value="featured">Default catalogue order</option>
+            <option value="featured">Featured visual picks</option>
             <option value="price-low">Historical price: low to high</option>
             <option value="price-high">Historical price: high to low</option>
           </select>
@@ -128,4 +129,5 @@ export function CollectionPage({ slug }: { slug: string }) {
     </section>
   </main>;
 }
+
 

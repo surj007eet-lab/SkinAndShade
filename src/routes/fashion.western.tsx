@@ -1,3 +1,4 @@
+import { featuredVisualSort } from "@/data/visual-merchandising";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -39,10 +40,11 @@ function WesternWearPage() {
         <p className="mt-2 text-sm text-muted-foreground">Dressing for work, dinner or a weekend out? Compare how the pieces fit into an outfit you already own before you check the price.</p>
         <AffiliateNotice compact/>
         <ShoppingGrid>
-          {westernProducts.map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
+          {featuredVisualSort(westernProducts,p=>p.asin).map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
         </ShoppingGrid>
       </section>
     </main>
   );
 }
+
 

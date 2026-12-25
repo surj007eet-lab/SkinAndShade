@@ -53,3 +53,7 @@ These historical design notes are retained for reference; the active operating p
 - Occasion versus season: separate one daily occasion slot and one seasonal slot on LinkedIn and Instagram; Facebook rotates a distinct occasion or seasonal creative. The 25 Dec–2 Jan dated plan lives in automation/campaign_tracks.py. Research and maintain the next seven days; preserve the owner’s fourteen-day occasion lead time rule.
 - Homepage begins with Shop by occasion and actual catalogue products, with Winter picks and buying guides next, then seasonal offers. Do not introduce prices or unverified discounts.
 - Product-first quality gates: exact social-cleared real product photos, no stock fallback, no crop or text overlap, fresh cover and distinct product set, captions naming visible products, correct live URL/UTM; hold rather than publish poor creative. Verify publication IDs and referral outcomes. Existing platform scope and owner manual responsibilities remain unchanged.
+
+### Visual merchandising and creative revision — 25 Dec 2026
+- Instagram/Facebook: 4 slides (3 distinct approved products + one combined decision/CTA slide), visual-first editorial design with short catchy brand-free copy and website on every slide. Separate IG/FB layouts. Visually reviewed order leads with attractive relevant products, retains duplicate guards; LinkedIn unchanged.
+- Homepage: occasion section includes the latest-discounts check link (not a claim that all products are discounted); visually compelling first product in each featured collection.

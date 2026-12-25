@@ -40,7 +40,7 @@ const beautyCategories = [
   { title: "Personal Care", subtitle: "Useful everyday essentials", href: "/bath-body", image: "" },
 ] as const;
 
-const beautyAsins = ["B08M4QF7V9", "B0BDVG99J5", "B00JLGCPCU", "B0H6MC7DGG", "B0BVWDJTHF"];
+const beautyAsins = ["B0H6MC7DGG", "B0BDVG99J5", "B0BVWDJTHF", "B00JLGCPCU", "B08M4QF7V9"];
 const fashionPicks = [
   { name: "Paisley Print Kurta Set", note: "An easy ethnic look for family gatherings", image: "https://m.media-amazon.com/images/I/91ZUTlLx1jL._SX679_.jpg", href: "https://www.amazon.in/dp/B0DWXX7Y6Q?tag=skinandshadeweb-21", category: "Ethnic Wear" },
   { name: "Striped Vacation Dress", note: "A relaxed choice for warm-weather outings", image: "https://m.media-amazon.com/images/I/81tKqwLJ3wL._SX679_.jpg", href: "https://www.amazon.in/dp/B0H2QP1GDM?tag=skinandshadeweb-21", category: "Western Wear" },
@@ -57,10 +57,13 @@ const stories = [
 
 function Home() {
   const beautyPicks = beautyAsins.map(asin => products.find(p => p.asin === asin)).filter((p): p is (typeof products)[number] => Boolean(p));
-  const winterGuides = ["winter-office-outfits-for-women-india", "best-thermal-wear-for-women-india", "16-winter-jackets-coats-for-women"].flatMap(slug => guides.filter(g => g.slug === slug));
+  const winterGuides = ["16-winter-jackets-coats-for-women", "winter-office-outfits-for-women-india", "best-thermal-wear-for-women-india"].flatMap(slug => guides.filter(g => g.slug === slug));
   const picks = winterGuides.flatMap(g=>g.fashionPicks ?? []).filter(p=>p.image);
   const recentStories = [...guides].sort((a,b)=>b.updated.localeCompare(a.updated)).filter(g=>!winterGuides.some(w=>w.slug===g.slug) && !stories.some(story=>story.href==="/guides/"+g.slug)).slice(0,3).map(g=>({title:g.title,intro:g.excerpt,href:"/guides/"+g.slug,tag:g.kind==="fashion"?"Fashion":"Beauty"}));
-  const seasonalPicks = [...new Map([/puffer/i,/coat/i,/sweater|cardigan|knit/i,/thermal/i].flatMap(pattern=>picks.find(p=>pattern.test(p.name)) ?? []).concat(picks).map(p=>[p.url,p])).values()].slice(0,4);
+  // Visually reviewed catalogue leads, while retaining distinct winter categories.
+  const winterHeroAsins = ["B0DK3L3BH2", "B0HQJDHMJ2", "B0HCYWZX7H", "B0FSDY199X"];
+  const visualWinterPicks = winterHeroAsins.flatMap(asin => picks.filter(p => p.url.includes("/dp/"+asin)));
+  const seasonalPicks = [...new Map(visualWinterPicks.concat([/puffer/i,/coat/i,/sweater|cardigan|knit/i,/thermal/i].flatMap(pattern=>picks.find(p=>pattern.test(p.name)) ?? []),picks).map(p=>[p.url,p])).values()].slice(0,4);
   return (
     <main className="pb-20">
       <section className="shopping-hero mx-auto mt-4 max-w-[1260px]">
@@ -95,7 +98,7 @@ function Home() {
       <section className="mx-auto max-w-6xl px-5 pt-20 sm:px-6" aria-labelledby="fashion-picks-heading">
         <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">Outfit inspiration</p><h2 id="fashion-picks-heading" className="mt-2 text-3xl font-semibold text-primary sm:text-4xl">A few pieces to start with</h2><p className="mt-3 max-w-2xl text-muted-foreground">You don't need to change your whole wardrobe. Sometimes one useful piece makes getting dressed easier.</p></div><Link to="/fashion" className="text-sm font-semibold text-primary underline underline-offset-4">Browse fashion collections</Link></div>
         <div className="mt-7 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {fashionPicks.map(p => <article key={p.href} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card"><a href={p.href} target="_blank" rel="sponsored noopener noreferrer" className="block aspect-[4/5] bg-[#f8eff1]"><img src={p.image} alt={p.name} loading="lazy" decoding="async" width={679} height={850} className="h-full w-full object-contain p-3"/></a><div className="flex flex-1 flex-col p-4"><span className="text-[11px] font-semibold uppercase tracking-wide text-primary">{p.category}</span><h3 className="mt-2 font-semibold leading-snug text-primary">{p.name}</h3><p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{p.note}</p><a href={p.href} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-3 py-2 text-center text-xs font-semibold text-primary-foreground">View on Amazon ↗</a></div></article>)}
+          {[fashionPicks[4],fashionPicks[0],fashionPicks[3],fashionPicks[1],fashionPicks[2]].map(p => <article key={p.href} className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card"><a href={p.href} target="_blank" rel="sponsored noopener noreferrer" className="block aspect-[4/5] bg-[#f8eff1]"><img src={p.image} alt={p.name} loading="lazy" decoding="async" width={679} height={850} className="h-full w-full object-contain p-3"/></a><div className="flex flex-1 flex-col p-4"><span className="text-[11px] font-semibold uppercase tracking-wide text-primary">{p.category}</span><h3 className="mt-2 font-semibold leading-snug text-primary">{p.name}</h3><p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{p.note}</p><a href={p.href} target="_blank" rel="sponsored noopener noreferrer" className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full bg-primary px-3 py-2 text-center text-xs font-semibold text-primary-foreground">View on Amazon ↗</a></div></article>)}
         </div>
       </section>
 

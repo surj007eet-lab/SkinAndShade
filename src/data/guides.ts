@@ -15,7 +15,7 @@ export const guides: Guide[] = [
   "title": "New Year’s Eve Dinner Outfits for Women in India 2027: 4 No-Sequin Looks",
   "excerpt": "What to wear for a New Year dinner, cocktail evening, family celebration or house party in India: four distinct outfit ideas with real product photos, fit tips and winter layering advice.",
   "kind": "fashion",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "readTime": "5 min read",
   "inlineFashionPicks": true,
   "productAsins": [],
@@ -40,6 +40,14 @@ export const guides: Guide[] = [
     {
       "title": "Go Colors — December 2026 partywear editorial",
       "url": "https://gocolors.com/blogs/news/the-partywear-edit-what-to-wear-for-nye-2027"
+    },
+    {
+      "title": "FACESCANADA — Rose Gold Strobe Cream, brand product page checked 26 Dec 2026",
+      "url": "https://www.facescanada.com/products/strobe-cream?variant=52486404636832"
+    },
+    {
+      "title": "Myntra — Strobe Your Way Rose Gold 30 ml, checked 26 Dec 2026",
+      "url": "https://www.myntra.com/highlighter-and-blush/faces-canada/faces-canada-strobe-your-way-strobe-cream-with-shea-butter--ha-30-ml---rose-gold/21353360/buy"
     }
   ],
   "blocks": [
@@ -65,6 +73,11 @@ export const guides: Guide[] = [
       "heading": "4. House party: comfortable maroon jumpsuit",
       "body": "For a casual house party or a relaxed countdown with friends, the TOPLOT maroon jumpsuit is a one-piece alternative to a fitted party dress. The model 5225 is described as sleeveless with a square neckline and loose, wide-leg trousers. A tailored jacket, simple earrings and flat or low-heeled shoes can make it feel dinner-ready. Check the exact fabric composition, torso length and waist measurements; a jumpsuit can be awkward if the torso is too short, and wide legs can trail when wearing flats. Bring a jacket for an outdoor terrace and check how the fastening works before committing.",
       "fashionPickAsin": "B0DSW9DC1V"
+    },
+    {
+      "heading": "Optional finishing touch: rose-gold party makeup",
+      "body": "If you prefer a no-sequin outfit but want a little glow for a New Year dinner, a rose-gold illuminating base is one way to add a subtle festive accent. FACESCANADA’s Strobe Your Way Strobe Cream in Rose Gold is listed in a 30 ml format. The brand describes it as an illuminating cream with shea butter and hyaluronic acid. Try a small amount on the high points of the face, blending it in daylight before adding the rest of your makeup. The finish may look too shimmery if you prefer matte makeup; check the shade, ingredients, and your skin’s tolerance first. The brand’s store shows the shade in stock, but check the Amazon listing for the current seller, availability and delivery to your PIN code.",
+      "fashionPickAsin": "B0BR585QS2"
     },
     {
       "heading": "How to choose when the party is only a few days away",
@@ -107,6 +120,15 @@ export const guides: Guide[] = [
       "url": "https://www.amazon.in/dp/B0DSW9DC1V?tag=skinandshadeweb-21",
       "image": "https://m.media-amazon.com/images/I/81jJi65qEkL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
       "bestFor": "Relaxed house party or casual dinner"
+    },
+    {
+      "name": "FACESCANADA Strobe Your Way Strobe Cream — Rose Gold, 30 ml",
+      "benefit": "Optional luminous makeup accent for no-sequin party outfits",
+      "check": "Check the exact shade, ingredients, seller and delivery by PIN code.",
+      "url": "https://www.amazon.in/dp/B0BR585QS2?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/515W5cQZxDL._AC_UL640_.jpg",
+      "bestFor": "A subtle evening makeup accent",
+      "drawback": "A luminous finish may be too reflective if you prefer a matte base."
     }
   ]
 },

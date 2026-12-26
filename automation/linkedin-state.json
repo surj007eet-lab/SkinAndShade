@@ -354,8 +354,8 @@
   "2026-12-26-am": {
     "campaign_revision": "2026-12-26-occasion-new-years-eve-party-outfits-women-india-2027",
     "slug": "new-years-eve-party-outfits-women-india-2027",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7542476293683036160",
     "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -370,6 +370,6 @@
     "track": "occasion",
     "hook": "New Year plans? Match your venue.",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-26T11:57:59.423844+05:30"
+    "recorded_at": "2026-12-26T11:58:01.211381+05:30"
   }
 }

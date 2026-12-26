@@ -350,5 +350,26 @@
     "hook": "Cold outside? Start with thermals",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-25T19:34:04.534220+05:30"
+  },
+  "2026-12-26-am": {
+    "campaign_revision": "2026-12-26-occasion-new-years-eve-party-outfits-women-india-2027",
+    "slug": "new-years-eve-party-outfits-women-india-2027",
+    "status": "attempted",
+    "post_id": "",
+    "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg",
+      "https://m.media-amazon.com/images/I/81d7rbOKAhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B083BWSPHP",
+      "B0H6BX87C9",
+      "B0CQ8GC7TC"
+    ],
+    "track": "occasion",
+    "hook": "New Year plans? Match your venue.",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-26T11:57:59.423844+05:30"
   }
 }

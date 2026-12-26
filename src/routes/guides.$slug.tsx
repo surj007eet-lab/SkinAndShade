@@ -34,6 +34,12 @@ function GuidePage() {
       <p className="mt-4 text-xs text-muted-foreground">Editorially updated <time dateTime={guide.updated}>{new Date(guide.updated + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</time> · {guide.readTime}</p>
       <h1 className="mt-3 text-2xl font-semibold leading-tight text-primary sm:text-4xl">{guide.title}</h1>
       <p className="mt-2 text-sm leading-relaxed sm:text-base text-muted-foreground">{guide.excerpt}</p>
+      {guide.slug === "new-years-eve-party-outfits-women-india-2027" && <aside className="mt-5 max-w-3xl rounded-2xl border border-border bg-card p-4 sm:p-5" aria-labelledby="already-have-an-outfit">
+        <h2 id="already-have-an-outfit" className="text-lg font-semibold text-primary">Already have an outfit?</h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">For an indoor dinner, add a <a href="#7-cosy-winter-gathering-acrylic-cardigan" className="font-semibold text-primary underline">removable cardigan</a>. For a family countdown, dress up a plain kurta with an <a href="#8-ethnic-dinner-embroidered-shawl" className="font-semibold text-primary underline">embroidered wrap</a>. Heading outside? Try <a href="#6-rooftop-countdown-thermal-fleece-leggings" className="font-semibold text-primary underline">fleece leggings</a> under your outfit and check that your shoes still fit.</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Check the estimated arrival for your exact size and PIN code before buying. If it won't arrive by 31 December, restyle what you already own.</p>
+        <Link to="/guides/$slug" params={{slug: "new-year-dinner-outfits-women-india-2027"}} className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">Four no-sequin outfits for dinner or a house party →</Link>
+      </aside>}
       {guide.inlineFashionPicks && hasPicks && <div className="mt-5"><AffiliateNotice compact /></div>}
       {hasPicks && !guide.inlineFashionPicks && <section className="mt-5" aria-labelledby="quick-picks">
         <h2 id="quick-picks" className="text-2xl font-semibold text-primary">Products at a glance</h2>

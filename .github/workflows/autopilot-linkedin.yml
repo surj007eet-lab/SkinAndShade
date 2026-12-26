@@ -38,7 +38,7 @@ jobs:
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PUBLISH_EVENT: ${{ github.event_name }}
-          RECOVERY_PUSH: ${{ github.event.head_commit.message == 'Recover December 25 linkedin AM slot only' }}
+          RECOVERY_PUSH: ${{ github.event.head_commit.message == 'Recover December 26 linkedin AM slot only' }}
           RECOVERY_SLOT: ${{ inputs.slot || 'all' }}
         run: |
           python - <<'PY'
@@ -47,7 +47,7 @@ jobs:
           now=datetime.datetime.now(ZoneInfo('Asia/Kolkata'))
           day=now.date()
           event=os.getenv('PUBLISH_EVENT')
-          if event=='push' and (str(day)!='2026-12-25' or os.getenv('RECOVERY_PUSH')!='true'):
+          if event=='push' and (str(day)!='2026-12-26' or os.getenv('RECOVERY_PUSH')!='true'):
               raise SystemExit(0)
           if event not in ('schedule','workflow_dispatch','push'):
               raise SystemExit(0)

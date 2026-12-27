@@ -16,23 +16,29 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests Pillow
-      - name: Validate copy coverage and render three previews
+      - name: Validate planned copy coverage and render a preview
         run: |
           python - <<'PY'
-          import pathlib,re,textwrap
-          from automation.linkedin_creative import COPY,caption_for,render_linkedin
+          import pathlib,re,textwrap,json
+          from automation.linkedin_creative import render_linkedin
+          from automation.campaign_tracks import TRACK_PLAN, planned_slug, hook_for
+          from automation.product_assets import _sections, _field, bare_products, MANIFEST
           s=pathlib.Path('.github/workflows/autopilot-linkedin.yml').read_text()
           script=re.search(r"python - <<'PY'\n(.*?)\n          PY",s,re.S)
           compile(textwrap.dedent(script.group(1)),'linkedin-workflow','exec')
-          source=pathlib.Path('src/data/guides.ts').read_text()
-          sections=re.split(r'(?=(?:"slug"|\bslug)\s*:\s*"[a-z0-9-]+")',source)
-          entries={}
-          for section in sections:
-              m=re.match(r'(?:"slug"|slug)\s*:\s*"([a-z0-9-]+)"',section)
-              t=re.search(r'(?:"title"|\btitle)\s*:\s*"([^"\n]+)"',section)
-              if m and t: entries[m[1]]=t[1]
-          assert set(entries)<=set(COPY),set(entries)-set(COPY)
-          print('Article-specific hooks covered:',len(entries))
+          # The publisher now uses the dated plan and product_caption, not the
+          # legacy COPY map. Website-only guides can exist without social rights.
+          entries={slug:_field(section,"title") for slug,section in _sections().items()}
+          approvals=json.loads(MANIFEST.read_text())
+          for day in TRACK_PLAN:
+              for suffix in ("am","pm"):
+                  slot=day+"-"+suffix
+                  slug=planned_slug(day,slot,"linkedin")
+                  assert entries.get(slug),("Missing planned guide",slug)
+                  assert hook_for(day,slot,"linkedin").strip(),("Missing hook",slot)
+                  eligible=[a for a,_,u,_ in bare_products(slug) if approvals.get(a,{}).get("source")==u and "linkedin" in approvals[a].get("channels",[]) and approvals[a].get("permission")]
+                  assert len(set(eligible))>=3,("Insufficient approved product photos",slug)
+          print("Date-specific LinkedIn hooks and approved photos checked:",len(TRACK_PLAN)*2)
           from automation.test_product_creatives import fixture_photos, SLUG, SLOT
           from automation.product_caption import product_caption
           p=pathlib.Path('preview');p.mkdir(exist_ok=True)

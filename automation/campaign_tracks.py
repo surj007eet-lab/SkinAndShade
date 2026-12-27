@@ -17,6 +17,13 @@ TRACK_PLAN = {
     "2026-12-31": (PARTY, "fleece-lined-winter-leggings-stockings-for-women-india"),
     "2027-01-01": (GIFTS, "best-body-lotions-for-dry-skin-in-winter-india"),
     "2027-01-02": (WEDDING, "winter-office-outfits-for-women-india"),
+    "2027-01-03": (GIFTS, "best-thermal-wear-for-women-india"),
+    "2027-01-04": (WEDDING, "dry-lips-everyday-care"),
+    "2027-01-05": (GIFTS, "winter-cardigans-sweaters-for-women-india"),
+    "2027-01-06": (WEDDING, "best-body-lotions-for-dry-skin-in-winter-india"),
+    "2027-01-07": (GIFTS, "best-winter-jackets-for-women-india"),
+    "2027-01-08": (WEDDING, "winter-travel-accessories-for-women-india"),
+    "2027-01-09": (GIFTS, "best-face-moisturizers-for-dry-skin-winter-india"),
 }
 
 # Short fresh hooks, grounded in the same live product guides.
@@ -30,6 +37,13 @@ OCCASION_HOOKS = {
     "2026-12-31": "Last-minute party styling",
     "2027-01-01": "A thoughtful New Year gift",
     "2027-01-02": "Winter wedding guest looks",
+    "2027-01-03": "A beauty gift for their routine",
+    "2027-01-04": "Day ceremony or evening reception?",
+    "2027-01-05": "Perfume or a self-care gift?",
+    "2027-01-06": "Dress for the winter wedding venue",
+    "2027-01-07": "Check what's inside the gift set",
+    "2027-01-08": "One outfit, more than one celebration",
+    "2027-01-09": "Gift a little everyday care",
 }
 SEASON_HOOKS = {
     "2026-12-25":"Cold outside? Start with thermals",
@@ -41,6 +55,13 @@ SEASON_HOOKS = {
     "2026-12-31":"Fleece tights for chilly evenings?",
     "2027-01-01":"Winter body-care picks",
     "2027-01-02":"Warm looks for the office",
+    "2027-01-03":"A warm base under your kurta",
+    "2027-01-04":"Tube or stick for dry winter lips?",
+    "2027-01-05":"Knits that layer into your wardrobe",
+    "2027-01-06":"Choose a lotion for dry winter skin",
+    "2027-01-07":"Find a practical jacket for your day",
+    "2027-01-08":"Pack for a chilly weekend trip",
+    "2027-01-09":"Choose moisture for your skin type",
 }
 
 def planned_track(day, slot, platform):

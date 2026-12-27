@@ -413,5 +413,26 @@
     "hook": "Sequins or a jumpsuit?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-27T14:02:38.291596+05:30"
+  },
+  "2026-12-27-pm": {
+    "campaign_revision": "2026-12-27-season-winter-cardigans-sweaters-for-women-india",
+    "slug": "winter-cardigans-sweaters-for-women-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Winter Cardigans & Sweaters for Women in India: 4 Practical Picks (2026)",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/81qRChMJdML._SX679_.jpg",
+      "https://m.media-amazon.com/images/I/91PrOBdzQEL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/616p5bHWIcL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0HDDC3DCM",
+      "B0HCYWZX7H",
+      "B0HJJTZWDN"
+    ],
+    "track": "season",
+    "hook": "Cardigan or pullover?",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-27T19:09:47.115115+05:30"
   }
 }

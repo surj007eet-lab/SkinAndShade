@@ -197,5 +197,27 @@
     ],
     "track": "season",
     "recorded_at": "2026-12-26T23:02:32.391166+05:30"
+  },
+  "2026-12-27-pm": {
+    "campaign_revision": "2026-12-27-occasion-christmas-new-year-party-outfits-for-women-india",
+    "slug": "christmas-new-year-party-outfits-for-women-india",
+    "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
+    "status": "attempted",
+    "post_id": "1054804213596948",
+    "format": "reel",
+    "creative_version": "editorial-product-motion-v6-music",
+    "voiceover": false,
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/910AcjObVYL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/61tsSnFip8L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0HHSJPR7N",
+      "B0D7HXF7L4",
+      "B0BF5XKSXW"
+    ],
+    "track": "occasion",
+    "recorded_at": "2026-12-27T23:51:36.579798+05:30"
   }
 }

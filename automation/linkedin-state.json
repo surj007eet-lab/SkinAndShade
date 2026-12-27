@@ -392,5 +392,26 @@
     "hook": "Heading on a winter trip?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-26T18:57:57.799818+05:30"
+  },
+  "2026-12-27-am": {
+    "campaign_revision": "2026-12-27-occasion-christmas-new-year-party-outfits-for-women-india",
+    "slug": "christmas-new-year-party-outfits-for-women-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/81titb5Z2PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/61tsSnFip8L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/910AcjObVYL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0G92SFVSX",
+      "B0BF5XKSXW",
+      "B0D7HXF7L4"
+    ],
+    "track": "occasion",
+    "hook": "Sequins or a jumpsuit?",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-27T14:02:36.430794+05:30"
   }
 }

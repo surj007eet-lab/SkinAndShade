@@ -417,8 +417,8 @@
   "2026-12-27-pm": {
     "campaign_revision": "2026-12-27-season-winter-cardigans-sweaters-for-women-india",
     "slug": "winter-cardigans-sweaters-for-women-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7542947348222582784",
     "title": "Winter Cardigans & Sweaters for Women in India: 4 Practical Picks (2026)",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/81qRChMJdML._SX679_.jpg",
@@ -433,6 +433,6 @@
     "track": "season",
     "hook": "Cardigan or pullover?",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-27T19:09:47.115115+05:30"
+    "recorded_at": "2026-12-27T19:09:49.362674+05:30"
   }
 }

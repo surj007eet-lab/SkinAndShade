@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from PIL import Image, ImageDraw
 from automation.campaign_tracks import TRACK_PLAN, FACEBOOK_GUIDE_OVERRIDES, planned_track, planned_slug
-from automation.product_assets import bare_products, select_photos, image_key
+from automation.product_assets import bare_products, select_photos, image_key, MERCHANT_LINK_HOLDS
 from automation.product_layout import reel_frame, linkedin_frame
 from automation.product_caption import product_caption
 from automation.social_reel import render_reel, DURATION
@@ -113,5 +113,12 @@ class QualityTests(unittest.TestCase):
             prior["2026-12-"+d+"-pm"]={"status":"published","product_asins":["ZZZZZZZZZ"+d[-1]]}
         next_photos=fixture_photos(slug,"instagram",slot,reel_histories={"instagram":prior})
         self.assertFalse({p.asin for p in first}&{p.asin for p in next_photos})
+
+    def test_customer_reported_merchant_links_excluded(self):
+        slug="affordable-beauty-gift-sets-for-women"
+        for channel in ("instagram","facebook","linkedin"):
+            picks=fixture_photos(slug,channel,"2026-12-28-am" if channel!="facebook" else "2026-12-29-pm",reel_histories={})
+            self.assertEqual(len(picks),3)
+            self.assertFalse({p.asin for p in picks}&MERCHANT_LINK_HOLDS)
 
 if __name__=="__main__": unittest.main()

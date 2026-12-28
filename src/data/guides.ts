@@ -707,18 +707,19 @@ export const guides: Guide[] = [
 },
 {
   "slug": "best-face-moisturizers-for-dry-skin-winter-india",
-  "title": "Best Winter Face Moisturizer for Dry Skin in India: 6 Creams & Gels to Compare",
-  "excerpt": "Looking for a winter moisturizer for dry skin? Compare six face creams and gels by richness, fragrance, ingredients and everyday use, with practical review and offer checks.",
+  "title": "Best Winter Face Moisturizer for Dry Skin in India: 7 Creams & Gels to Compare",
+  "excerpt": "Looking for a winter moisturizer for dry skin? Compare seven face creams and gels by richness, fragrance, ingredients and everyday use, with practical review and offer checks.",
   "kind": "beauty",
   "updated": "2026-12-28",
-  "readTime": "7 min read",
+  "readTime": "8 min read",
   "productAsins": [
     "B01HMLB0LW",
     "B0BDVG99J5",
     "B07HQDXKW2",
     "B0HBWXCGQS",
     "B09ND6NT2C",
-    "B0FNN5KGC5"
+    "B0FNN5KGC5",
+    "B082KWT81N"
   ],
   "related": [
     "dry-skin-simple-moisturising-routine",
@@ -754,7 +755,7 @@ export const guides: Guide[] = [
   ],
   "blocks": [
     {
-      "body": "If your face feels tight after washing or makeup catches on dry patches, a winter face moisturizer for dry skin is a better first purchase than a long list of serums. In colder parts of India, choose a cream or gel according to how dry your skin feels and which ingredients you tolerate. These six existing product listings offer different textures and pack formats, not a universal ranking."
+      "body": "If your face feels tight after washing or makeup catches on dry patches, a winter face moisturizer for dry skin is a better first purchase than a long list of serums. In colder parts of India, choose a cream or gel according to how dry your skin feels and which ingredients you tolerate. These seven product listings offer different textures and pack formats, not a universal ranking."
     },
     {
       "heading": "How to choose a winter face moisturizer for dry skin",
@@ -762,7 +763,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Quick picks by situation",
-      "body": "Our editorial starting point for very dry skin is a rich cream such as Cetaphil or CeraVe. Compare Dot & Key if you prefer a ceramide-focused facial cream; Bioderma if you want a face-and-body format; Minimalist if you want a smaller cream; or NIVEA gel if heavy creams feel uncomfortable. Check the exact pack and formula before ordering. No current rating or deal is claimed."
+      "body": "Our editorial starting point for very dry skin is a rich cream such as Cetaphil or CeraVe. Compare Dot & Key or Re’equil if you prefer a ceramide-focused facial cream; Bioderma if you want a face-and-body format; Minimalist if you want a smaller cream; or NIVEA gel if heavy creams feel uncomfortable. Check the exact pack and formula before ordering. No current rating or deal is claimed."
     },
     {
       "heading": "1. Cetaphil Moisturising Cream for Dry & Sensitive Skin",
@@ -795,6 +796,11 @@ export const guides: Guide[] = [
       "productAsin": "B0FNN5KGC5"
     },
     {
+      "heading": "7. Re’equil Ceramide & Hyaluronic Acid Moisturiser, 100g",
+      "body": "Best for: comparing a ceramide-labelled moisturizer for normal-to-dry skin in winter. The supplied 100 g tube lists ceramides I, III and VI with squalane and identifies normal-to-dry skin as its intended audience. Compare it with the other cream options by texture and ingredients rather than assuming that a barrier claim guarantees comfort. Trade-off: a cream may feel heavier than a gel if you prefer light layers. Check the exact tube, ingredient list and directions.",
+      "productAsin": "B082KWT81N"
+    },
+    {
       "heading": "Cream versus gel: which is better for winter?",
       "body": "A cream is a sensible starting point for persistent tightness and flaking, especially in dry weather. A gel can be convenient under makeup or sunscreen if your skin tolerates it, but you may prefer a richer texture at night. Choose based on your own comfort rather than a guaranteed hydration claim."
     },
@@ -808,7 +814,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Which moisturizer is best for sensitive or very dry skin?",
-      "body": "No single product suits everyone. Compare Cetaphil and CeraVe if you prefer rich creams, Dot & Key for a barrier-focused option, Bioderma for a face-and-body format, Minimalist for a marula-oil cream and NIVEA for a lighter gel. Check fragrance and your own tolerances. Seek a dermatologist's advice for persistent, painful, cracked or inflamed skin."
+      "body": "No single product suits everyone. Compare Cetaphil and CeraVe if you prefer rich creams, Dot & Key or Re’equil for a ceramide-focused option, Bioderma for a face-and-body format, Minimalist for a marula-oil cream and NIVEA for a lighter gel. Check fragrance and your own tolerances. Seek a dermatologist's advice for persistent, painful, cracked or inflamed skin."
     },
     {
       "heading": "How to compare reviews and find current winter moisturizer discounts",
@@ -1403,14 +1409,15 @@ export const guides: Guide[] = [
 {
   "slug": "budget-serums-that-actually-work",
   "title": "How to Choose the Best Face Serum for Your Skin Type in India: Reviews, Budget & Discounts",
-  "excerpt": "Choose a face serum for dry, oily, combination or sensitive skin. Compare vitamin C and niacinamide formulas, read reviews intelligently and check live offers before buying.",
+  "excerpt": "Choose a face serum for dry, oily, combination or sensitive skin. Compare three vitamin C and niacinamide serum options, read reviews intelligently and check live offers before buying.",
   "kind": "beauty",
   "updated": "2026-12-28",
-  "readTime": "7 min read",
+  "readTime": "8 min read",
   "inlineProductPicks": true,
   "productAsins": [
     "B08FTQXWC7",
-    "B0DL92QM79"
+    "B0DL92QM79",
+    "B0FFTCM7M6"
   ],
   "related": [
     "best-face-moisturizers-for-dry-skin-winter-india",
@@ -1433,19 +1440,11 @@ export const guides: Guide[] = [
     {
       "title": "Limese India — Anua Niacinamide 10 TXA 4 Serum",
       "url": "https://limese.com/collections/in-stock/products/anua-niacinamide-10-txa-4-serum"
-    },
-    {
-      "title": "Minimalist — hydrating serum ingredient example",
-      "url": "https://beminimalist.co/collections/all-products/products/2-hyaluronic-acid"
-    },
-    {
-      "title": "Deconstruct — hydrating serum ingredient example",
-      "url": "https://thedeconstruct.in/products/oil-free-hydrating-face-serum"
     }
   ],
   "blocks": [
     {
-      "body": "How do you choose the best skincare serum for your skin type without wasting money on the wrong formula? Start with the concern you want to address, then shortlist ingredients, check the exact pack and read recent reviews. Our comparison includes two existing leave-on face serum listings; the best choice depends on your tolerance and routine, not the largest discount. The shopping links open the individual listings, where you can check current seller, availability and any offers."
+      "body": "How do you choose the best skincare serum for your skin type without wasting money on the wrong formula? Start with the concern you want to address, then shortlist ingredients, check the exact pack and read recent reviews. Our comparison includes three leave-on face serum listings; the best choice depends on your tolerance and routine, not the largest discount. The shopping links open the individual listings, where you can check current seller, availability and any offers."
     },
     {
       "heading": "Quick answer: choose by skin type, not discount",
@@ -1453,7 +1452,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "How to choose a serum if your face is dry in winter",
-      "body": "A water-based hydrating serum may feel comfortable under a cream, but serum alone may not relieve flaking or tightness. Compare the formula and directions; moisturizer is the priority. The ingredient descriptions of Minimalist Hyaluronic + PGA 2% and Deconstruct 2% Hyaluronic Acid + 1% Niacinamide illustrate hydrating serum types. These are research examples, not currently verified Amazon picks. If you have irritated, cracked or persistently painful skin, do not try to solve it by adding actives."
+      "body": "A water-based hydrating serum may feel comfortable under a cream, but serum alone may not relieve flaking or tightness. Compare the formula and directions; moisturizer is the priority. Hyaluronic acid-focused serums illustrate one type of hydration-focused formula. The small Minimalist niacinamide serum below also lists hyaluronic acid, but it is not a dedicated hyaluronic acid serum. Compare the actual formula. If you have irritated, cracked or persistently painful skin, do not try to solve it by adding actives."
     },
     {
       "heading": "1. Garnier Vitamin C Face Serum, 30 ml",
@@ -1466,6 +1465,11 @@ export const guides: Guide[] = [
       "productAsin": "B0DL92QM79"
     },
     {
+      "heading": "3. Minimalist Niacinamide 5% Face Serum, 10 ml",
+      "body": "Best for: shoppers who want to compare a smaller niacinamide-labelled serum before buying a larger bottle. The supplied package names 5% niacinamide, bifida ferment, oat extract and hyaluronic acid. Compared with a 10% niacinamide multi-active formula, this is a different concentration and ingredient combination, not a guarantee of better tolerance. Check the exact 10 ml selection, current ingredients and directions. Trade-off: a small bottle may run out sooner; introduce one new product at a time and discontinue if irritation develops.",
+      "productAsin": "B0FFTCM7M6"
+    },
+    {
       "heading": "How to find serums with the best reviews",
       "body": "On the exact Amazon variant, compare recent reviews from people who describe similar skin and routines. Look beyond the average stars: check recurring comments about stickiness, fragrance, stinging, pilling under sunscreen, leaking droppers or a different pack arriving. Read positive and critical reviews, and distinguish complaints about delivery from comments about the formula. Reviews can help assess practical experience but cannot establish clinical effectiveness or safety for your skin. We do not assign a current review ranking without checking the live listing."
     },
@@ -1475,7 +1479,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Looking for an affordable face serum in India?",
-      "body": "Choose a spending limit first, especially if you came here looking for a serum within a thousand-rupee budget. Check the actual current listing and total delivery cost. Compare updated product details rather than relying on a budget-serum roundup from 2024. Neither product above is guaranteed to fit a specific budget today. Skip serum rather than compromise on a moisturizer or broad-spectrum sunscreen you tolerate."
+      "body": "Choose a spending limit first, especially if you came here looking for a serum within a thousand-rupee budget. Check the actual current listing and total delivery cost. Compare updated product details rather than relying on a budget-serum roundup from 2024. None of the products above is guaranteed to fit a specific budget today. Skip serum rather than compromise on a moisturizer or broad-spectrum sunscreen you tolerate."
     },
     {
       "heading": "How to introduce a serum safely",

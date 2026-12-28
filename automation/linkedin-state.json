@@ -438,8 +438,8 @@
   "2026-12-28-am": {
     "campaign_revision": "2026-12-28-occasion-affordable-beauty-gift-sets-for-women",
     "slug": "affordable-beauty-gift-sets-for-women",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7543169768124485632",
     "title": "Affordable Beauty Gift Sets for Women in India: 6 Thoughtful Ideas",
     "photo_sources": [
       "https://rukminim2.flixcart.com/image/480/640/xif0q/shampoo/t/t/l/500-keratin-shampoo-conditioner-combo-pack-kerafine-original-imahzx6xcjvqynfc.jpeg?q=90",
@@ -454,6 +454,6 @@
     "track": "occasion",
     "hook": "New Year beauty gift ideas",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-28T09:53:36.407317+05:30"
+    "recorded_at": "2026-12-28T09:53:38.328506+05:30"
   }
 }

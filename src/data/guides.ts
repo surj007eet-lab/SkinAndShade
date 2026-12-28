@@ -13,7 +13,7 @@ export const guides: Guide[] = [
 {
   "slug": "new-year-party-accessories-for-women-india",
   "title": "New Year Party Accessories for Women in India: 7 Clutches, Jewellery & Footwear Picks",
-  "excerpt": "Refresh a New Year dinner, wedding reception or festive outfit without buying a new dress. Compare seven evening bags, jewellery and embellished sandals with practical fit and capacity checks.",
+  "excerpt": "Seven party accessories to transform a black dress, saree, neutral outfit or festive look into a polished New Year dinner or wedding outfit. Find the right clutch, jewellery and footwear for your style.",
   "kind": "fashion",
   "published": "2026-12-28",
   "updated": "2026-12-28",
@@ -29,8 +29,8 @@ export const guides: Guide[] = [
   "fashionPicks": [
     {
       "name": "Lavie Star Framed Clutch",
-      "benefit": "A structured neutral evening clutch with a gold-tone frame and handle; pair with a plain dress.",
-      "check": "Compare the internal dimensions with your phone, closure and chain attachment.",
+      "benefit": "A structured gold-tone accent for flowing dresses and evening sarees.",
+      "check": "Keep the jewellery delicate if the bag is the statement; its rigid shape offers less flexibility than a soft pouch.",
       "bestFor": "Restaurant dinner or wedding reception",
       "drawback": "A rigid frame limits what you can carry.",
       "url": "https://www.amazon.in/dp/B0D92HZ16C?tag=skinandshadeweb-21",
@@ -38,8 +38,8 @@ export const guides: Guide[] = [
     },
     {
       "name": "Peora Gold-Plated Choker Necklace & Earrings Set",
-      "benefit": "The coordinated gold-tone set can lift a plain saree, kurta or fusion outfit.",
-      "check": "Confirm necklace circumference, clasp and metal composition on the listing.",
+      "benefit": "A coordinated gold-tone jewellery look for open necklines and festive ethnic outfits.",
+      "check": "The choker can crowd a high or heavily embellished neckline; the earrings can work separately.",
       "bestFor": "Festive ethnic looks",
       "drawback": "A close-fitting choker may feel restrictive if the length is wrong.",
       "url": "https://www.amazon.in/dp/B09QCZP5Q5?tag=skinandshadeweb-21",
@@ -47,8 +47,8 @@ export const guides: Guide[] = [
     },
     {
       "name": "Mochi Women's Embellished Block-Heel Slip-On Sandal",
-      "benefit": "The embellished gold-tone slip-on pairs with a saree or understated dress.",
-      "check": "Check the selected size, toe-loop fit, heel height and sole grip.",
+      "benefit": "Gold-tone footwear to dress up a simple saree or midi dress.",
+      "check": "The toe-loop design may be less comfortable for some feet; a block heel offers a broader base than a stiletto, but comfort depends on fit.",
       "bestFor": "Festive and wedding outfits",
       "drawback": "A toe loop may rub if the fit is too narrow.",
       "url": "https://www.amazon.in/dp/B0DNCWJ1PS?tag=skinandshadeweb-21",
@@ -56,8 +56,8 @@ export const guides: Guide[] = [
     },
     {
       "name": "ADISA CL029 Gold Envelope Clutch / Sling Bag",
-      "benefit": "A gold-tone glitter envelope-style clutch with a chain gives a simple party outfit a focal point.",
-      "check": "Check opening width, magnetic fastening and where the chain sits.",
+      "benefit": "An envelope silhouette for a sleek cocktail or blazer outfit.",
+      "check": "A glittery finish can compete with sequins and other strong textures; its slim silhouette limits storage.",
       "bestFor": "Hands-free party or wedding styling",
       "drawback": "The slim envelope design limits storage.",
       "url": "https://www.amazon.in/dp/B079KH4GDG?tag=skinandshadeweb-21",
@@ -65,8 +65,8 @@ export const guides: Guide[] = [
     },
     {
       "name": "Chuppinz Pink Flower Drop Earrings",
-      "benefit": "Pink flower drop earrings with leaf and bead details bring colour to a plain outfit.",
-      "check": "Check drop length, hook style, weight and metal composition.",
+      "benefit": "Floral colour for romantic dinner, brunch or pastel festive outfits.",
+      "check": "Long dangling details can compete with patterned collars or loose scarves; wear them with a clean neckline.",
       "bestFor": "Soft-colour party or brunch outfits",
       "drawback": "Dangling details may catch on a scarf or loose hair.",
       "url": "https://www.amazon.in/dp/B0F99KR75F?tag=skinandshadeweb-21",
@@ -74,8 +74,8 @@ export const guides: Guide[] = [
     },
     {
       "name": "Lavie Criss Frame Clutch – Pink",
-      "benefit": "A structured blush-pink clutch with criss-cross panels and gold-tone chain, suited to a neutral dinner outfit.",
-      "check": "Check the interior space, chain attachment and clasp.",
+      "benefit": "A blush accent for cream, navy or charcoal occasionwear.",
+      "check": "Blush adds warmth to neutrals, but can look busy alongside several bright colours; its rigid shape is less flexible than a soft bag.",
       "bestFor": "Soft-colour dinner and reception outfits",
       "drawback": "A rigid shape may not fit a larger phone.",
       "url": "https://www.amazon.in/dp/B09F9BMG2B?tag=skinandshadeweb-21",
@@ -83,8 +83,8 @@ export const guides: Guide[] = [
     },
     {
       "name": "BLUE BEADS Gold Rhinestone Crystal Evening Bag",
-      "benefit": "A gold-tone rhinestone bag with a knotted handle adds sparkle to a plain evening outfit.",
-      "check": "Check the fastening, lining and capacity on the exact listing.",
+      "benefit": "A crystal statement piece for plain black, burgundy or velvet eveningwear.",
+      "check": "Rhinestone textures may snag delicate fabric; carry the bag away from fine knits or sheer drapes.",
       "bestFor": "A statement evening accessory",
       "drawback": "Rhinestone textures may snag delicate fabric.",
       "url": "https://www.amazon.in/dp/B0C85MPRNZ?tag=skinandshadeweb-21",
@@ -93,50 +93,54 @@ export const guides: Guide[] = [
   ],
   "blocks": [
     {
-      "body": "A simple outfit can look ready for the countdown with one thoughtful accessory. Choose by what you already own, your venue and how much you need to carry. A structured frame, a slim envelope and a soft rhinestone bag serve different needs; there is no need to buy all three."
+      "body": "The right accessories can turn a favourite dress into a completely different evening look. Think of your outfit as a canvas: a plain black dress can carry jewel-like sparkle, while a heavily embroidered saree looks more elegant with restrained accessories. These seven picks give you ways to style both western and ethnic partywear, from a low-key dinner to a festive reception."
     },
     {
-      "heading": "Quick choice: what to add to the outfit you already own",
-      "body": "For a plain black dress, try a gold or pink bag or one statement jewellery piece. For a heavily embroidered kurta, choose understated footwear and a small clutch. For dancing or moving around a venue, check how securely the bag closes and whether you can walk comfortably."
+      "heading": "The easiest way to make an outfit look expensive",
+      "body": "Choose one feature that catches the eye, then let the rest of the outfit support it. A rhinestone bag works best when the dress has a quiet finish. A gold choker draws attention to a bare neckline, while floral drop earrings bring softness to a severe black or navy outfit. Repeating a metallic tone once, such as gold jewellery with gold-accent sandals, makes separate pieces feel deliberately coordinated."
     },
     {
       "heading": "1. Lavie Star Framed Clutch",
-      "body": "A structured neutral evening clutch with a gold-tone frame and handle; pair with a plain dress. Compare the internal dimensions with your phone, closure and chain attachment. A rigid frame limits what you can carry.",
+      "body": "The decorative gold-tone frame makes this neutral clutch a natural partner for a black satin dress, a burgundy jumpsuit or an ivory saree. Let the structured shape add definition to flowing fabric. For an elegant dinner look, combine it with small gold studs and a sleek bun; skip a heavy necklace if the neckline already has detail.",
       "fashionPickAsin": "B0D92HZ16C"
     },
     {
       "heading": "2. Peora Gold-Plated Choker Necklace & Earrings Set",
-      "body": "The coordinated gold-tone set can lift a plain saree, kurta or fusion outfit. Confirm necklace circumference, clasp and metal composition on the listing. A close-fitting choker may feel restrictive if the length is wrong.",
+      "body": "A choker and matching earrings are particularly striking with a square, sweetheart or open V neckline. Try the set with a solid jewel-toned saree or an emerald kurta to make the gold detail stand out. With a busy embroidered blouse or a high neckline, wear only the earrings so the outfit has room to breathe.",
       "fashionPickAsin": "B09QCZP5Q5"
     },
     {
       "heading": "3. Mochi Women's Embellished Block-Heel Slip-On Sandal",
-      "body": "The embellished gold-tone slip-on pairs with a saree or understated dress. Check the selected size, toe-loop fit, heel height and sole grip. A toe loop may rub if the fit is too narrow.",
+      "body": "These gold-tone embellished block heels work especially well with a solid saree, an ankle-length Anarkali or a black midi dress. Their decorative strap can replace a second statement accessory: carry a quieter clutch and simple earrings. With a long hem, the gold detail peeking out adds a subtle festive touch.",
       "fashionPickAsin": "B0DNCWJ1PS"
     },
     {
       "heading": "4. ADISA CL029 Gold Envelope Clutch / Sling Bag",
-      "body": "A gold-tone glitter envelope-style clutch with a chain gives a simple party outfit a focal point. Check opening width, magnetic fastening and where the chain sits. The slim envelope design limits storage.",
+      "body": "An envelope clutch creates a sleek line against a fitted dress or tailored blazer. The gold glitter is a lovely contrast to matte black, deep plum or navy. For a cocktail party, pair it with a sharp-shouldered blazer and straight trousers; for a dinner dress, the envelope shape adds a crisp geometric accent.",
       "fashionPickAsin": "B079KH4GDG"
     },
     {
       "heading": "5. Chuppinz Pink Flower Drop Earrings",
-      "body": "Pink flower drop earrings with leaf and bead details bring colour to a plain outfit. Check drop length, hook style, weight and metal composition. Dangling details may catch on a scarf or loose hair.",
+      "body": "The pink flowers and green leaf accents give a dark outfit a softer, romantic feel. Wear these with an ivory shirt dress, a pastel kurta or a black off-shoulder top. Sweep your hair back to reveal the floral detail and leave the neckline free of a competing necklace.",
       "fashionPickAsin": "B0F99KR75F"
     },
     {
       "heading": "6. Lavie Criss Frame Clutch – Pink",
-      "body": "A structured blush-pink clutch with criss-cross panels and gold-tone chain, suited to a neutral dinner outfit. Check the interior space, chain attachment and clasp. A rigid shape may not fit a larger phone.",
+      "body": "Blush pink with a gold-tone chain makes an understated alternative to an all-metallic party bag. Pair it with cream, champagne, charcoal or navy for a soft contrast. With a pink lip or rose-toned earrings, the colour feels intentional without having to match every accessory exactly.",
       "fashionPickAsin": "B09F9BMG2B"
     },
     {
       "heading": "7. BLUE BEADS Gold Rhinestone Crystal Evening Bag",
-      "body": "A gold-tone rhinestone bag with a knotted handle adds sparkle to a plain evening outfit. Check the fastening, lining and capacity on the exact listing. Rhinestone textures may snag delicate fabric.",
+      "body": "This rhinestone bag is the focal point for a simple little black dress, a plain velvet top or a deep wine jumpsuit. Let the crystal texture catch the light and keep the remaining accessories restrained, with a delicate ring or small studs. Avoid pairing it with a densely sequinned dress if you want a more refined look.",
       "fashionPickAsin": "B0C85MPRNZ"
     },
     {
-      "heading": "Make a last-minute purchase wisely",
-      "body": "Measure your phone and planned essentials before choosing a compact bag. Check jewellery weight and fastening, and try the planned shoes at home. Verify the selected variant and delivery PIN code on Amazon before ordering. If delivery would miss your event, use accessories you already own."
+      "heading": "Three party looks you can recreate",
+      "body": "For a polished black-dress look, choose the BLUE BEADS rhinestone bag, a sleek bun and small gold earrings. For a soft candlelit dinner look, pair a cream or navy outfit with the Lavie pink frame clutch and a rose-toned lip. For a festive Indian evening, style a solid saree with the Peora choker set and Mochi gold-tone block heels. If the saree has heavy gold embroidery, wear the Peora earrings on their own and choose a simpler bag."
+    },
+    {
+      "heading": "The finishing detail that ties everything together",
+      "body": "Match the mood of your accessories to your outfit's texture. Satin and velvet look beautiful with a clean metallic frame or one crystal accent; sequins call for a quieter bag and delicate jewellery. You can also repeat one colour in two small places, for example blush in the clutch and lip colour, or gold in the earrings and sandal trim. This creates a polished look without making the outfit feel overly coordinated."
     }
   ]
 },

@@ -1,4 +1,5 @@
 import { featuredVisualSort } from "@/data/visual-merchandising";
+import { guideCollectionPicks } from "@/data/guide-collection-picks";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -35,12 +36,20 @@ function EthnicWearPage() {
       <Link to="/fashion" className="text-sm font-semibold text-primary underline underline-offset-4">← All Fashion categories</Link>
       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Fashion / Ethnic Wear</p>
       <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">Kurta Sets & Ethnic Wear for Women</h1>
+      <section id="wedding-festive-products" className="mt-6 scroll-mt-24" aria-labelledby="wedding-festive-products-heading">
+        <h2 id="wedding-festive-products-heading" className="text-2xl font-semibold text-primary">Wedding & Festive Outfits</h2>
+        <Link to="/guides/$slug" params={{slug:"elegant-wedding-guest-outfits"}} className="shopping-guide-link mt-3 inline-block">Read the wedding guest outfits guide →</Link>
+        <AffiliateNotice compact/>
+        <ShoppingGrid>
+          {featuredVisualSort(guideCollectionPicks("ethnic", ethnicProducts),p=>p.asin).map(p=><ShoppingPick key={p.asin} id={"product-"+p.asin} name={p.name} benefit={p.benefit} bestFor={p.bestFor} fabric={p.fabric} fit={p.fit} drawback={p.drawback} check={p.check} url={p.url} image={p.image}/>)}
+        </ShoppingGrid>
+      </section>
       <section id="ethnic-products" className="mt-6 scroll-mt-24" aria-labelledby="ethnic-products-heading">
         <h2 id="ethnic-products-heading" className="text-2xl font-semibold text-primary">Explore kurtas, suits and festive outfits</h2>
         <p className="mt-2 text-sm text-muted-foreground">A kurta set can make getting dressed for a family lunch or office celebration feel a little easier. Start with the occasion: a printed cotton-style outfit may suit a casual day, while embroidery or a flowing Anarkali silhouette can feel more dressed up. If you want something you can wear often, think about how it will pair with the sandals, earrings and bags you already own. Neutral colours are easy to mix, but a favourite bright print can work just as well. Before you buy, look closely at the listing: does the set include trousers and a dupatta, or only the kurta? Check the fabric composition, measurements, sleeve length and washing instructions, especially when choosing between similar styles. Our outfit suggestions are ideas to help you compare looks, not reports from personal product testing. You can browse the styles below and check the current variants, seller and price on Amazon before deciding.</p>
         <AffiliateNotice compact/>
         <ShoppingGrid>
-          {featuredVisualSort(ethnicProducts,p=>p.asin).map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
+          {featuredVisualSort(ethnicProducts,p=>p.asin).map(product=><ShoppingPick key={product.asin} id={"product-"+product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
         </ShoppingGrid>
       </section>
     </main>

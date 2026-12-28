@@ -1,4 +1,5 @@
 import { featuredVisualSort } from "@/data/visual-merchandising";
+import { guideCollectionPicks } from "@/data/guide-collection-picks";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -35,12 +36,20 @@ function WesternWearPage() {
       <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Fashion / Western Wear</p>
       <h1 className="mt-3 text-4xl font-semibold text-primary sm:text-5xl">Western Wear</h1>
       <p className="mt-4 max-w-3xl text-muted-foreground">Explore dresses, tops and Western outfits with practical styling suggestions. More Western Wear products will be added as the collection grows.</p>
+      <section id="party-outfits" className="mt-6 scroll-mt-24" aria-labelledby="party-outfits-heading">
+        <h2 id="party-outfits-heading" className="text-2xl font-semibold text-primary">Party Dresses & Jumpsuits</h2>
+        <Link to="/guides/$slug" params={{slug:"new-year-dinner-outfits-women-india-2027"}} className="shopping-guide-link mt-3 inline-block">Read the New Year dinner outfit guide →</Link>
+        <AffiliateNotice compact/>
+        <ShoppingGrid>
+          {featuredVisualSort(guideCollectionPicks("western", westernProducts),p=>p.asin).map(p=><ShoppingPick key={p.asin} id={"product-"+p.asin} name={p.name} benefit={p.benefit} bestFor={p.bestFor} fabric={p.fabric} fit={p.fit} drawback={p.drawback} check={p.check} url={p.url} image={p.image}/>)}
+        </ShoppingGrid>
+      </section>
       <section id="western-products" className="mt-6 scroll-mt-24" aria-labelledby="western-products-heading">
         <h2 id="western-products-heading" className="text-2xl font-semibold text-primary">Western Wear Picks</h2>
         <p className="mt-2 text-sm text-muted-foreground">Dressing for work, dinner or a weekend out? Compare how the pieces fit into an outfit you already own before you check the price.</p>
         <AffiliateNotice compact/>
         <ShoppingGrid>
-          {featuredVisualSort(westernProducts,p=>p.asin).map(product=><ShoppingPick key={product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
+          {featuredVisualSort(westernProducts,p=>p.asin).map(product=><ShoppingPick key={product.asin} id={"product-"+product.asin} name={product.brand+" "+product.title} benefit={product.whyConsider} styleTip={product.styleTip} check={product.detail} url={product.affiliate} image={product.image}/>) }
         </ShoppingGrid>
       </section>
     </main>

@@ -1,5 +1,6 @@
 import { featuredVisualSort } from "@/data/visual-merchandising";
 import { guides } from "@/data/guides";
+import { guideCollectionPicks } from "@/data/guide-collection-picks";
 import { useState } from "react";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
@@ -197,7 +198,11 @@ function FashionCategoryContent({category}: {category:string}) {
     return <main className="mx-auto max-w-6xl px-4 py-16"><h1 className="text-3xl font-semibold text-primary">Category not found</h1><Link to="/fashion" className="mt-6 inline-block underline">Browse Fashion categories</Link></main>;
   }
   if (category === "everyday" || category === "formal" || category === "winter" || category === "accessories") {
-    const currentProducts = featuredVisualSort(category === "formal" ? formalProducts : category === "winter" ? winterProducts : category === "accessories" ? accessoryProducts : everydayProducts,p=>p.asin);
+    const baseProducts = category === "formal" ? formalProducts : category === "winter" ? winterProducts : category === "accessories" ? accessoryProducts : everydayProducts;
+    const extraPicks = category === "winter" || category === "accessories"
+      ? guideCollectionPicks(category, baseProducts).map(p => ({ asin: p.asin, brand: "", title: p.name, detail: p.check, tip: p.benefit, affiliate: p.url, image: p.image }))
+      : [];
+    const currentProducts = featuredVisualSort([...baseProducts, ...extraPicks],p=>p.asin);
     const isFormal = category === "formal";
     const isWinter = category === "winter";
     const isAccessories = category === "accessories";
@@ -219,7 +224,7 @@ function FashionCategoryContent({category}: {category:string}) {
     const winterGroup = (title: string) => {
       if (/jacket|coat|parka/i.test(title)) return 0;
       if (/cardigan|sweater|knit|pullover|sweatshirt|waistcoat/i.test(title)) return 1;
-      if (/thermal|innerwear|legging|vest/i.test(title)) return 2;
+      if (/thermal|innerwear|legging|stocking|vest/i.test(title)) return 2;
       return 3;
     };
     const groups = isWinter

@@ -459,8 +459,8 @@
   "2026-12-28-pm": {
     "campaign_revision": "2026-12-28-season-dry-lips-everyday-care",
     "slug": "dry-lips-everyday-care",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7543302592282402816",
     "title": "Lip Balms for Dry and Chapped Lips in India: 6 Winter Picks",
     "photo_sources": [
       "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41wX0MSGVwL._SL1000_.jpg",
@@ -475,6 +475,6 @@
     "track": "season",
     "hook": "Dry lips in winter?",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-28T18:41:23.650902+05:30"
+    "recorded_at": "2026-12-28T18:41:26.083299+05:30"
   }
 }

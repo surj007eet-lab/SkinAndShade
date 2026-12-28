@@ -83,6 +83,11 @@ def _visual_hash(im):
     # Exact normalized visual fingerprint eliminates copies at different sizes.
     return hashlib.sha256(im.resize((64,64),Image.Resampling.LANCZOS).tobytes()).hexdigest()
 
+# Customer-reported product buttons landed on Amazon's homepage on Dec 28.
+# The website uses alternate URLs, but exact merchant landing pages remain
+# unconfirmed. Keep these out of every social promotion until confirmed.
+MERCHANT_LINK_HOLDS = frozenset(("B09QD29JRP", "B07N74S6MZ", "B07DXVJSQ5"))
+
 REEL_CHANNELS = ("instagram", "facebook")
 # Two complete calendar days plus the three latest Reels across both channels.
 # Previously unseen images and ASINs take precedence over visual rank.
@@ -148,7 +153,7 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
     candidates=[]
     for asin,name,source,note in bare_products(slug):
         record=approved.get(asin,{})
-        if record.get("source")!=source or platform not in record.get("channels",[]) or not record.get("permission"):
+        if asin in MERCHANT_LINK_HOLDS or record.get("source")!=source or platform not in record.get("channels",[]) or not record.get("permission"):
             continue
         if visual and (asin not in EDITORIAL or asin in forbidden_asins or image_key(source) in forbidden_images):
             continue

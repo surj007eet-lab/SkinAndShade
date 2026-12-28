@@ -434,5 +434,26 @@
     "hook": "Cardigan or pullover?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-27T19:09:49.362674+05:30"
+  },
+  "2026-12-28-am": {
+    "campaign_revision": "2026-12-28-occasion-affordable-beauty-gift-sets-for-women",
+    "slug": "affordable-beauty-gift-sets-for-women",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Affordable Beauty Gift Sets for Women in India: 6 Thoughtful Ideas",
+    "photo_sources": [
+      "https://rukminim2.flixcart.com/image/480/640/xif0q/shampoo/t/t/l/500-keratin-shampoo-conditioner-combo-pack-kerafine-original-imahzx6xcjvqynfc.jpeg?q=90",
+      "https://cdn.grofers.com/da/cms-assets/cms/product/b62cd4d9-c962-4993-ad83-8b8801b652c8.jpg",
+      "https://images-static.nykaa.com/media/catalog/product/5/a/5a70ed0ENGAG00000060_r1.jpg"
+    ],
+    "product_asins": [
+      "B0FSKGNCQB",
+      "B07N74S6MZ",
+      "B0CSK7YP3H"
+    ],
+    "track": "occasion",
+    "hook": "New Year beauty gift ideas",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-28T09:53:36.407317+05:30"
   }
 }

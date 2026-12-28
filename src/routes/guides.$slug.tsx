@@ -39,7 +39,7 @@ function GuidePage() {
         <h2 id="already-have-an-outfit" className="text-lg font-semibold text-primary">Already have an outfit?</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">For an indoor dinner, add a <a href="#7-cosy-winter-gathering-acrylic-cardigan" className="font-semibold text-primary underline">removable cardigan</a>. For a family countdown, dress up a plain kurta with an <a href="#8-ethnic-dinner-embroidered-shawl" className="font-semibold text-primary underline">embroidered wrap</a>. Heading outside? Try <a href="#6-rooftop-countdown-thermal-fleece-leggings" className="font-semibold text-primary underline">fleece leggings</a> under your outfit and check that your shoes still fit.</p>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Check the estimated arrival for your exact size and PIN code before buying. If it won't arrive by 31 December, restyle what you already own.</p>
-        <Link to="/guides/$slug" params={{slug: "new-year-dinner-outfits-women-india-2027"}} className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">Four no-sequin outfits for dinner or a house party →</Link>
+        <Link to="/guides/$slug" params={{slug: "new-year-dinner-outfits-women-india-2027"}} className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">Five no-sequin outfits for dinner or a house party →</Link>
       </aside>}
       {inlinePicks && hasPicks && <div className="mt-5"><AffiliateNotice compact /></div>}
       {hasPicks && !inlinePicks && <section className="mt-5" aria-labelledby="quick-picks">

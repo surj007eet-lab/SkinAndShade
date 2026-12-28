@@ -4,7 +4,7 @@ export interface Guide {
   shopperPrompt?: string;
   inlineFashionPicks?: boolean;
   inlineProductPicks?: boolean;
-  published?: string; updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string; bestFor?: string; topPick?: boolean; fabric?: string; fit?: string; drawback?: string }[];
+  published?: string; updated: string; blocks: GuideBlock[]; productAsins: string[]; fashionPicks?: { name: string; benefit: string; check: string; url: string; image?: string; bestFor?: string; topPick?: boolean; fabric?: string; fit?: string; drawback?: string; alternative?: { asin: string; name: string; url: string; image: string } }[];
   sources: { title: string; url: string }[]; related: string[];
 }
 const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://www.aad.org/public/everyday-care/sun-protection/shade-clothing-sunscreen/how-to-select-sunscreen" };
@@ -124,11 +124,11 @@ export const guides: Guide[] = [
 {
   "slug": "new-year-dinner-outfits-women-india-2027",
   "published": "2026-12-25",
-  "title": "New Year’s Eve Dinner Outfits for Women in India 2027: 4 No-Sequin Looks",
-  "excerpt": "What to wear for a New Year dinner, cocktail evening, family celebration or house party in India: four distinct outfit ideas with real product photos, fit tips and winter layering advice.",
+  "title": "New Year’s Eve Dinner Outfits for Women in India 2027: 5 No-Sequin Looks",
+  "excerpt": "What to wear for a New Year dinner, cocktail evening, family celebration or house party in India: five distinct outfit ideas with real product photos, fit tips and winter layering advice.",
   "kind": "fashion",
-  "updated": "2026-12-26",
-  "readTime": "5 min read",
+  "updated": "2026-12-28",
+  "readTime": "6 min read",
   "inlineFashionPicks": true,
   "productAsins": [],
   "related": [
@@ -164,7 +164,7 @@ export const guides: Guide[] = [
   ],
   "blocks": [
     {
-      "body": "Planning a New Year’s Eve dinner on 31 December 2026? You do not need a sequin dress for every celebration. Choose a silhouette that suits the venue, seating, weather and dress code. This edit focuses on four different outfits for Indian dinners and small celebrations, from a bright A-line dress to a comfortable jumpsuit and a festive palazzo look. All links go to the corresponding listing; stock, sizes and delivery can change by postcode."
+      "body": "Planning a New Year’s Eve dinner on 31 December 2026? You do not need a sequin dress for every celebration. Choose a silhouette that suits the venue, seating, weather and dress code. This edit focuses on five different outfits for Indian dinners and small celebrations, from a bright A-line dress to a comfortable jumpsuit and a festive palazzo look and a burgundy velvet-look midi dress. All links go to the corresponding listing; stock, sizes and delivery can change by postcode."
     },
     {
       "heading": "1. Restaurant countdown: magenta A-line dress",
@@ -187,6 +187,11 @@ export const guides: Guide[] = [
       "fashionPickAsin": "B0DSW9DC1V"
     },
     {
+      "heading": "5. Indoor dinner: burgundy velvet-look midi dress",
+      "body": "A fitted burgundy dress with thin straps and a soft velvet-look finish offers an understated alternative to sequins. Measure bust, waist, hips and hem length; try sitting and walking. Velvet-look finish is visible in the photo; verify the fabric and stretch. Thin straps and a close fit limit hidden warm layers; bring a coat for travel. Confirm colour, exact size, material, delivery and returns.",
+      "fashionPickAsin": "B0GFX9BZC6"
+    },
+    {
       "heading": "Optional finishing touch: rose-gold party makeup",
       "body": "If you prefer a no-sequin outfit but want a little glow for a New Year dinner, a rose-gold illuminating base is one way to add a subtle festive accent. FACESCANADA’s Strobe Your Way Strobe Cream in Rose Gold is listed in a 30 ml format. The brand describes it as an illuminating cream with shea butter and hyaluronic acid. Try a small amount on the high points of the face, blending it in daylight before adding the rest of your makeup. The finish may look too shimmery if you prefer matte makeup; check the shade, ingredients, and your skin’s tolerance first. The brand’s store shows the shade in stock, but check the Amazon listing for the current seller, availability and delivery to your PIN code.",
       "fashionPickAsin": "B0BR585QS2"
@@ -197,7 +202,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Which dinner outfit is right for you?",
-      "body": "The A-line dress is our editorial pick for smart-casual restaurant plans; choose the mermaid maxi when you prefer a fitted cocktail look, the palazzo outfit for a family celebration, and the jumpsuit for a relaxed house party. Match shoes and layers to the venue, and check the product listing for current colours, sizes and availability before ordering."
+      "body": "The A-line dress is our editorial pick for smart-casual restaurant plans; choose the mermaid maxi when you prefer a fitted cocktail look, the palazzo outfit for a family celebration, the jumpsuit for a relaxed house party, and the velvet-look dress if you want a rich burgundy finish without sequins. Match shoes and layers to the venue, and check the product listing for current colours, sizes and availability before ordering."
     }
   ],
   "fashionPicks": [
@@ -234,6 +239,17 @@ export const guides: Guide[] = [
       "bestFor": "Relaxed house party or casual dinner"
     },
     {
+      "name": "Leriya Fashion burgundy velvet-look midi party dress",
+      "benefit": "A fitted burgundy dress with thin straps and a soft velvet-look finish offers an understated alternative to sequins.",
+      "check": "Confirm colour, exact size, material, delivery and returns.",
+      "url": "https://www.amazon.in/dp/B0GFX9BZC6?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/91gKkl2a6oL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Indoor New Year dinner or cocktail evening",
+      "fabric": "Velvet-look finish is visible in the photo; verify the fabric and stretch.",
+      "fit": "Measure bust, waist, hips and hem length; try sitting and walking.",
+      "drawback": "Thin straps and a close fit limit hidden warm layers; bring a coat for travel."
+    },
+    {
       "name": "FACESCANADA Strobe Your Way Strobe Cream — Rose Gold, 30 ml",
       "benefit": "Optional luminous makeup accent for no-sequin party outfits",
       "check": "Check the exact shade, ingredients, seller and delivery by PIN code.",
@@ -250,7 +266,7 @@ export const guides: Guide[] = [
   "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
   "excerpt": "Find what to wear on 31 December 2026: compare ten party dresses, jumpsuits, winter layers, accessories and lip-care picks for Indian dinner, club, rooftop and house parties.",
   "kind": "fashion",
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "readTime": "8 min read",
   "productAsins": [],
   "shopperPrompt": "Start with your venue and weather, then compare one outfit and the finishing pieces you actually need. Five partywear options plus five practical winter, accessory and beauty choices.",
@@ -272,7 +288,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "2. Club or DJ night: sequin bodycon dress",
-      "body": "Let the sparkle do the work. Stick to plain shoes, minimal jewellery and a bag that stays secure when you dance. Check the lining and stretch, and test the seams with bare arms before keeping it."
+      "body": "Let the sparkle do the work. Stick to plain shoes, minimal jewellery and a bag that stays secure when you dance. Check the lining and stretch, and test the seams with bare arms before keeping it. If you prefer black, compare the black square-neck sequin alternative in the same product card rather than buying a second similar outfit."
     },
     {
       "heading": "3. Cocktail reception: red shimmer dress",
@@ -340,7 +356,13 @@ export const guides: Guide[] = [
       "bestFor": "Club night or dancing",
       "fabric": "Sequin bodycon design; verify stretch and seam finishing.",
       "fit": "Sit and move in the selected size.",
-      "drawback": "Sequins may snag a loose knit or feel scratchy."
+      "drawback": "Sequins may snag a loose knit or feel scratchy.",
+      "alternative": {
+        "asin": "B0G93WPHLH",
+        "name": "Black square-neck sequin dress",
+        "image": "https://m.media-amazon.com/images/I/61AmYt0CGqL._AC_AIweblab1392912,T4_FMavif_SF988.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+        "url": "https://www.amazon.in/clp/B0G93WPHLH?lv=shuf&psc=1&crid=1ALNIF1I9IGQV&keywords=Black%2BSequin%2BParty%2BDress&sprefix=black%2Bsequin%2Bparty%2Bdress%2Caps%2C405&th=1&dib_tag=se&dib=eyJ2IjoiMSJ9.2LJSKz_9yQFIXyT8Uohqo2KVdwNIFI4eHfll22e1AvuLapZU4EJRvDVeqUnQzyLvIUCgEvcP-bDMMFTazbB0HcQUABklkxD3765i1_ICSY8FIeGzRKxTNGrZWq6EGV9kGIk0-Hug2nV4ZP7IVXY9jF0Hq9lJMIjMTAurUVVwNchvSLQlHzfVSL-HMDbPBq6N2pLBc4h0neOuvWn0y6fVuhYOUZyrBKXMr8zsYZ-xKXFCWuQHr-xU3K_-Bzv4O0lu5GnOB9Zcii9Str2GJQIoB0T887iKVGvMZa47HiEtes0.HOsXi5b8PALmapphxQytG2Nnwt0aWEcxBa8kPRGDrCA&qid=1797264016&sr=8-6&channelId=415&linkCode=sl2&tag=skinandshadeweb-21&linkId=c7da49f2c6042fa1d33ccf6e33118b7c&ref_=as_li_ss_tl&ascsubtag=srctok-048cb59b898f47c3&btn_type=ss&btn_ref=srctok-048cb59b898f47c3"
+      }
     },
     {
       "name": "Aahwan brown backless dress",
@@ -1468,9 +1490,9 @@ export const guides: Guide[] = [
 {
   "slug": "fleece-lined-winter-leggings-stockings-for-women-india",
   "title": "Fleece-Lined Leggings and Winter Stockings for Women in India",
-  "excerpt": "Compare five winter leggings and stockings, from opaque fleece for commutes to translucent-look tights for dresses.",
+  "excerpt": "Compare six winter leggings and stockings, from opaque fleece for commutes to translucent-look tights for dresses.",
   "kind": "fashion",
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "readTime": "4 min read",
   "productAsins": [],
   "related": [
@@ -1480,15 +1502,49 @@ export const guides: Guide[] = [
   "sources": [],
   "blocks": [
     {
-      "body": "Fleece-lined leggings and translucent-look stockings solve different problems. Start with the outfit you plan to wear and how long you’ll be outdoors. These five options cover both opaque layers and tights for dresses."
+      "body": "Fleece-lined leggings and translucent-look stockings solve different problems. Start with the outfit you plan to wear and how long you’ll be outdoors. These six options cover both opaque layers and tights for dresses."
     },
     {
       "heading": "Opaque fleece leggings for cold commutes",
       "body": "Compare LEBAMI and HSR if you want a warmer-looking layer under a tunic or a pair of wide trousers. Check the waistband and inseam rather than ordering by a single size label. If you wear them under office trousers, try sitting at your desk before deciding the combination is comfortable."
     },
     {
+      "heading": "Opaque beige knit leggings for long tops",
+      "body": "A neutral beige legging offers a different look from black fleece or translucent stockings. Compare TRIFON with the lined pairs if you wear long sweaters or tunics. Confirm whether the chosen knit has fleece lining rather than assuming all winter search results do."
+    },
+    {
       "heading": "Translucent-look winter stockings for dresses",
       "body": "Compare London Hills, the HSR dual-tone option and Kaththai for a sheer-looking finish. Check whether the toes are lined, whether the lining is actually fleece, and whether the inner colour suits the look you want."
+    },
+    {
+      "heading": "HSR thermal fleece leggings",
+      "body": "Best for: Travel and longer outdoor commutes. Start here when warmth matters more than a barely-there finish. The listing identifies this pair as thermal fleece leggings. Check hip, inseam and waistband. Leave room in outer trousers if you’ll layer them. Trade-off: The extra lining may feel too warm indoors or under fitted jeans. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0CQ8GC7TC"
+    },
+    {
+      "heading": "LEBAMI winter leggings",
+      "body": "Best for: Everyday commutes under a long top. Wear the LEBAMI pair with a long sweater if your priority is a lined leg layer rather than a sheer look. Listed as fleece-lined; fibre percentages were not confirmed. Use waist and hip measurements. The supplied listing opens a specific size, so reselect yours. Trade-off: A fleece lining adds bulk under close-fitting trousers. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0B8P47GZN"
+    },
+    {
+      "heading": "London Hills translucent-look stockings",
+      "body": "Best for: Budget strategy: buy for the sheer look only. If you only need a sheer-looking finish with a dress, compare this before paying for a winter lining. Listed as stretchable translucent-look stockings; lining is not confirmed. Check whether the size chart gives both hip and height ranges. Trade-off: Don’t buy this for reliable outdoor warmth unless the selected listing confirms lining. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0HR4GZWQ2"
+    },
+    {
+      "heading": "HSR dual-tone thermal leggings",
+      "body": "Best for: Dresses and a sheer-effect finish. Compare the dual-tone pair when you want a sheer effect with a winter skirt or dress. Dual-tone thermal-style construction; confirm the lining on the selected variant. Check the inner tone against your skin and compare height and hip measurements. Trade-off: The contrast between the inner and outer tone can look different in daylight than the listing photo. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0DHGLHCGB"
+    },
+    {
+      "heading": "Kaththai thermal-style translucent leggings",
+      "body": "Best for: Dresses with a longer coat. A second option if you want a translucent finish rather than ordinary opaque leggings. Thermal-style translucent listing; fibre and lining thickness are not confirmed. Check the size chart and whether the pair is footed for the shoes you plan to wear. Trade-off: It’s harder to judge insulation from a translucent-look product photo; confirm the lining first. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0DS2SLBKC"
+    },
+    {
+      "heading": "TRIFON beige knit leggings",
+      "body": "Best for: Everyday winter layering under long tops. An opaque beige pair for a longer tunic or sweater when you want a neutral alternative to black tights. The photo shows a textured knit; confirm the actual fibre and whether it has a winter lining. Measure waist, hips and inseam against the size chart; check stretch at the knee. Trade-off: A pale knit can show darker underlayers or feel bulky under close-fitting trousers. Confirm the beige variant, opacity, lining, sizing and return terms.",
+      "fashionPickAsin": "B0CHK45R97"
     },
     {
       "heading": "Before buying",
@@ -1551,9 +1607,21 @@ export const guides: Guide[] = [
       "fabric": "Thermal-style translucent listing; fibre and lining thickness are not confirmed.",
       "fit": "Check the size chart and whether the pair is footed for the shoes you plan to wear.",
       "drawback": "It’s harder to judge insulation from a translucent-look product photo; confirm the lining first."
+    },
+    {
+      "name": "TRIFON beige knit leggings",
+      "benefit": "An opaque beige pair for a longer tunic or sweater when you want a neutral alternative to black tights.",
+      "check": "Confirm the beige variant, opacity, lining, sizing and return terms.",
+      "url": "https://www.amazon.in/dp/B0CHK45R97?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/81a4Kf8BjmL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Everyday winter layering under long tops",
+      "fabric": "The photo shows a textured knit; confirm the actual fibre and whether it has a winter lining.",
+      "fit": "Measure waist, hips and inseam against the size chart; check stretch at the knee.",
+      "drawback": "A pale knit can show darker underlayers or feel bulky under close-fitting trousers."
     }
   ],
-  "shopperPrompt": "Want actual warmth, or just the look of sheer tights under a dress? We separate those jobs so you don’t pay for the wrong pair."
+  "shopperPrompt": "Want actual warmth, or just the look of sheer tights under a dress? We separate those jobs so you don’t pay for the wrong pair.",
+  "inlineFashionPicks": true
 },
 {
   "slug": "christmas-new-year-party-outfits-for-women-india",
@@ -1672,11 +1740,11 @@ export const guides: Guide[] = [
 },
 {
   "slug": "elegant-wedding-guest-outfits",
-  "title": "Winter Wedding Outfits for Women in India: 7 Guest Looks",
-  "excerpt": "What to wear to a winter wedding in India, from daytime pheras to an outdoor sangeet. Compare seven outfit and layering picks, including a velvet sharara, an Anarkali and an embroidered shawl.",
+  "title": "Winter Wedding Outfits for Women in India: 11 Guest Looks",
+  "excerpt": "What to wear to a winter wedding in India, from daytime pheras to an outdoor sangeet. Compare eleven outfit and layering picks, including velvet-look and embroidered outfits, three sarees and an embroidered shawl.",
   "kind": "fashion",
-  "updated": "2026-12-17",
-  "readTime": "5 min read",
+  "updated": "2026-12-28",
+  "readTime": "8 min read",
   "productAsins": [],
   "related": [
     "what-to-wear-to-an-indian-wedding",
@@ -1685,7 +1753,7 @@ export const guides: Guide[] = [
   "sources": [],
   "blocks": [
     {
-      "body": "A daytime wedding and an outdoor reception can feel like two different seasons. Start with the coldest part of the event, not just the invitation photo. These seven winter wedding outfit ideas cover everything from a simple kurta to a dressier lehenga, plus one layer that works with clothes you already own."
+      "body": "A daytime wedding and an outdoor reception can feel like two different seasons. Start with the coldest part of the event, not just the invitation photo. These eleven winter wedding outfit ideas cover everything from a simple kurta to a dressier lehenga, plus one layer that works with clothes you already own."
     },
     {
       "heading": "Daytime pheras: keep the layers easy to remove",
@@ -1700,8 +1768,67 @@ export const guides: Guide[] = [
       "body": "Try a sleeved blouse under a saree or a cropped layer over the lehenga. Put the shawl on before you leave home and check that it doesn’t catch on embroidery. If you already own a dressy outfit, buy or borrow the layer first rather than starting over."
     },
     {
+      "heading": "Compare the wedding sarees and red ethnic sets",
+      "body": "Monjolika Fashion's bright pink saree and C J Enterprise's maroon floral-border saree provide two distinct colour and border options alongside the Yashika saree. Compare a HRIKSHIKA velvet-look palazzo outfit with the Elitebloom embroidered Anarkali if you'd rather not drape a saree. Check the actual fabric and size, and carry a removable warm layer for outdoor functions."
+    },
+    {
       "heading": "What to check before buying",
       "body": "Check the actual fabric, included pieces, measurements and delivery to your PIN code. Leave time to try the outfit on and arrange alterations. Compare the total cost with shoes and accessories you already own; the Amazon price and availability can change by size and colour."
+    },
+    {
+      "heading": "Velvet embroidered sharara",
+      "body": "For an outdoor sangeet or reception, put the velvet closest to your body and carry a removable top layer. Wide legs give you space to move on the dance floor. Check the lining, sleeve length, and whether the dupatta is included.",
+      "fashionPickAsin": "B0HTV5FDND"
+    },
+    {
+      "heading": "Maadwara embroidered straight kurta",
+      "body": "A straight kurta is a simple option for daytime pheras. Pair it with trousers you already own and carry a shawl for when the ceremony runs late. Check the fabric and whether the listing includes only the kurta.",
+      "fashionPickAsin": "B0HJMCHJG3"
+    },
+    {
+      "heading": "MOKOSH embroidered Anarkali",
+      "body": "A flared Anarkali is an easy starting point for an evening ceremony. Try it with closed juttis and a fitted base layer if the bodice has room. Confirm the fabric, size measurements, hem length and pieces included.",
+      "fashionPickAsin": "B0FFBL5S74"
+    },
+    {
+      "heading": "MOKOSH embroidered sharara",
+      "body": "Choose this for an indoor sangeet when you want a festive outfit with room to sit and dance. Keep the dupatta pinned so it stays out of your way. Check the exact set contents and trouser length.",
+      "fashionPickAsin": "B0FS7TVBV5"
+    },
+    {
+      "heading": "Yashika Banarasi-style saree",
+      "body": "A saree with a decorative border works for pheras or a reception. A long-sleeve blouse and a shawl over the opposite shoulder make the look easier to wear outside. Check the fibre and blouse-piece details. A Banarasi-style listing does not establish pure silk.",
+      "fashionPickAsin": "B0CDQBG1BV"
+    },
+    {
+      "heading": "Embroidered lehenga with dupatta",
+      "body": "For a reception with a dressier invitation, let the embroidery do the work and bring a cropped layer that sits above the skirt waistband. Check whether the blouse is stitched, the expected alteration time, and the return terms.",
+      "fashionPickAsin": "B0H1W8GQMC"
+    },
+    {
+      "heading": "SWI LABEL embroidered shawl",
+      "body": "The lowest-effort upgrade if you already own a saree or kurta set. Choose a colour that works with more than one outfit so you can wear it again. Confirm fibre, dimensions and care instructions rather than assuming it is wool or pashmina.",
+      "fashionPickAsin": "B083BWSPHP"
+    },
+    {
+      "heading": "HRIKSHIKA red velvet-look palazzo outfit with dupatta",
+      "body": "Best for: Family sangeet or winter reception. The deep red velvet-look finish and simple metallic trim create a festive evening outfit without heavy accessories. Velvet-look finish is visible in the photo; confirm fibre and lining on the listing. Check bust and sleeve measurements, trouser waist and hem length in your planned shoes. Trade-off: Wide legs may drag on uneven ground if the inseam is too long. Confirm the exact set contents, fabric, size and care instructions.",
+      "fashionPickAsin": "B0HMJMBCN9"
+    },
+    {
+      "heading": "Elitebloom red embroidered Anarkali outfit with dupatta",
+      "body": "Best for: Day-to-evening wedding festivities. Choose a red patterned Anarkali with an ornamental border when you want a festive outfit with fewer jewellery pieces. Embroidered-style detailing is shown; verify material and lining. Compare bust, shoulder, sleeve and hem measurements. Check whether bottoms and dupatta are included. Trade-off: Decorated borders can catch on a textured shawl or bag strap. Confirm selected colour, size, included pieces and care.",
+      "fashionPickAsin": "B0HDLQQ2QC"
+    },
+    {
+      "heading": "Monjolika Fashion pink Banarasi-style saree with blouse piece",
+      "body": "Best for: Daytime pheras and festive receptions. A bright pink saree with an ornate gold-tone pallu gives daytime pheras or a reception a classic festive look. Banarasi-style silk wording is associated with this listing; verify fibre rather than assuming pure silk. Check saree length, blouse-piece dimensions and tailoring time. Trade-off: The decorative pallu may feel heavier to drape than a plain saree. Confirm the exact colour, blouse piece, material and delivery before the event.",
+      "fashionPickAsin": "B09HQVH5GB"
+    },
+    {
+      "heading": "C J Enterprise maroon Banarasi-style wedding saree with blouse piece",
+      "body": "Best for: Evening reception and wedding dinner. A deeper maroon-and-gold floral border is a dressier choice for an evening wedding; style with a warm plain shawl. Banarasi-style soft silk wording is associated with the listing; check the actual fibre composition. Confirm saree length and blouse-piece dimensions; leave time for tailoring. Trade-off: A bold border can look crowded with equally elaborate jewellery. Confirm the selected colour, material, blouse piece and delivery.",
+      "fashionPickAsin": "B0D8GYHB4M"
     },
     {
       "heading": "Can I wear an outfit I already own to a winter wedding?",
@@ -1757,8 +1884,53 @@ export const guides: Guide[] = [
       "check": "Confirm fibre, dimensions and care instructions rather than assuming it is wool or pashmina.",
       "url": "https://www.amazon.in/dp/B083BWSPHP?tag=skinandshadeweb-21",
       "image": "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "HRIKSHIKA red velvet-look palazzo outfit with dupatta",
+      "benefit": "The deep red velvet-look finish and simple metallic trim create a festive evening outfit without heavy accessories.",
+      "check": "Confirm the exact set contents, fabric, size and care instructions.",
+      "url": "https://www.amazon.in/dp/B0HMJMBCN9?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/413H1i85WvL._AC_AIweblab1392912,T3_FMavif_SF612.0,918.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Family sangeet or winter reception",
+      "fabric": "Velvet-look finish is visible in the photo; confirm fibre and lining on the listing.",
+      "fit": "Check bust and sleeve measurements, trouser waist and hem length in your planned shoes.",
+      "drawback": "Wide legs may drag on uneven ground if the inseam is too long."
+    },
+    {
+      "name": "Elitebloom red embroidered Anarkali outfit with dupatta",
+      "benefit": "Choose a red patterned Anarkali with an ornamental border when you want a festive outfit with fewer jewellery pieces.",
+      "check": "Confirm selected colour, size, included pieces and care.",
+      "url": "https://www.amazon.in/dp/B0HDLQQ2QC?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/61g2LGuOegL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1273.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Day-to-evening wedding festivities",
+      "fabric": "Embroidered-style detailing is shown; verify material and lining.",
+      "fit": "Compare bust, shoulder, sleeve and hem measurements. Check whether bottoms and dupatta are included.",
+      "drawback": "Decorated borders can catch on a textured shawl or bag strap."
+    },
+    {
+      "name": "Monjolika Fashion pink Banarasi-style saree with blouse piece",
+      "benefit": "A bright pink saree with an ornate gold-tone pallu gives daytime pheras or a reception a classic festive look.",
+      "check": "Confirm the exact colour, blouse piece, material and delivery before the event.",
+      "url": "https://www.amazon.in/dp/B09HQVH5GB?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/A1PTp9XIOoL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Daytime pheras and festive receptions",
+      "fabric": "Banarasi-style silk wording is associated with this listing; verify fibre rather than assuming pure silk.",
+      "fit": "Check saree length, blouse-piece dimensions and tailoring time.",
+      "drawback": "The decorative pallu may feel heavier to drape than a plain saree."
+    },
+    {
+      "name": "C J Enterprise maroon Banarasi-style wedding saree with blouse piece",
+      "benefit": "A deeper maroon-and-gold floral border is a dressier choice for an evening wedding; style with a warm plain shawl.",
+      "check": "Confirm the selected colour, material, blouse piece and delivery.",
+      "url": "https://www.amazon.in/dp/B0D8GYHB4M?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/716MoQU2KmL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1041.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Evening reception and wedding dinner",
+      "fabric": "Banarasi-style soft silk wording is associated with the listing; check the actual fibre composition.",
+      "fit": "Confirm saree length and blouse-piece dimensions; leave time for tailoring.",
+      "drawback": "A bold border can look crowded with equally elaborate jewellery."
     }
-  ]
+  ],
+  "inlineFashionPicks": true
 },
 {
   "slug": "affordable-winter-outfits-for-women-in-india",
@@ -1852,18 +2024,19 @@ export const guides: Guide[] = [
 },
 {
   "slug": "affordable-beauty-gift-sets-for-women",
-  "title": "Affordable Beauty Gift Sets for Women in India: 6 Thoughtful Ideas",
-  "excerpt": "Compare six thoughtful beauty gift sets for women in India, including Christmas, Secret Santa and New Year gifts: fragrance, bath and body, facial care and hair care.",
+  "title": "Affordable Beauty Gift Sets for Women in India: 7 Thoughtful Ideas",
+  "excerpt": "Compare seven thoughtful beauty gift sets for women in India, including Christmas, Secret Santa and New Year gifts: fragrance, bath and body, facial care and hair care.",
   "kind": "beauty",
-  "updated": "2026-12-24",
-  "readTime": "6 min read",
+  "updated": "2026-12-28",
+  "readTime": "7 min read",
   "productAsins": [
     "B09QD29JRP",
     "B07N74S6MZ",
     "B0CSK7YP3H",
     "B0CHW268JT",
     "B07DXVJSQ5",
-    "B0FSKGNCQB"
+    "B0FSKGNCQB",
+    "B0HFX5WZT4"
   ],
   "related": [
     "dry-skin-simple-moisturising-routine",
@@ -1880,27 +2053,38 @@ export const guides: Guide[] = [
     },
     {
       "heading": "1. Lavender body care gift set",
-      "body": "Heart-shaped packaging and a lavender theme make this a lovely idea for someone who enjoys scented bath and body products. Add a handwritten note to make the gift more personal. Check the included items and fragrance preferences."
+      "body": "Heart-shaped packaging and a lavender theme make this a lovely idea for someone who enjoys scented bath and body products. Add a handwritten note to make the gift more personal. Check the included items and fragrance preferences.",
+      "productAsin": "B09QD29JRP"
     },
     {
       "heading": "2. Cocoa and shea bath gift set",
-      "body": "A coordinated shower gel, lotion and body polish set is an option for someone who enjoys a bath-time routine. Check the current contents, quantities and ingredient labels before ordering."
+      "body": "A coordinated shower gel, lotion and body polish set is an option for someone who enjoys a bath-time routine. Check the current contents, quantities and ingredient labels before ordering.",
+      "productAsin": "B07N74S6MZ"
     },
     {
       "heading": "3. Assorted perfume gift set",
-      "body": "A collection of miniature fragrances can be a thoughtful choice when the recipient enjoys exploring different scents. Check the number of bottles, scent notes and sizes."
+      "body": "A collection of miniature fragrances can be a thoughtful choice when the recipient enjoys exploring different scents. Check the number of bottles, scent notes and sizes.",
+      "productAsin": "B0CSK7YP3H"
     },
     {
       "heading": "4. Two-piece perfume duo",
-      "body": "A perfume duo offers two scent options in one package. This particular listing includes a fragrance marketed for men and a unisex fragrance, so choose it only if those styles suit the recipient."
+      "body": "A perfume duo offers two scent options in one package. This particular listing includes a fragrance marketed for men and a unisex fragrance, so choose it only if those styles suit the recipient.",
+      "productAsin": "B0CHW268JT"
     },
     {
       "heading": "5. Six-piece facial care kit",
-      "body": "A multi-step facial kit may appeal to someone who already enjoys skincare routines. Confirm the exact variant and ingredients, and avoid unfamiliar active formulas for sensitive skin. Follow the individual product instructions."
+      "body": "A multi-step facial kit may appeal to someone who already enjoys skincare routines. Confirm the exact variant and ingredients, and avoid unfamiliar active formulas for sensitive skin. Follow the individual product instructions.",
+      "productAsin": "B07DXVJSQ5"
     },
     {
       "heading": "6. Shampoo and conditioner combo",
-      "body": "A matching hair care duo is a practical alternative to decorative hampers. Choose according to the recipient's existing hair care preferences and check the exact brand, pack sizes and ingredients."
+      "body": "A matching hair care duo is a practical alternative to decorative hampers. Choose according to the recipient's existing hair care preferences and check the exact brand, pack sizes and ingredients.",
+      "productAsin": "B0FSKGNCQB"
+    },
+    {
+      "heading": "7. Dot & Key barrier repair moisturizer and face wash combo",
+      "body": "This two-piece gift idea shows a 100g ceramide and hyaluronic acid barrier repair moisturizer and 100ml hydrating gentle face wash. Choose it for someone who already enjoys these formulas or a simple skincare pairing. Confirm the exact combo contents and ingredient labels, especially for sensitive skin; a skincare set is not suitable for everyone.",
+      "productAsin": "B0HFX5WZT4"
     },
     {
       "heading": "New Year gifting: make a practical gift feel personal",
@@ -1915,7 +2099,8 @@ export const guides: Guide[] = [
       "body": "What if I do not know her favourite fragrance? Consider a small assorted set if she enjoys perfume, or choose a familiar unscented product instead. Is skincare a good gift for sensitive skin? Only when you know the recipient tolerates the formula. What is a practical beauty gift? A familiar body care or hair care duo can be useful without requiring a complicated routine."
     }
   ],
-  "shopperPrompt": "For a Christmas, Secret Santa or New Year gift, choose something the recipient already enjoys using. Compare fragrance preferences, exact contents and delivery dates."
+  "shopperPrompt": "For a Christmas, Secret Santa or New Year gift, choose something the recipient already enjoys using. Compare fragrance preferences, exact contents and delivery dates.",
+  "inlineProductPicks": true
 },
 {
   "slug": "16-winter-jackets-coats-for-women",

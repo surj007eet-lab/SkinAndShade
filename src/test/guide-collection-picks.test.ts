@@ -3,12 +3,12 @@ import { guideCollectionPicks, imageIdentity, guideCollectionVariantAliases } fr
 import { amazonUrl } from "@/data/products";
 
 describe("published Product Bank collection placements", () => {
-  it("exposes each of the 24 distinct formerly guide-only products in its collection", () => {
+  it("exposes each of the 30 distinct guide-backed products in its collection", () => {
     const groups = {
-      winter: 8,
+      winter: 9,
       accessories: 1,
-      ethnic: 7,
-      western: 8,
+      ethnic: 11,
+      western: 9,
     } as const;
     const seenAsins = new Set<string>();
     const seenImages = new Set<string>();
@@ -24,13 +24,19 @@ describe("published Product Bank collection placements", () => {
         seenImages.add(imageIdentity(item.image));
       }
     }
-    expect(seenAsins.size).toBe(24);
+    expect(seenAsins.size).toBe(30);
     expect(seenAsins.has("B08CNR87BZ")).toBe(false);
     expect(guideCollectionVariantAliases.B08CNR87BZ).toBe("B08CNT1S7T");
+    expect(seenAsins.has("B0G93WPHLH")).toBe(false);
+    expect(guideCollectionVariantAliases.B0G93WPHLH).toBe("B0G92SFVSX");
+    const sequin = guideCollectionPicks("western").find(p => p.asin === "B0G92SFVSX");
+    expect(sequin?.alternative?.asin).toBe("B0G93WPHLH");
+    expect(sequin?.alternative?.url).toContain("/clp/B0G93WPHLH?");
+    expect(sequin?.alternative?.url).toContain("tag=skinandshadeweb-21");
   });
   it("keeps existing exact ASINs and normalized image IDs from duplicating cards", () => {
     const items = guideCollectionPicks("winter");
     const existing = [{ asin: items[0].asin, image: items[0].image }, { asin: "B000000000", image: `https://m.media-amazon.com/images/I/${imageIdentity(items[1].image)}.jpg` }];
-    expect(guideCollectionPicks("winter", existing)).toHaveLength(6);
+    expect(guideCollectionPicks("winter", existing)).toHaveLength(7);
   });
 });

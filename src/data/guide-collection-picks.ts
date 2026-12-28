@@ -14,6 +14,7 @@ const placements = {
     ["fleece-lined-winter-leggings-stockings-for-women-india", "B0CQ8GC7TC"],
     ["fleece-lined-winter-leggings-stockings-for-women-india", "B0HR4GZWQ2"],
     ["fleece-lined-winter-leggings-stockings-for-women-india", "B0DHGLHCGB"],
+    ["fleece-lined-winter-leggings-stockings-for-women-india", "B0CHK45R97"],
   ],
   accessories: [["winter-travel-accessories-for-women-india", "B083BWSPHP"]],
   ethnic: [
@@ -24,6 +25,10 @@ const placements = {
     ["elegant-wedding-guest-outfits", "B0CDQBG1BV"],
     ["elegant-wedding-guest-outfits", "B0H1W8GQMC"],
     ["new-year-dinner-outfits-women-india-2027", "B0HK91TKBT"],
+    ["elegant-wedding-guest-outfits", "B0HMJMBCN9"],
+    ["elegant-wedding-guest-outfits", "B0HDLQQ2QC"],
+    ["elegant-wedding-guest-outfits", "B09HQVH5GB"],
+    ["elegant-wedding-guest-outfits", "B0D8GYHB4M"],
   ],
   western: [
     ["christmas-new-year-party-outfits-for-women-india", "B0DPX3NJN8"],
@@ -33,13 +38,14 @@ const placements = {
     ["christmas-new-year-party-outfits-for-women-india", "B0BF5XKSXW"],
     ["christmas-new-year-party-outfits-for-women-india", "B0D7HXF7L4"],
     ["new-year-dinner-outfits-women-india-2027", "B0DSW9DC1V"],
-    ["christmas-new-year-party-outfits-for-women-india", "B0G92SFVSX"],
+    ["new-years-eve-party-outfits-women-india-2027", "B0G92SFVSX"],
+    ["new-year-dinner-outfits-women-india-2027", "B0GFX9BZC6"],
   ],
 } as const;
 
 // These ASINs share the same product image/variant; the existing collection
 // listing is retained rather than adding another card for the guide variant.
-export const guideCollectionVariantAliases = { B08CNR87BZ: "B08CNT1S7T" } as const;
+export const guideCollectionVariantAliases = { B08CNR87BZ: "B08CNT1S7T", B0G93WPHLH: "B0G92SFVSX" } as const;
 
 export type GuideCollection = keyof typeof placements;
 type ExistingPick = { asin: string; image?: string };

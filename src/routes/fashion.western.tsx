@@ -41,7 +41,7 @@ function WesternWearPage() {
         <Link to="/guides/$slug" params={{slug:"new-year-dinner-outfits-women-india-2027"}} className="shopping-guide-link mt-3 inline-block">Read the New Year dinner outfit guide →</Link>
         <AffiliateNotice compact/>
         <ShoppingGrid>
-          {featuredVisualSort(guideCollectionPicks("western", westernProducts),p=>p.asin).map(p=><ShoppingPick key={p.asin} id={"product-"+p.asin} name={p.name} benefit={p.benefit} bestFor={p.bestFor} fabric={p.fabric} fit={p.fit} drawback={p.drawback} check={p.check} url={p.url} image={p.image}/>)}
+          {featuredVisualSort(guideCollectionPicks("western", westernProducts),p=>p.asin).map(p=><ShoppingPick key={p.asin} id={"product-"+p.asin} name={p.name} benefit={p.benefit} bestFor={p.bestFor} fabric={p.fabric} fit={p.fit} drawback={p.drawback} check={p.check} url={p.url} image={p.image} alternative={p.alternative}/>)}
         </ShoppingGrid>
       </section>
       <section id="western-products" className="mt-6 scroll-mt-24" aria-labelledby="western-products-heading">

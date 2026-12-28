@@ -8,6 +8,7 @@ import hashlib
 import json
 import pathlib
 import re
+from datetime import date, timedelta
 from dataclasses import dataclass
 from io import BytesIO
 from urllib.parse import urlparse
@@ -82,8 +83,50 @@ def _visual_hash(im):
     # Exact normalized visual fingerprint eliminates copies at different sizes.
     return hashlib.sha256(im.resize((64,64),Image.Resampling.LANCZOS).tobytes()).hexdigest()
 
-def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None, history=None):
+REEL_CHANNELS = ("instagram", "facebook")
+# Two complete calendar days plus the three latest Reels across both channels.
+# Previously unseen images and ASINs take precedence over visual rank.
+REEL_COOLDOWN_DAYS = 2
+RECENT_REEL_COUNT = 3
+
+def _reel_usage(platform, slot, history, reel_histories):
+    if reel_histories is None:
+        if history is None:
+            reel_histories = {}
+            for channel in REEL_CHANNELS:
+                state = ROOT / "automation" / (channel+"-state.json")
+                # Both ledgers must be readable in production.
+                reel_histories[channel] = json.loads(state.read_text())
+        else:
+            reel_histories = {platform: history}
+    records=[]
+    for channel, ledger in reel_histories.items():
+        if channel not in REEL_CHANNELS: continue
+        for key, value in ledger.items():
+            if key[:10] > slot[:10] or value.get("status") not in ("published","attempted"): continue
+            if not (value.get("product_asins") or value.get("photo_sources")): continue
+            records.append((key, value))
+    records.sort(key=lambda kv:(kv[1].get("recorded_at",kv[0]),kv[0]),reverse=True)
+    cutoff = str(date.fromisoformat(slot[:10])-timedelta(days=REEL_COOLDOWN_DAYS))
+    forbidden_asins=set()
+    forbidden_images=set()
+    last_asin={}
+    last_image={}
+    for i,(key,record) in enumerate(records):
+        asins=set(record.get("product_asins",[]))
+        images={image_key(url) for url in record.get("photo_sources",[]) if url}
+        for asin in asins: last_asin.setdefault(asin,key[:10])
+        for image in images: last_image.setdefault(image,key[:10])
+        if key[:10] >= cutoff or i < RECENT_REEL_COUNT:
+            forbidden_asins.update(asins)
+            forbidden_images.update(images)
+    return forbidden_asins,forbidden_images,last_asin,last_image
+
+def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None, history=None, reel_histories=None):
     approved = json.loads(MANIFEST.read_text()) if approvals is None else approvals
+    visual = platform in REEL_CHANNELS
+    if visual:
+        forbidden_asins,forbidden_images,last_asin,last_image=_reel_usage(platform,slot,history,reel_histories)
     if history is None:
         state = ROOT / "automation" / (platform+"-state.json")
         history=json.loads(state.read_text()) if state.exists() else {}
@@ -102,17 +145,19 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
     for i,record in enumerate(prior[:10]):
         for asin in record.get("product_asins",[]): seen_counts[asin]=seen_counts.get(asin,0)+(10-i)
     from automation.reel_editorial import EDITORIAL, visual_rank
-    visual = platform in ("instagram","facebook")
     candidates=[]
     for asin,name,source,note in bare_products(slug):
         record=approved.get(asin,{})
         if record.get("source")!=source or platform not in record.get("channels",[]) or not record.get("permission"):
             continue
-        if visual and asin not in EDITORIAL:
+        if visual and (asin not in EDITORIAL or asin in forbidden_asins or image_key(source) in forbidden_images):
             continue
         candidates.append((asin,name,source,note))
     seed=lambda asin: hashlib.sha256((platform+slot+asin).encode()).hexdigest()
-    candidates.sort(key=lambda p:(visual_rank(slug,p[0]),seen_counts.get(p[0],0),seed(p[0])) if visual else (seen_counts.get(p[0],0),seed(p[0])))
+    if visual:
+        candidates.sort(key=lambda p:(max(last_asin.get(p[0],""),last_image.get(image_key(p[2]),"")),visual_rank(slug,p[0]),seed(p[0])))
+    else:
+        candidates.sort(key=lambda p:(seen_counts.get(p[0],0),seed(p[0])))
     photos=[]; urls=set(); hashes=set()
     for asin,name,source,note in candidates:
         key=image_key(source)
@@ -124,14 +169,15 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
         if fp in hashes: continue
         photos.append(ProductPhoto(asin,name,source,note,im,fp)); urls.add(key); hashes.add(fp)
     if len(photos)<count:
-        raise RuntimeError(f"Slot held: need {count} distinct social-cleared photos for {slug}; found {len(photos)}")
-    # Reserve Instagram's visually strongest default set for Instagram even if
-    # its earlier publication is missing; Facebook picks another eligible set.
-    # Keep a strong alternate hero and a distinct visual order on Facebook.
-    if platform=="facebook":
-        top=sorted(photos,key=lambda p:visual_rank(slug,p.asin))[:count]
-        if len(photos)>count:
-            other_sets.append(set(p.asin for p in top))
+        reason="fresh, cross-channel social-cleared" if visual else "distinct social-cleared"
+        raise RuntimeError(f"Slot held: need {count} {reason} photos for {slug}; found {len(photos)}")
+    if visual:
+        # The shared workflow concurrency group serializes the production
+        # selection/publish/ledger write. FB also uses a distinct lead order.
+        chosen=photos[:count]
+        if platform=="facebook" and len(chosen)>1:
+            chosen[0],chosen[1]=chosen[1],chosen[0]
+        return chosen
     def platform_rank(asin):
         rank=visual_rank(slug,asin)
         if platform=="facebook" and rank in (0,1): return 1-rank

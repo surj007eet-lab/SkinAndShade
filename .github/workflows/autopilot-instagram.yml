@@ -19,7 +19,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: autopilot-instagram
+  group: autopilot-reels
   cancel-in-progress: false
 jobs:
   publish:
@@ -205,6 +205,7 @@ jobs:
                   publish(suffix)
               except (Exception,SystemExit) as exc:
                   print('Slot failed:',day,suffix,type(exc).__name__,flush=True)
+                  if isinstance(exc,RuntimeError) and str(exc).startswith('Slot held:'): print(str(exc),flush=True)
                   failures.append(suffix)
           if failures: raise SystemExit('Unrecovered Instagram slots: '+','.join(failures))
           PY

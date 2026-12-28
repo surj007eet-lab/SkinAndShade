@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: autopilot-facebook
+  group: autopilot-reels
   cancel-in-progress: false
 jobs:
   publish:

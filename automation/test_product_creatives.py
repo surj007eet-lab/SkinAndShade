@@ -3,8 +3,8 @@ import pathlib
 import tempfile
 import unittest
 from PIL import Image, ImageDraw
-from automation.campaign_tracks import TRACK_PLAN, planned_track, planned_slug
-from automation.product_assets import bare_products, select_photos
+from automation.campaign_tracks import TRACK_PLAN, FACEBOOK_GUIDE_OVERRIDES, planned_track, planned_slug
+from automation.product_assets import bare_products, select_photos, image_key
 from automation.product_layout import reel_frame, linkedin_frame
 from automation.product_caption import product_caption
 from automation.social_reel import render_reel, DURATION
@@ -14,7 +14,7 @@ DAY="2026-12-25"
 SLUG=TRACK_PLAN[DAY][0]
 SLOT=DAY+"-am"
 
-def fixture_photos(slug,platform,slot):
+def fixture_photos(slug,platform,slot,*,reel_histories=None):
     items=bare_products(slug)
     approvals={a:{"source":u,"channels":[platform],"permission":"TEST ONLY"} for a,n,u,t in items}
     positions={u:i for i,(a,n,u,t) in enumerate(items)}
@@ -23,7 +23,7 @@ def fixture_photos(slug,platform,slot):
         image=Image.new("RGB",(420,640),("white","#E2DBFD","#DBF0E2","#F5E0D8","#D4E8FA","#F9D9E5")[i%6])
         draw=ImageDraw.Draw(image); draw.rectangle((40+i*8,80,350,550),outline="black",width=6); draw.text((60,130),"TEST IMAGE "+str(i),fill="black")
         return image
-    return select_photos(slug,platform,slot,count=3,loader=loader,approvals=approvals,history={})
+    return select_photos(slug,platform,slot,count=3,loader=loader,approvals=approvals,history={},reel_histories=reel_histories)
 
 class QualityTests(unittest.TestCase):
     def test_dated_tracks_and_product_coverage(self):
@@ -34,10 +34,11 @@ class QualityTests(unittest.TestCase):
                 self.assertEqual(planned_slug(day,day+"-pm",platform),season)
                 self.assertEqual(planned_track(day,day+"-am",platform),"occasion")
                 self.assertEqual(planned_track(day,day+"-pm",platform),"season")
-            self.assertIn(planned_slug(day,day+"-pm","facebook"),(occasion,season))
+            fb=planned_slug(day,day+"-pm","facebook")
+            self.assertEqual(fb, FACEBOOK_GUIDE_OVERRIDES[day][0] if day in FACEBOOK_GUIDE_OVERRIDES else (occasion if planned_track(day,day+"-pm","facebook")=="occasion" else season))
             self.assertGreaterEqual(len(bare_products(occasion)),3)
             self.assertGreaterEqual(len(bare_products(season)),3)
-            for slug in (occasion,season):
+            for slug in (occasion,season,fb):
                 for asin,*_ in bare_products(slug):
                     self.assertIn(asin,EDITORIAL)
                     self.assertIn(asin,VISUAL_ORDER[slug])
@@ -83,22 +84,34 @@ class QualityTests(unittest.TestCase):
         self.assertNotEqual(reel_frame("occasion","instagram","Find your favourite","LINK IN BIO",3,cta_lines=("Compare fit.","Choose for plans.","Check delivery."))[0].tobytes(),reel_frame("occasion","facebook","Find your favourite","EXPLORE THE GUIDE",3,cta_lines=("Compare fit.","Choose for plans.","Check delivery."))[0].tobytes())
         self.assertIn("utm_campaign=occasion",caption)
         self.assertNotIn("Editorial inspiration",caption)
-    def test_recent_hero_and_set_not_repeated(self):
+    def test_recent_products_ring_fenced_even_when_hero_changes(self):
         photos=fixture_photos(SLUG,"instagram",SLOT)
-        items=bare_products(SLUG)
-        approvals={a:{"source":u,"channels":["instagram"],"permission":"TEST ONLY"} for a,n,u,t in items}
-        lookup={u:i for i,(a,n,u,t) in enumerate(items)}
-        def loader(url):
-            return Image.new("RGB",(400,600),(lookup[url]*30,20,80))
-        previous={"2026-12-24-am":{"status":"published","product_asins":[p.asin for p in photos]}}
-        next_photos=select_photos(SLUG,"instagram",SLOT,loader=loader,approvals=approvals,history=previous)
-        self.assertEqual(photos[0].asin,VISUAL_ORDER[SLUG][0])
-        self.assertNotEqual(photos[0].asin,next_photos[0].asin)
-        self.assertNotEqual({p.asin for p in photos},{p.asin for p in next_photos})
-    def test_platforms_choose_distinct_photo_sets_even_without_same_day_history(self):
-        ig=fixture_photos(SLUG,"instagram",SLOT)
-        fb=fixture_photos(SLUG,"facebook",SLOT)
-        self.assertNotEqual(ig[0].asin,fb[0].asin)
-        self.assertNotEqual({p.asin for p in ig},{p.asin for p in fb})
+        prior={"2026-12-24-am":{"status":"published","product_asins":[p.asin for p in photos]}}
+        with self.assertRaisesRegex(RuntimeError,"fresh, cross-channel"):
+            fixture_photos(SLUG,"instagram",SLOT,reel_histories={"instagram":prior})
+    def test_cross_channel_same_day_disjoint_products(self):
+        slug=TRACK_PLAN["2026-12-28"][1]
+        slot="2026-12-28-pm"
+        first=fixture_photos(slug,"facebook",slot)
+        prior={slot:{"status":"published","product_asins":[p.asin for p in first],"photo_sources":[p.source for p in first]}}
+        second=fixture_photos(slug,"instagram",slot,reel_histories={"facebook":prior})
+        self.assertFalse({p.asin for p in first}&{p.asin for p in second})
+        self.assertFalse({image_key(p.source) for p in first}&{image_key(p.source) for p in second})
+    def test_attempted_and_duplicate_photo_ids_are_reserved(self):
+        photo=fixture_photos(SLUG,"instagram",SLOT)[0]
+        # Same normalized image despite resized link and a different ASIN.
+        prior={SLOT:{"status":"attempted","product_asins":["ZZZZZZZZZZ"],"photo_sources":[photo.source.split(".jpg")[0]+".jpg?different=1"]}}
+        other=fixture_photos(SLUG,"facebook",SLOT,reel_histories={"instagram":prior})
+        self.assertNotIn(photo.asin,{p.asin for p in other})
+    def test_unseen_products_win_before_visual_rank(self):
+        slug=TRACK_PLAN["2026-12-28"][1]
+        slot="2026-12-28-pm"
+        first=fixture_photos(slug,"instagram",slot)
+        prior={"2026-12-20-pm":{"status":"published","product_asins":[p.asin for p in first]}}
+        # Three more recent unrelated posts allow old picks, but unseen still win.
+        for d in ("21","22","23"):
+            prior["2026-12-"+d+"-pm"]={"status":"published","product_asins":["ZZZZZZZZZ"+d[-1]]}
+        next_photos=fixture_photos(slug,"instagram",slot,reel_histories={"instagram":prior})
+        self.assertFalse({p.asin for p in first}&{p.asin for p in next_photos})
 
 if __name__=="__main__": unittest.main()

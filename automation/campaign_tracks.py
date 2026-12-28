@@ -2,6 +2,7 @@
 from datetime import date
 
 PARTY = "christmas-new-year-party-outfits-for-women-india"
+NYE = "new-years-eve-party-outfits-women-india-2027"
 GIFTS = "affordable-beauty-gift-sets-for-women"
 WEDDING = "elegant-wedding-guest-outfits"
 
@@ -12,10 +13,10 @@ TRACK_PLAN = {
     "2026-12-26": ("new-years-eve-party-outfits-women-india-2027", "winter-travel-accessories-for-women-india"),
     "2026-12-27": (PARTY, "winter-cardigans-sweaters-for-women-india"),
     "2026-12-28": (GIFTS, "dry-lips-everyday-care"),
-    "2026-12-29": (PARTY, "best-winter-jackets-for-women-india"),
+    "2026-12-29": (NYE, "best-winter-jackets-for-women-india"),
     "2026-12-30": (PARTY, "best-face-moisturizers-for-dry-skin-winter-india"),
-    "2026-12-31": (PARTY, "fleece-lined-winter-leggings-stockings-for-women-india"),
-    "2027-01-01": (GIFTS, "best-body-lotions-for-dry-skin-in-winter-india"),
+    "2026-12-31": (GIFTS, "fleece-lined-winter-leggings-stockings-for-women-india"),
+    "2027-01-01": (GIFTS, "winter-office-outfits-for-women-india"),
     "2027-01-02": (WEDDING, "winter-office-outfits-for-women-india"),
     "2027-01-03": (GIFTS, "best-thermal-wear-for-women-india"),
     "2027-01-04": (WEDDING, "dry-lips-everyday-care"),
@@ -34,7 +35,7 @@ OCCASION_HOOKS = {
     "2026-12-28": "New Year beauty gift ideas",
     "2026-12-29": "Dinner or rooftop countdown?",
     "2026-12-30": "One statement outfit for NYE",
-    "2026-12-31": "Last-minute party styling",
+    "2026-12-31": "Last-minute New Year beauty gifts",
     "2027-01-01": "A thoughtful New Year gift",
     "2027-01-02": "Winter wedding guest looks",
     "2027-01-03": "A beauty gift for their routine",
@@ -53,7 +54,7 @@ SEASON_HOOKS = {
     "2026-12-29":"Which winter jacket fits your day?",
     "2026-12-30":"Winter skin feeling dry?",
     "2026-12-31":"Fleece tights for chilly evenings?",
-    "2027-01-01":"Winter body-care picks",
+    "2027-01-01":"Warm looks for the office",
     "2027-01-02":"Warm looks for the office",
     "2027-01-03":"A warm base under your kurta",
     "2027-01-04":"Tube or stick for dry winter lips?",
@@ -62,6 +63,18 @@ SEASON_HOOKS = {
     "2027-01-07":"Find a practical jacket for your day",
     "2027-01-08":"Pack for a chilly weekend trip",
     "2027-01-09":"Choose moisture for your skin type",
+}
+
+# Same-track separate live guides prevent two Reels exhausting a five-pick guide.
+# Only upcoming slots are changed; original dates and times remain intact.
+FACEBOOK_GUIDE_OVERRIDES = {
+    "2026-12-29": (GIFTS, "Gift a little everyday care"),
+    "2026-12-30": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
+    "2026-12-31": (NYE, "Last-minute party styling"),
+    "2027-01-01": ("dry-lips-everyday-care", "Dry lips in winter?"),
+    "2027-01-05": ("best-winter-jackets-for-women-india", "Which winter jacket fits your day?"),
+    "2027-01-07": ("winter-office-outfits-for-women-india", "Warm looks for the office"),
+    "2027-01-09": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
 }
 
 def planned_track(day, slot, platform):
@@ -79,8 +92,12 @@ def planned_slug(day, slot, platform):
     pair = TRACK_PLAN.get(day)
     if not pair:
         raise RuntimeError("No dated occasion/season plan; hold slot for research")
+    if platform=="facebook" and day in FACEBOOK_GUIDE_OVERRIDES:
+        return FACEBOOK_GUIDE_OVERRIDES[day][0]
     return pair[0 if planned_track(day, slot, platform) == "occasion" else 1]
 
 def hook_for(day, slot, platform):
+    if platform=="facebook" and str(day) in FACEBOOK_GUIDE_OVERRIDES:
+        return FACEBOOK_GUIDE_OVERRIDES[str(day)][1]
     table = OCCASION_HOOKS if planned_track(day, slot, platform) == "occasion" else SEASON_HOOKS
     return table[str(day)]

@@ -11,6 +11,136 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "new-year-party-accessories-for-women-india",
+  "title": "New Year Party Accessories for Women in India: 7 Clutches, Jewellery & Footwear Picks",
+  "excerpt": "Refresh a New Year dinner, wedding reception or festive outfit without buying a new dress. Compare seven evening bags, jewellery and embellished sandals with practical fit and capacity checks.",
+  "kind": "fashion",
+  "published": "2026-12-28",
+  "updated": "2026-12-28",
+  "readTime": "7 min read",
+  "inlineFashionPicks": true,
+  "productAsins": [],
+  "related": [
+    "womens-fashion-accessories-india-everyday-style",
+    "new-years-eve-party-outfits-women-india-2027",
+    "new-year-dinner-outfits-women-india-2027"
+  ],
+  "sources": [],
+  "fashionPicks": [
+    {
+      "name": "Lavie Star Framed Clutch",
+      "benefit": "A structured neutral evening clutch with a gold-tone frame and handle; pair with a plain dress.",
+      "check": "Compare the internal dimensions with your phone, closure and chain attachment.",
+      "bestFor": "Restaurant dinner or wedding reception",
+      "drawback": "A rigid frame limits what you can carry.",
+      "url": "https://www.amazon.in/dp/B0D92HZ16C?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61RxJVDmZTL._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "Peora Gold-Plated Choker Necklace & Earrings Set",
+      "benefit": "The coordinated gold-tone set can lift a plain saree, kurta or fusion outfit.",
+      "check": "Confirm necklace circumference, clasp and metal composition on the listing.",
+      "bestFor": "Festive ethnic looks",
+      "drawback": "A close-fitting choker may feel restrictive if the length is wrong.",
+      "url": "https://www.amazon.in/dp/B09QCZP5Q5?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71cZxcHR+mL._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "Mochi Women's Embellished Block-Heel Slip-On Sandal",
+      "benefit": "The embellished gold-tone slip-on pairs with a saree or understated dress.",
+      "check": "Check the selected size, toe-loop fit, heel height and sole grip.",
+      "bestFor": "Festive and wedding outfits",
+      "drawback": "A toe loop may rub if the fit is too narrow.",
+      "url": "https://www.amazon.in/dp/B0DNCWJ1PS?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41p+iLZX4nL._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "ADISA CL029 Gold Envelope Clutch / Sling Bag",
+      "benefit": "A gold-tone glitter envelope-style clutch with a chain gives a simple party outfit a focal point.",
+      "check": "Check opening width, magnetic fastening and where the chain sits.",
+      "bestFor": "Hands-free party or wedding styling",
+      "drawback": "The slim envelope design limits storage.",
+      "url": "https://www.amazon.in/dp/B079KH4GDG?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/B1azbTVv+rL._SL1500_.jpg"
+    },
+    {
+      "name": "Chuppinz Pink Flower Drop Earrings",
+      "benefit": "Pink flower drop earrings with leaf and bead details bring colour to a plain outfit.",
+      "check": "Check drop length, hook style, weight and metal composition.",
+      "bestFor": "Soft-colour party or brunch outfits",
+      "drawback": "Dangling details may catch on a scarf or loose hair.",
+      "url": "https://www.amazon.in/dp/B0F99KR75F?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ZkP8qey-L._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "Lavie Criss Frame Clutch – Pink",
+      "benefit": "A structured blush-pink clutch with criss-cross panels and gold-tone chain, suited to a neutral dinner outfit.",
+      "check": "Check the interior space, chain attachment and clasp.",
+      "bestFor": "Soft-colour dinner and reception outfits",
+      "drawback": "A rigid shape may not fit a larger phone.",
+      "url": "https://www.amazon.in/dp/B09F9BMG2B?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/A1G8qdMCrWL._AC_AIweblab1392912,T4_FMavif_SF1042.5,868.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "BLUE BEADS Gold Rhinestone Crystal Evening Bag",
+      "benefit": "A gold-tone rhinestone bag with a knotted handle adds sparkle to a plain evening outfit.",
+      "check": "Check the fastening, lining and capacity on the exact listing.",
+      "bestFor": "A statement evening accessory",
+      "drawback": "Rhinestone textures may snag delicate fabric.",
+      "url": "https://www.amazon.in/dp/B0C85MPRNZ?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61xsTPIXm5L._AC_UL900_SY900_QL70_.jpg"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "A simple outfit can look ready for the countdown with one thoughtful accessory. Choose by what you already own, your venue and how much you need to carry. A structured frame, a slim envelope and a soft rhinestone bag serve different needs; there is no need to buy all three."
+    },
+    {
+      "heading": "Quick choice: what to add to the outfit you already own",
+      "body": "For a plain black dress, try a gold or pink bag or one statement jewellery piece. For a heavily embroidered kurta, choose understated footwear and a small clutch. For dancing or moving around a venue, check how securely the bag closes and whether you can walk comfortably."
+    },
+    {
+      "heading": "1. Lavie Star Framed Clutch",
+      "body": "A structured neutral evening clutch with a gold-tone frame and handle; pair with a plain dress. Compare the internal dimensions with your phone, closure and chain attachment. A rigid frame limits what you can carry.",
+      "fashionPickAsin": "B0D92HZ16C"
+    },
+    {
+      "heading": "2. Peora Gold-Plated Choker Necklace & Earrings Set",
+      "body": "The coordinated gold-tone set can lift a plain saree, kurta or fusion outfit. Confirm necklace circumference, clasp and metal composition on the listing. A close-fitting choker may feel restrictive if the length is wrong.",
+      "fashionPickAsin": "B09QCZP5Q5"
+    },
+    {
+      "heading": "3. Mochi Women's Embellished Block-Heel Slip-On Sandal",
+      "body": "The embellished gold-tone slip-on pairs with a saree or understated dress. Check the selected size, toe-loop fit, heel height and sole grip. A toe loop may rub if the fit is too narrow.",
+      "fashionPickAsin": "B0DNCWJ1PS"
+    },
+    {
+      "heading": "4. ADISA CL029 Gold Envelope Clutch / Sling Bag",
+      "body": "A gold-tone glitter envelope-style clutch with a chain gives a simple party outfit a focal point. Check opening width, magnetic fastening and where the chain sits. The slim envelope design limits storage.",
+      "fashionPickAsin": "B079KH4GDG"
+    },
+    {
+      "heading": "5. Chuppinz Pink Flower Drop Earrings",
+      "body": "Pink flower drop earrings with leaf and bead details bring colour to a plain outfit. Check drop length, hook style, weight and metal composition. Dangling details may catch on a scarf or loose hair.",
+      "fashionPickAsin": "B0F99KR75F"
+    },
+    {
+      "heading": "6. Lavie Criss Frame Clutch – Pink",
+      "body": "A structured blush-pink clutch with criss-cross panels and gold-tone chain, suited to a neutral dinner outfit. Check the interior space, chain attachment and clasp. A rigid shape may not fit a larger phone.",
+      "fashionPickAsin": "B09F9BMG2B"
+    },
+    {
+      "heading": "7. BLUE BEADS Gold Rhinestone Crystal Evening Bag",
+      "body": "A gold-tone rhinestone bag with a knotted handle adds sparkle to a plain evening outfit. Check the fastening, lining and capacity on the exact listing. Rhinestone textures may snag delicate fabric.",
+      "fashionPickAsin": "B0C85MPRNZ"
+    },
+    {
+      "heading": "Make a last-minute purchase wisely",
+      "body": "Measure your phone and planned essentials before choosing a compact bag. Check jewellery weight and fastening, and try the planned shoes at home. Verify the selected variant and delivery PIN code on Amazon before ordering. If delivery would miss your event, use accessories you already own."
+    }
+  ]
+},
+{
   "slug": "womens-fashion-accessories-india-everyday-style",
   "title": "Women's Fashion Accessories in India: 5 Picks to Style Everyday Outfits",
   "excerpt": "Refresh your wardrobe with women's fashion accessories for office, casual and festive outfits. Compare belts, hair accessories and jewellery with real product photos and practical fit checks.",
@@ -21,6 +151,7 @@ export const guides: Guide[] = [
   "inlineFashionPicks": true,
   "productAsins": [],
   "related": [
+    "new-year-party-accessories-for-women-india",
     "winter-travel-accessories-for-women-india",
     "building-a-versatile-everyday-wardrobe",
     "what-to-wear-to-an-indian-wedding"
@@ -132,6 +263,7 @@ export const guides: Guide[] = [
   "inlineFashionPicks": true,
   "productAsins": [],
   "related": [
+    "new-year-party-accessories-for-women-india",
     "new-years-eve-party-outfits-women-india-2027",
     "christmas-new-year-party-outfits-for-women-india",
     "winter-cardigans-sweaters-for-women-india"
@@ -197,6 +329,11 @@ export const guides: Guide[] = [
       "fashionPickAsin": "B0BR585QS2"
     },
     {
+      "heading": "Optional finishing touch: makeup setting mist",
+      "body": "An aerosol finishing mist labelled Infallible 3-Second Setting Mist; compare it as a finishing step for occasion makeup. Follow the current pack directions; avoid spraying near eyes, flames or inhaling the mist. Check ingredients and aerosol precautions, especially if you are sensitive to sprays.",
+      "fashionPickAsin": "B0CNQ4DJRV"
+    },
+    {
       "heading": "How to choose when the party is only a few days away",
       "body": "Check the estimated delivery for your PIN code and the seller’s return policy before ordering. Compare actual garment measurements with an outfit that already fits, not just the letter on the size label. For North Indian outdoor travel, plan a removable coat or shawl and warm closed shoes. For a heated venue, take a layer that can be stored easily. If the delivery estimate misses your celebration, restyle an outfit you own instead."
     },
@@ -257,6 +394,15 @@ export const guides: Guide[] = [
       "image": "https://m.media-amazon.com/images/I/515W5cQZxDL._AC_UL640_.jpg",
       "bestFor": "A subtle evening makeup accent",
       "drawback": "A luminous finish may be too reflective if you prefer a matte base."
+    },
+    {
+      "name": "L’Oréal Paris Infallible 3-Second Setting Mist, 75ml",
+      "benefit": "A finishing spray option rather than another skincare serum or moisturizer.",
+      "check": "Follow the current pack directions; avoid spraying near eyes, flames or inhaling the mist.",
+      "bestFor": "Occasion makeup finishing",
+      "drawback": "Check ingredients and aerosol precautions, especially if you are sensitive to sprays.",
+      "url": "https://www.amazon.in/dp/B0CNQ4DJRV?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51LbyAwKDNL._AC_UL900_SY900_QL70_.jpg"
     }
   ]
 },
@@ -271,6 +417,7 @@ export const guides: Guide[] = [
   "productAsins": [],
   "shopperPrompt": "Start with your venue and weather, then compare one outfit and the finishing pieces you actually need. Five partywear options plus five practical winter, accessory and beauty choices.",
   "related": [
+    "new-year-party-accessories-for-women-india",
     "christmas-new-year-party-outfits-for-women-india",
     "fleece-lined-winter-leggings-stockings-for-women-india",
     "winter-cardigans-sweaters-for-women-india",
@@ -456,10 +603,10 @@ export const guides: Guide[] = [
 },
 {
   "slug": "winter-cardigans-sweaters-for-women-india",
-  "title": "Winter Cardigans & Sweaters for Women in India: 4 Practical Picks (2026)",
-  "excerpt": "Compare four women's winter knitwear picks for chilly offices, kurtas, weekends and travel. Learn how to choose a cardigan or pullover by fabric, fit, warmth and layering.",
+  "title": "Winter Cardigans & Sweaters for Women in India: 5 Practical Picks (2026)",
+  "excerpt": "Compare five women's winter knitwear picks for chilly offices, kurtas, weekends and travel. Learn how to choose a cardigan or pullover by fabric, fit, warmth and layering.",
   "kind": "fashion",
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "readTime": "6 min read",
   "productAsins": [],
   "shopperPrompt": "Already have a winter jacket? Start with one versatile knit that works with clothes you own. Our top office pick is the Pivl button-front cardigan; compare the other three options for your wardrobe and weather before ordering.",
@@ -485,7 +632,7 @@ export const guides: Guide[] = [
   ],
   "blocks": [
     {
-      "body": "Cold morning commutes and warmer indoor spaces make removable layers especially practical in Indian winters. Recent December fashion coverage from The New Indian Express highlights heritage knits and textured jumpers, while Apparel Resources discusses the return of cable knits. Blue Cheese's analysis of Amazon India searches placed women's sweaters and pullovers at 88th for the week ending 12 December, up from 896th the previous week. That is a category-level signal, not a bestseller ranking for these four products. The picks below come from our existing shopping catalogue."
+      "body": "Cold morning commutes and warmer indoor spaces make removable layers especially practical in Indian winters. Recent December fashion coverage from The New Indian Express highlights heritage knits and textured jumpers, while Apparel Resources discusses the return of cable knits. Blue Cheese's analysis of Amazon India searches placed women's sweaters and pullovers at 88th for the week ending 12 December, up from 896th the previous week. That is a category-level signal, not a bestseller ranking for these five products. The picks below include a long open-front cardigan for removable layering."
     },
     {
       "heading": "Cardigan or pullover: which should you choose?",
@@ -493,19 +640,28 @@ export const guides: Guide[] = [
     },
     {
       "heading": "1. Pivl button-front cardigan for the office",
-      "body": "Pair it with a plain collared shirt, straight trousers and closed shoes. If you wear kurtas to work, try a cardigan with enough room through the shoulder and arm to avoid bunching. It is our first option to compare for everyday layering because it has a removable button-front design. The exact neckline and fabric should be checked on the listing. A fitted button front may pull if you wear a thick layer underneath."
+      "body": "Pair it with a plain collared shirt, straight trousers and closed shoes. If you wear kurtas to work, try a cardigan with enough room through the shoulder and arm to avoid bunching. It is our first option to compare for everyday layering because it has a removable button-front design. The exact neckline and fabric should be checked on the listing. A fitted button front may pull if you wear a thick layer underneath.",
+      "fashionPickAsin": "B0HCYWZX7H"
     },
     {
       "heading": "2. Ladywillington rainbow cardigan for smart-casual outfits",
-      "body": "A multicolour cardigan can make plain black trousers, a cream kurta or dark denim feel less repetitive. Keep the accessories simple and pick a colour from the knit for your inner layer. Check pocket dimensions and knit thickness. If your workplace has a conservative dress code, a neutral single-colour cardigan may be a more versatile choice."
+      "body": "A multicolour cardigan can make plain black trousers, a cream kurta or dark denim feel less repetitive. Keep the accessories simple and pick a colour from the knit for your inner layer. Check pocket dimensions and knit thickness. If your workplace has a conservative dress code, a neutral single-colour cardigan may be a more versatile choice.",
+      "fashionPickAsin": "B0HJJTZWDN"
     },
     {
       "heading": "3. Acrylic cardigan for mild winter and budget-conscious layering",
-      "body": "A versatile cardigan can work across more outfits than several trend-led pieces. Acrylic knitwear varies in feel and warmth, so check yarn composition, knit density and washing instructions; don't assume the fibre label alone guarantees insulation. Wear it over a long-sleeve tee or shirt on mild days and add a coat outdoors when the weather calls for one. Friction from bags can contribute to pilling."
+      "body": "A versatile cardigan can work across more outfits than several trend-led pieces. Acrylic knitwear varies in feel and warmth, so check yarn composition, knit density and washing instructions; don't assume the fibre label alone guarantees insulation. Wear it over a long-sleeve tee or shirt on mild days and add a coat outdoors when the weather calls for one. Friction from bags can contribute to pilling.",
+      "fashionPickAsin": "B0H6BX87C9"
     },
     {
       "heading": "4. Pullover sweater for everyday wear and travel",
-      "body": "Combine a pullover knit with straight jeans and closed shoes or with trousers for a casual office. Leave room for a thin inner layer on colder days. Check the exact shape, fibre and size before choosing: oversized styling may suit relaxed outfits, but a bulky knit can be difficult to fit under a coat. A pullover also takes more effort to remove indoors."
+      "body": "Combine a pullover knit with straight jeans and closed shoes or with trousers for a casual office. Leave room for a thin inner layer on colder days. Check the exact shape, fibre and size before choosing: oversized styling may suit relaxed outfits, but a bulky knit can be difficult to fit under a coat. A pullover also takes more effort to remove indoors.",
+      "fashionPickAsin": "B0HDDC3DCM"
+    },
+    {
+      "heading": "5. Wear Lusso long cream cardigan",
+      "body": "A long cream knit with an open front and textured panels; layer over a fitted top or dress. Check fibre composition, arm room, length and the fastening shown on the listing. An open-front knit may need a heavier outer layer in colder weather.",
+      "fashionPickAsin": "B0CKNCTSG2"
     },
     {
       "heading": "How to style winter cardigans with kurtis",
@@ -520,7 +676,7 @@ export const guides: Guide[] = [
       "body": "Measure your bust, shoulders, sleeve and preferred length over your intended inner layer. Compare the garment size chart rather than relying only on S, M or L. Read current customer feedback for fit, itchiness, pilling and stitching, and check the selected variant, availability, delivery and return conditions. The drawbacks above are practical considerations, not verified review quotations. If you already own a similar knit, choose only the item that fills a genuine wardrobe gap."
     },
     {
-      "heading": "Which of the four picks should you compare first?",
+      "heading": "Which of the five picks should you compare first?",
       "body": "For a removable office layer, start with the Pivl button-front cardigan. For a colourful weekend look, compare Ladywillington. If you want simple everyday layering, compare the acrylic cardigan or pullover according to how often you need to remove a layer. Use the product cards to check the current listing; stock and delivery have not been independently confirmed today. As an Amazon Associate, SkinAndShade earns from qualifying purchases."
     }
   ],
@@ -569,18 +725,28 @@ export const guides: Guide[] = [
       "drawback": "A pullover is less convenient to remove indoors than a button-front cardigan.",
       "url": "https://www.amazon.in/dp/B0HDDC3DCM?tag=skinandshadeweb-21",
       "image": "https://m.media-amazon.com/images/I/81qRChMJdML._SX679_.jpg"
+    },
+    {
+      "name": "Wear Lusso Cream Open-Front Long Cardigan",
+      "benefit": "A long cream knit with an open front and textured panels; layer over a fitted top or dress.",
+      "check": "Check fibre composition, arm room, length and the fastening shown on the listing.",
+      "bestFor": "Removable layer over jeans or dresses",
+      "drawback": "An open-front knit may need a heavier outer layer in colder weather.",
+      "url": "https://www.amazon.in/dp/B0CKNCTSG2?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61+Zer9WbIL._AC_UL900_SY900_QL70_.jpg"
     }
-  ]
+  ],
+  "inlineFashionPicks": true
 },
 {
   "slug": "winter-travel-accessories-for-women-india",
-  "title": "Winter Travel Accessories for Women in India: 5 Practical Picks for Manali, Shimla & City Trips",
+  "title": "Winter Travel Accessories for Women in India: 6 Practical Picks for Manali, Shimla & City Trips",
   "excerpt": "Packing for a December or January trip? Compare a winter hat and gloves set, knitted muffler, cushioned socks, earmuffs and a versatile shawl. Choose accessories for your destination, not just the photos.",
   "kind": "fashion",
-  "updated": "2026-12-22",
+  "updated": "2026-12-28",
   "readTime": "6 min read",
   "productAsins": [],
-  "shopperPrompt": "Start with what your winter wardrobe is missing: ear and neck coverage for cold winds, socks that fit your shoes, or a compact layer for dinner. Compare the five options before buying a whole new travel wardrobe.",
+  "shopperPrompt": "Start with what your winter wardrobe is missing: ear and neck coverage for cold winds, socks that fit your shoes, or a compact layer for dinner. Compare the six options before buying a whole new travel wardrobe.",
   "related": [
     "best-thermal-wear-for-women-india",
     "fleece-lined-winter-leggings-stockings-for-women-india",
@@ -611,23 +777,33 @@ export const guides: Guide[] = [
     },
     {
       "heading": "1. Evolon Deals hat, neck warmer and touchscreen gloves set",
-      "body": "A coordinated three-piece winter accessory set is a useful starting point if you own a jacket but lack head, hand and neck coverage. Wear the neck warmer tucked inside your coat collar; keep the hat and gloves within easy reach on the journey. Compare glove measurements, cuff length and the exact three pieces included. Touchscreen performance can vary, and the set should not be assumed waterproof or suitable for prolonged freezing conditions."
+      "body": "A coordinated three-piece winter accessory set is a useful starting point if you own a jacket but lack head, hand and neck coverage. Wear the neck warmer tucked inside your coat collar; keep the hat and gloves within easy reach on the journey. Compare glove measurements, cuff length and the exact three pieces included. Touchscreen performance can vary, and the set should not be assumed waterproof or suitable for prolonged freezing conditions.",
+      "fashionPickAsin": "B0HM43JG5P"
     },
     {
       "heading": "2. Dhiranjan multicolour knitted winter muffler",
-      "body": "A knitted muffler offers adjustable styling and can break up an all-neutral winter outfit. Try looping it over your coat, or tuck both ends into the front of a jacket to keep them out of the way. Check the fibre content, length, width and feel against sensitive skin. An open knit can let wind through; look for a denser weave if your main concern is exposed sightseeing."
+      "body": "A knitted muffler offers adjustable styling and can break up an all-neutral winter outfit. Try looping it over your coat, or tuck both ends into the front of a jacket to keep them out of the way. Check the fibre content, length, width and feel against sensitive skin. An open knit can let wind through; look for a denser weave if your main concern is exposed sightseeing.",
+      "fashionPickAsin": "B0HMLKH621"
     },
     {
       "heading": "3. Supersox thermal-control cushioned socks",
-      "body": "Socks are an easy detail to forget when planning outfits. A cushioned sock can make closed footwear feel more comfortable, provided the shoe still has enough room. Check the specific fabric composition, pack count, sizing and length rather than assuming these are wool or snow-rated. Take a dry spare in your day bag, especially if the trip includes wet streets or long walks."
+      "body": "Socks are an easy detail to forget when planning outfits. A cushioned sock can make closed footwear feel more comfortable, provided the shoe still has enough room. Check the specific fabric composition, pack count, sizing and length rather than assuming these are wool or snow-rated. Take a dry spare in your day bag, especially if the trip includes wet streets or long walks.",
+      "fashionPickAsin": "B0CR9XFHZ4"
     },
     {
       "heading": "4. RR DESIGN women's plush ear muffs",
-      "body": "If a knit hat feels uncomfortable or flattens your hairstyle, plush earmuffs are an alternative for ear coverage on mild-to-cool walks. Compare the band fit and coverage around both ears. They leave the top of your head exposed, so choose a full hat and suitable layers when the forecast calls for more coverage."
+      "body": "If a knit hat feels uncomfortable or flattens your hairstyle, plush earmuffs are an alternative for ear coverage on mild-to-cool walks. Compare the band fit and coverage around both ears. They leave the top of your head exposed, so choose a full hat and suitable layers when the forecast calls for more coverage.",
+      "fashionPickAsin": "B0DH8K9ZM3"
     },
     {
       "heading": "5. SWI LABEL embroidered shawl",
-      "body": "An embroidered shawl can work for a café outing, festive dinner or a family event without needing another dressy coat. Pick a colour you can combine with several outfits. Check the fibre, dimensions and washing instructions; a decorative shawl may not provide the same insulation as a thick wool layer. Keep your functional outer jacket for exposed evenings."
+      "body": "An embroidered shawl can work for a café outing, festive dinner or a family event without needing another dressy coat. Pick a colour you can combine with several outfits. Check the fibre, dimensions and washing instructions; a decorative shawl may not provide the same insulation as a thick wool layer. Keep your functional outer jacket for exposed evenings.",
+      "fashionPickAsin": "B083BWSPHP"
+    },
+    {
+      "heading": "6. Boldfit Touchscreen Winter Gloves",
+      "body": "Pack a separate pair of gloves if you already own a warm hat and scarf. Check palm width, fingertip fit and touchscreen compatibility before travelling.",
+      "fashionPickAsin": "B0DN1XZV6Q"
     },
     {
       "heading": "What to pack for Manali and Shimla versus a city winter",
@@ -702,8 +878,16 @@ export const guides: Guide[] = [
       "fabric": "Embroidered shawl; do not assume wool or pashmina without checking.",
       "fit": "Compare dimensions with how you want to drape it.",
       "drawback": "A decorative shawl may not offer enough insulation outdoors."
+    },
+    {
+      "name": "Boldfit Touchscreen Winter Gloves",
+      "benefit": "Pack a separate pair of gloves if you already own a warm hat and scarf.",
+      "check": "Check palm width, fingertip fit and touchscreen compatibility before travelling.",
+      "url": "https://www.amazon.in/dp/B0DN1XZV6Q?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71dBflK1eOL._SL1500_.jpg"
     }
-  ]
+  ],
+  "inlineFashionPicks": true
 },
 {
   "slug": "best-face-moisturizers-for-dry-skin-winter-india",
@@ -829,10 +1013,10 @@ export const guides: Guide[] = [
 },
 {
   "slug": "best-thermal-wear-for-women-india",
-  "title": "6 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",
-  "excerpt": "Cold mornings and chilly commutes? Compare six women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.",
+  "title": "7 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",
+  "excerpt": "Cold mornings and chilly commutes? Compare seven women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.",
   "kind": "fashion",
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "readTime": "6 min read",
   "productAsins": [],
   "related": [
@@ -843,7 +1027,7 @@ export const guides: Guide[] = [
   "sources": [],
   "blocks": [
     {
-      "body": "Getting ready for work or college on a chilly December morning can feel like a choice between staying warm and looking neat. A thermal base layer helps you build an outfit with fewer bulky pieces. The trick is to match sleeve length, coverage and fit to your routine. These six shopping options cover different needs, from everyday tops to a complete thermal set."
+      "body": "Getting ready for work or college on a chilly December morning can feel like a choice between staying warm and looking neat. A thermal base layer helps you build an outfit with fewer bulky pieces. The trick is to match sleeve length, coverage and fit to your routine. These seven shopping options cover different needs, from everyday tops to a complete thermal set."
     },
     {
       "heading": "How to choose thermal innerwear for Indian winters",
@@ -851,27 +1035,38 @@ export const guides: Guide[] = [
     },
     {
       "heading": "1. Bodycare Insider Women's Round Neck Full Sleeve Thermal Vest",
-      "body": "Full-sleeve quilted thermal vest with a round neck; useful under sweaters and closed-neck tops. For colder commutes, wear under a knit and wind-resistant outer layer. Check the current fabric composition, neckline and measurements."
+      "body": "Full-sleeve quilted thermal vest with a round neck; useful under sweaters and closed-neck tops. For colder commutes, wear under a knit and wind-resistant outer layer. Check the current fabric composition, neckline and measurements.",
+      "fashionPickAsin": "B0CDRBJB8X"
     },
     {
       "heading": "2. Boldfit Women's Cotton-Viscose Thermal Wear",
-      "body": "Thermal innerwear for everyday winter layering; confirm exact garment type and composition on the listing. Choose a close but comfortable fit under everyday clothes. Check the selected style, fabric and coverage before ordering."
+      "body": "Thermal innerwear for everyday winter layering; confirm exact garment type and composition on the listing. Choose a close but comfortable fit under everyday clothes. Check the selected style, fabric and coverage before ordering.",
+      "fashionPickAsin": "B0DJLTRZXV"
     },
     {
       "heading": "3. Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
-      "body": "Cotton-rich, low-neck thermal top in the 2503 style; three-quarter sleeves suit layering beneath many work outfits. Pair with a kurta or office shirt when you want less visible sleeve coverage. Check your bust measurement, sleeve length and colour."
+      "body": "Cotton-rich, low-neck thermal top in the 2503 style; three-quarter sleeves suit layering beneath many work outfits. Pair with a kurta or office shirt when you want less visible sleeve coverage. Check your bust measurement, sleeve length and colour.",
+      "fashionPickAsin": "B014SQJEVC"
     },
     {
       "heading": "4. Lux Cottswool Women's Full Sleeve V-Neck Thermal Top",
-      "body": "Full-sleeve V-neck thermal upper, listed as a single top in a cotton-polyester blend. Layer under a sweater or V-neck knit; add separate bottoms if needed. This is a top, not a two-piece set; confirm size and material."
+      "body": "Full-sleeve V-neck thermal upper, listed as a single top in a cotton-polyester blend. Layer under a sweater or V-neck knit; add separate bottoms if needed. This is a top, not a two-piece set; confirm size and material.",
+      "fashionPickAsin": "B08M3KRYF9"
     },
     {
       "heading": "5. Amazon Brand – Symbol Women's Slim Fit Three-Quarter Sleeve Thermal Top",
-      "body": "Snug-fit thermal top with three-quarter sleeves and side vents for layering. Consider for milder winter days beneath a shirt or light cardigan. Check size availability, neckline and room for movement."
+      "body": "Snug-fit thermal top with three-quarter sleeves and side vents for layering. Consider for milder winter days beneath a shirt or light cardigan. Check size availability, neckline and room for movement.",
+      "fashionPickAsin": "B098Q7NC2X"
     },
     {
       "heading": "6. Celary Women's Full Sleeve Thermal Innerwear Set",
-      "body": "Cotton-blend base-layer set with full-sleeve top and bottoms. Use both pieces under trousers and a sweater for cold mornings. Confirm both pieces are included and compare waist and bust sizes."
+      "body": "Cotton-blend base-layer set with full-sleeve top and bottoms. Use both pieces under trousers and a sweater for cold mornings. Confirm both pieces are included and compare waist and bust sizes.",
+      "fashionPickAsin": "B0FSDY199X"
+    },
+    {
+      "heading": "7. Jockey 2500 Black Thermal Tank Top, L",
+      "body": "A sleeveless base layer leaves room under fitted sleeves. Compare neckline depth and the selected size with a favourite top.",
+      "fashionPickAsin": "B08JQHYQ5J"
     },
     {
       "heading": "Thermal top or full thermal set: which should you buy?",
@@ -896,18 +1091,6 @@ export const guides: Guide[] = [
   ],
   "fashionPicks": [
     {
-      "name": "Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
-      "benefit": "The low neckline and shorter sleeves are easier to hide under a work shirt or kurta.",
-      "check": "Confirm the selected colour, size, price and return terms.",
-      "url": "https://www.amazon.in/dp/B014SQJEVC?tag=skinandshadeweb-21",
-      "image": "https://m.media-amazon.com/images/I/A1GgmyiNTXL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
-      "bestFor": "Office shirts and three-quarter sleeves",
-      "fabric": "Jockey lists a cotton-rich blend of cotton, viscose and polyester for style 2503.",
-      "fit": "It is designed to fit close. Compare your bust measurement with the chart and check the sleeve against your blouse.",
-      "drawback": "The three-quarter sleeve leaves your forearms exposed if you wear it under a loose coat with short sleeves.",
-      "topPick": true
-    },
-    {
       "name": "Bodycare Insider Women's Round Neck Full Sleeve Thermal Vest",
       "benefit": "Already own warm trousers? Start with this full-sleeve vest rather than paying for a set you won’t use.",
       "check": "Confirm the selected colour, size, price and return terms.",
@@ -928,6 +1111,18 @@ export const guides: Guide[] = [
       "fabric": "The supplied cotton–viscose variant is listed as a thermal set; check the selected pack.",
       "fit": "Measure bust, waist and hips. If the two measurements fall into different sizes, compare separates.",
       "drawback": "One set size can be a compromise if you need different top and bottom sizes."
+    },
+    {
+      "name": "Jockey 2503 Women's Three-Quarter Sleeve Thermal Top",
+      "benefit": "The low neckline and shorter sleeves are easier to hide under a work shirt or kurta.",
+      "check": "Confirm the selected colour, size, price and return terms.",
+      "url": "https://www.amazon.in/dp/B014SQJEVC?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/A1GgmyiNTXL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "bestFor": "Office shirts and three-quarter sleeves",
+      "fabric": "Jockey lists a cotton-rich blend of cotton, viscose and polyester for style 2503.",
+      "fit": "It is designed to fit close. Compare your bust measurement with the chart and check the sleeve against your blouse.",
+      "drawback": "The three-quarter sleeve leaves your forearms exposed if you wear it under a loose coat with short sleeves.",
+      "topPick": true
     },
     {
       "name": "Lux Cottswool Women's Full Sleeve V-Neck Thermal Top",
@@ -961,9 +1156,17 @@ export const guides: Guide[] = [
       "fabric": "Full-sleeve top and bottoms are listed together; confirm the fabric blend on the exact pack.",
       "fit": "Check hip and waist as well as bust before committing to the set size.",
       "drawback": "A full set is harder to take off selectively when you go from outdoors to a heated room."
+    },
+    {
+      "name": "Jockey 2500 Black Thermal Tank Top, L",
+      "benefit": "A sleeveless base layer leaves room under fitted sleeves.",
+      "check": "Compare neckline depth and the selected size with a favourite top.",
+      "url": "https://www.amazon.in/dp/B08JQHYQ5J?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61wVP4jcQQL._AC_UL900_SY900_QL70_.jpg"
     }
   ],
-  "shopperPrompt": "Cold on the commute but warm at your desk? Decide which layer can stay hidden under work clothes, when a full set makes sense, and when a single top is enough."
+  "shopperPrompt": "Cold on the commute but warm at your desk? Decide which layer can stay hidden under work clothes, when a full set makes sense, and when a single top is enough.",
+  "inlineFashionPicks": true
 },
 {
   "slug": "best-body-lotions-for-dry-skin-in-winter-india",
@@ -1253,11 +1456,11 @@ export const guides: Guide[] = [
 },
 {
   "slug": "best-winter-jackets-for-women-india",
-  "title": "8 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks",
-  "excerpt": "Compare eight winter wear options for women in India, from office-friendly styling to casual jackets and hoodies. Find the right fit for your weather, budget and lifestyle.",
+  "title": "9 Best Winter Jackets for Women in India (2026): Stylish & Comfortable Picks",
+  "excerpt": "Compare nine winter wear options for women in India, from office-friendly styling to casual jackets and hoodies. Find the right fit for your weather, budget and lifestyle.",
   "kind": "fashion",
-  "updated": "2026-12-06",
-  "readTime": "6 min read",
+  "updated": "2026-12-28",
+  "readTime": "8 min read",
   "productAsins": [],
   "related": [
     "winter-layering-without-bulk",
@@ -1267,7 +1470,7 @@ export const guides: Guide[] = [
   "sources": [],
   "blocks": [
     {
-      "body": "Finding the right winter jacket can be confusing. Some look stylish but may not provide enough warmth, while others feel bulky. Whether you commute to work, attend college or travel in winter, choose according to local weather and your daily routine. These eight shopping options include a sweatshirt for layering."
+      "body": "Finding the right winter jacket can be confusing. Some look stylish but may not provide enough warmth, while others feel bulky. Whether you commute to work, attend college or travel in winter, choose according to local weather and your daily routine. These nine shopping options include a sweatshirt for layering."
     },
     {
       "heading": "How to choose a winter jacket",
@@ -1275,7 +1478,52 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Quick comparison by everyday need",
-      "body": "For smart outfits, compare Qube BE89402BT; for daily styling, the navy Qube and Symbol options; for sporty outfits, Boldfit; for lightweight layering, Alan Jones; for casual fashion, Campus Sutra; for layered outfits, Qube BE5906AZ; and for indoor comfort, the Alan Jones hoodie. These are styling suggestions, not verified warmth ratings."
+      "body": "For smart outfits, compare Qube BE89402BT; for daily styling, the navy Qube and Symbol options; for sporty outfits, Boldfit; for lightweight layering, Alan Jones; for casual fashion, Campus Sutra; for layered outfits, Qube BE5906AZ; and for indoor comfort, the Alan Jones hoodie. These are styling suggestions, not verified warmth ratings. For adjustable layering, compare the burgundy Symbol puffer; verify the included sleeve configuration."
+    },
+    {
+      "heading": "Qube by Fort Collins Women's Jacket (BE89402BT)",
+      "body": "Elegant winter styling. Pair with formal trousers, ankle boots or jeans. Check lining, fabric and size for your local weather.",
+      "fashionPickAsin": "B0FPBN6YP2"
+    },
+    {
+      "heading": "Qube by Fort Collins Women's Navy Jacket",
+      "body": "Everyday winter fashion. Navy pairs easily with neutral trousers and denim. Check thickness and available sizes.",
+      "fashionPickAsin": "B07SLX89R2"
+    },
+    {
+      "heading": "Boldfit Women's Winter Jacket",
+      "body": "Sporty casual outfits. Pair with joggers or jeans for commuting and casual outings. Confirm insulation and weather resistance before outdoor use.",
+      "fashionPickAsin": "B0DK3KK7J9"
+    },
+    {
+      "heading": "Alan Jones Clothing Women's Lightweight Jacket",
+      "body": "Lightweight layering. Consider for mild winter days or layering under an outer coat. Confirm fleece material, care instructions and wind protection.",
+      "fashionPickAsin": "B0FLWH83PX"
+    },
+    {
+      "heading": "Amazon Brand Symbol Women's Jacket",
+      "body": "Everyday winter wear. A neutral jacket can complement casual commuting outfits. Confirm quilted construction, insulation and care instructions.",
+      "fashionPickAsin": "B08CNR87BZ"
+    },
+    {
+      "heading": "Campus Sutra Women's Jacket",
+      "body": "Casual fashion. Style with high-waisted jeans, sneakers and a winter top. Check material, lining and fit.",
+      "fashionPickAsin": "B0BB7RTTSW"
+    },
+    {
+      "heading": "Qube by Fort Collins Women's Jacket (BE5906AZ)",
+      "body": "Layered winter outfits. Pair with a knitted sweater, jeans and winter boots. Confirm length, insulation and size.",
+      "fashionPickAsin": "B0FKHL27DG"
+    },
+    {
+      "heading": "Alan Jones Clothing Women's Zipper Hooded Sweatshirt",
+      "body": "Casual layering. A sweatshirt can work indoors or underneath a heavier jacket. Not a heavy insulated jacket; check fabric and fit.",
+      "fashionPickAsin": "B07V3VT1BG"
+    },
+    {
+      "heading": "Amazon Brand – Symbol Burgundy Quilted Puffer Jacket",
+      "body": "A quilted zip-front puffer in burgundy, shown styled as a sleeveless vest. Confirm that sleeves are included and detachable for the exact variant; check lining and room for a sweater. Sleeveless styling alone may not be warm enough on very cold outdoor days.",
+      "fashionPickAsin": "B0C6XQBZP1"
     },
     {
       "heading": "Which jacket is best for Delhi winters?",
@@ -1354,15 +1602,80 @@ export const guides: Guide[] = [
       "check": "Not a heavy insulated jacket; check fabric and fit.",
       "url": "https://www.amazon.in/dp/B07V3VT1BG?tag=skinandshadeweb-21",
       "image": "https://m.media-amazon.com/images/I/915+lyTqU0L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Amazon Brand – Symbol Burgundy Quilted Puffer Jacket",
+      "benefit": "A quilted zip-front puffer in burgundy, shown styled as a sleeveless vest.",
+      "check": "Confirm that sleeves are included and detachable for the exact variant; check lining and room for a sweater.",
+      "bestFor": "Adjustable winter layering",
+      "drawback": "Sleeveless styling alone may not be warm enough on very cold outdoor days.",
+      "url": "https://www.amazon.in/dp/B0C6XQBZP1?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81fYUGhoJ+L._AC_UL900_SY900_QL70_.jpg"
     }
-  ]
+  ],
+  "inlineFashionPicks": true
 },
 {"slug":"dry-skin-simple-moisturising-routine","title":"Worried About Dry Skin? Start With a Simple Routine","excerpt":"Skin feeling tight or rough? Learn what can make dryness worse, what to change first and which moisturisers to compare.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B08M4QF7V9","B0BDVG99J5","B0HBQJR3V2"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why skin can feel dry","body":"Dry skin may feel tight after washing, look flaky or become uncomfortable in cooler weather. Hot showers, harsh cleansers and dry air can make it worse. You do not need a shelf full of products to start caring for it."},{"heading":"Start by making washing gentler","body":"Try shorter showers with lukewarm water. Avoid scrubbing and choose a mild cleanser that does not leave your skin feeling stripped. Pat your skin dry instead of rubbing it."},{"heading":"Moisturise while skin is slightly damp","body":"A moisturiser helps reduce moisture loss. Apply after washing while your skin is still a little damp. A body lotion is useful for arms and legs; a face cream may be better suited to facial use. Check the label for where to apply it."},{"heading":"Products worth comparing","body":"Vaseline Deep Restore is a body-lotion option. Dot & Key Barrier Repair is listed for normal-to-dry facial skin. Balanced Barrier Creme is another cream to compare. Check ingredients, pack size and current seller details."},{"heading":"Keep the routine small","body":"Morning: gentle wash if needed, moisturiser and suitable sunscreen for daytime exposure. Evening: gentle cleanse and moisturise. Add new products one at a time, especially if your skin is sensitive."},{"heading":"When to get help","body":"If your skin cracks, bleeds, becomes very painful, shows signs of infection or does not improve, see a qualified clinician. Dryness can have causes that need more than a cosmetic product."},{"heading":"Common question","body":"Do I need an expensive serum for dry skin? No. A suitable moisturiser and gentle habits are a more practical starting point. Can body lotion go on the face? Only if its label and your skin tolerance make it suitable."}]},
 {"slug":"oily-skin-simple-routine","title":"Face Feels Oily by Afternoon? Keep Your Routine Simple","excerpt":"Understand why washing too often can backfire and how to compare cleanser, moisturiser and sunscreen labels.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B07XS46Q73","B096PJMGPL","B09FPS9D5T"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why the shine comes back","body":"Your skin naturally produces oil. Weather, hormones and your routine can affect how shiny it looks. A shiny forehead does not mean your face is dirty, and harsh scrubbing is not the answer."},{"heading":"Do not keep washing all day","body":"Use a gentle cleanser and avoid aggressive scrubbing. If you wash too often or use strong products together, your skin may feel irritated. A cleanser should leave you comfortable, not painfully tight."},{"heading":"Moisturiser still matters","body":"Oily skin can still need moisturising. Compare lighter textures and labels such as oil-free or noncomedogenic if those matter to you. A product name alone cannot guarantee that it will not clog pores."},{"heading":"Choose sunscreen you can use consistently","body":"Check for broad-spectrum SPF 30 or higher and follow application instructions. The Minimalist sunscreen in our catalogue is one SPF 50-labelled example, not proof of a matte finish or suitability for everyone."},{"heading":"Products worth comparing","body":"Himalaya Neem Face Wash is a basic cleanser example. Minimalist 2% Salicylic Acid Face Wash is an active cleanser, so read the label carefully and avoid treating it as the default for sensitive skin. Minimalist sunscreen is a daytime option to compare."},{"heading":"When breakouts need more than shopping advice","body":"If acne is painful, scarring or persistent, speak with a dermatologist. Cosmetics are not a substitute for individual treatment."},{"heading":"Common question","body":"Should I skip moisturiser because my skin is oily? Not automatically. Start with a suitable lightweight option and see how your skin responds."}]},
 {"slug":"frizzy-hair-after-washing","title":"Hair Gets Frizzy After Washing? Try These Small Changes","excerpt":"A simple guide to washing, conditioning and using hair serum without promising salon-smooth results.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B00JLGCPCU","B08FW1GJ4F","B0DP96P1SK"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why hair can look frizzy","body":"Humidity, friction, dryness and the way hair is handled can all affect frizz. Curly or wavy hair may also look different from straight hair. Frizz is not a sign that your hair is unhealthy."},{"heading":"Be gentle after washing","body":"Avoid rough towel rubbing. Gently squeeze out water with a soft towel or T-shirt and detangle carefully. Use the conditioner according to its label, usually focusing on the lengths rather than the scalp."},{"heading":"Try a small amount of serum","body":"A hair serum may help with the look and feel of the hair surface, but it cannot repair every cause of damage. Start with a small amount on the lengths and ends if the label recommends it. Too much can make hair feel heavy."},{"heading":"Products worth comparing","body":"Matrix Mega Smooth and L'Oréal Extraordinary Oil are two hair-serum formats in our collection. Plum Coconut Milk & Peptides Conditioner is a conditioner option. Compare ingredient lists, hair-type directions and size."},{"heading":"Reduce avoidable friction","body":"If your hair tangles, try a gentle detangling method and avoid unnecessary high heat. Choose a routine you can repeat rather than adding many styling products at once."},{"heading":"Common question","body":"Will a serum permanently remove frizz? No. It may improve manageability or appearance for some people. Results vary by hair type, humidity and product."}]},
 {"slug":"dandruff-or-dry-scalp","title":"Flakes on Your Scalp? Know What to Check Before Buying Shampoo","excerpt":"Dry scalp and dandruff are not always the same. Learn simple checks and when to seek advice.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B0F5BLYYCN","B0GYTKR8LL","B07ZWGHDJS"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why flakes can be confusing","body":"White flakes can appear for different reasons, including dryness, dandruff or irritation. A product that suits one cause may not suit another. It is worth noticing whether your scalp also feels itchy, red or sore."},{"heading":"Start with the shampoo label","body":"Look for the product's intended use, active ingredients, frequency and contact-time instructions. Do not assume a shampoo will treat a medical scalp condition just because its name says anti-dandruff."},{"heading":"Avoid mixing several strong products","body":"Trying multiple active shampoos at once can make it hard to know what irritates your scalp. Follow the label and stop if you develop a reaction. Use a gentle routine for the rest of your hair."},{"heading":"Products worth comparing","body":"Bare Anatomy Anti-Dandruff Shampoo is labelled with salicylic acid and biotin. Brillare Tea Tree Anti Dandruff Shampoo is another listed option. Dutch Iris Fenugreek & Hibiscus is a different nourishing-shampoo format; it is not presented here as a dandruff treatment."},{"heading":"When to see a professional","body":"Seek medical advice for persistent or severe flakes, marked redness, pain, oozing, patchy hair loss or symptoms that keep returning. Some scalp conditions need diagnosis and treatment."},{"heading":"Common question","body":"Is every flaky scalp just dry skin? No. Similar-looking flakes can have different causes, so avoid guessing based on a photograph."}]},
 {"slug":"simple-sunscreen-habit","title":"Keep Forgetting Sunscreen? Make It an Easy Daily Habit","excerpt":"A no-fuss guide to choosing a sunscreen and remembering to apply it correctly.","kind":"beauty","updated":"2026-11-04","readTime":"5 min read","productAsins":["B0BVWDJTHF","B09FPS9D5T"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why sunscreen gets skipped","body":"Some people dislike the feel of sunscreen, forget it during rushed mornings or are confused by SPF and PA labels. The easiest habit is one that fits into your normal routine."},{"heading":"Pick a protection label first","body":"Look for broad-spectrum SPF 30 or higher and water resistance, as recommended by the American Academy of Dermatology. Check the actual pack. A high SPF does not mean you can apply less."},{"heading":"Make it part of getting ready","body":"Keep sunscreen with your morning essentials. Apply as directed to exposed skin before going outdoors, and use shade and protective clothing too. Reapply every two hours outdoors and after swimming or sweating, following the label."},{"heading":"Products worth comparing","body":"The Derma Co Aqua Gel SPF 50 PA++++ and Minimalist SPF 50 PA++++ are two listed formats. Check current ingredients, water-resistance claims, expiry and seller. Neither is guaranteed to feel weightless or leave no white cast."},{"heading":"Do not forget other sun protection","body":"A hat, shade and covering clothing can help. Sunscreen is one part of sun protection, not permission to stay in direct sun longer."},{"heading":"Common question","body":"Can I apply sunscreen only once for the whole day? Not when you are outdoors for long periods. Follow the reapplication guidance and the product label."}]},
-{"slug":"dry-lips-everyday-care","title":"Lip Balms for Dry and Chapped Lips in India: 6 Winter Picks","excerpt":"Compare six winter lip balms by format and label, from Himalaya, NIVEA and Vaseline to SPF-labelled picks from Minimalist, Sebamed and Neutrogena.","kind":"beauty","updated":"2026-12-17","readTime":"5 min read","productAsins":["B003Q8RTAW","B007E9JC7W","B07VLKB66C","B0BJ6XPC77","B00DRE5HGS","B00433ZYH4"],"related":[],"sources":[],"blocks":[{"body":"You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."},{"heading":"Why lips can feel dry","body":"Cold air, dry weather, lip licking and irritating products may leave lips feeling rough. Licking can briefly feel soothing but often makes dryness worse after the moisture evaporates."},{"heading":"Make a simple change first","body":"Try not to lick or pick peeling skin. Use a lip balm that you tolerate and reapply as directed, especially after eating or washing your face. Stop using anything that stings or irritates your lips."},{"heading":"Remember sun exposure","body":"For time outdoors, consider a lip product labelled with SPF and follow its directions. A tinted balm is not automatically protective unless the label states an SPF."},{"heading":"Which winter lip balm format suits you?","body":"Compare Himalaya’s tube with the NIVEA Original Care stick if you want a straightforward everyday option. Consider Vaseline Original Lip Therapy if you prefer a thicker balm. For an SPF-labelled option, compare the selected Minimalist, Sebamed and Neutrogena packs. Verify the SPF rating, ingredients and pack size on the listing instead of assuming similarly named variants match."},{"heading":"Do not overbuy","body":"You may only need one balm that works for you. Expensive packaging, flavour or a long ingredient list does not guarantee a better fit."},{"heading":"When to get advice","body":"If lips remain cracked, bleed repeatedly, become swollen or develop persistent sores, ask a clinician for advice."},{"heading":"Common question","body":"Do I need a lip scrub? Not necessarily. Picking and scrubbing already-irritated lips can make discomfort worse."}]},
+{
+  "slug": "dry-lips-everyday-care",
+  "title": "Lip Balms for Dry and Chapped Lips in India: 7 Winter Picks",
+  "excerpt": "Compare seven winter lip balms by format and label, from Himalaya, NIVEA and Vaseline to SPF-labelled picks from Minimalist, Sebamed and Neutrogena, plus a Deyga beetroot balm.",
+  "kind": "beauty",
+  "updated": "2026-12-28",
+  "readTime": "5 min read",
+  "productAsins": [
+    "B003Q8RTAW",
+    "B007E9JC7W",
+    "B07VLKB66C",
+    "B0BJ6XPC77",
+    "B00DRE5HGS",
+    "B00433ZYH4",
+    "B0CPLGLGNN"
+  ],
+  "related": [],
+  "sources": [],
+  "blocks": [
+    {
+      "body": "You do not need to buy every product mentioned in this guide. Start with small changes, keep what already works for you and check the latest details on Amazon before shopping."
+    },
+    {
+      "heading": "Why lips can feel dry",
+      "body": "Cold air, dry weather, lip licking and irritating products may leave lips feeling rough. Licking can briefly feel soothing but often makes dryness worse after the moisture evaporates."
+    },
+    {
+      "heading": "Make a simple change first",
+      "body": "Try not to lick or pick peeling skin. Use a lip balm that you tolerate and reapply as directed, especially after eating or washing your face. Stop using anything that stings or irritates your lips."
+    },
+    {
+      "heading": "Remember sun exposure",
+      "body": "For time outdoors, consider a lip product labelled with SPF and follow its directions. A tinted balm is not automatically protective unless the label states an SPF."
+    },
+    {
+      "heading": "Which winter lip balm format suits you?",
+      "body": "Compare Himalaya’s tube with the NIVEA Original Care stick if you want a straightforward everyday option. Consider Vaseline Original Lip Therapy if you prefer a thicker balm. For an SPF-labelled option, compare the selected Minimalist, Sebamed and Neutrogena packs. Verify the SPF rating, ingredients and pack size on the listing instead of assuming similarly named variants match."
+    },
+    {
+      "heading": "Prefer a lip balm with colour?",
+      "body": "The pictured Beetroot Lip Balm is a stick format with a deep berry appearance. Follow pack directions; check tint, fragrance and ingredients. Stop if irritation occurs. Do not assume SPF or guaranteed hydration duration; compare the current label."
+    },
+    {
+      "heading": "Do not overbuy",
+      "body": "You may only need one balm that works for you. Expensive packaging, flavour or a long ingredient list does not guarantee a better fit."
+    },
+    {
+      "heading": "When to get advice",
+      "body": "If lips remain cracked, bleed repeatedly, become swollen or develop persistent sores, ask a clinician for advice."
+    },
+    {
+      "heading": "Common question",
+      "body": "Do I need a lip scrub? Not necessarily. Picking and scrubbing already-irritated lips can make discomfort worse."
+    }
+  ]
+},
 {"slug":"what-to-wear-to-a-job-interview","kind":"fashion","title":"What to Wear to a Job Interview","excerpt":"Simple interview outfits that help you feel prepared without buying a whole new wardrobe.","updated":"2026-11-04","readTime":"5 min read","productAsins":[],"related":[],"sources":[],"blocks":[{"body":"This guide is for anyone who wants to dress comfortably and make useful shopping decisions. You do not need to buy everything shown here. Start with what you already own."},{"heading":"First, find out what the workplace is like","body":"An interview at a corporate office may call for a collared shirt and trousers. A creative or relaxed workplace may allow simpler smart-casual clothes. When unsure, choose clean, well-fitting clothes in colours you feel comfortable wearing."},{"heading":"Make comfort part of the plan","body":"You may need to travel, wait and sit for some time. Try your outfit a day before. Sit down, walk and raise your arms to check the fit. Clothes that need constant adjusting can distract you from the conversation."},{"heading":"A simple outfit formula","body":"Try a collared top with straight trousers. If the workplace is more formal, add a blazer you already own. Keep shoes clean and choose accessories that do not get in your way. You do not need expensive brands to look prepared."},{"heading":"What to check before buying","body":"Check shoulder and waist measurements, fabric, transparency, care instructions and return terms. If you already have suitable clothes, spend nothing. Prepare your documents and route to the interview instead."},{"heading":"Quick answer","body":"Can I wear ethnic clothing? Yes, a neat kurta and trousers may work well depending on the role and workplace. Are heels necessary? No. Choose shoes you can walk in comfortably."},{"heading":"Products you can compare","body":"These examples come from our existing collection. Each Amazon link opens the retailer directly, where you can check the latest details, price and availability."}],"fashionPicks":[{"name":"Classy Fashion White Collared Formal Top","benefit":"A simple collared option to compare for interviews.","check":"Check fit, polyester fabric and sleeve details.","url":"https://www.amazon.in/dp/B0GBWJ557Z?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/91FXQLEjDZL._SX679_.jpg"},{"name":"TOOCHKI High-Waisted Straight Formal Trousers","benefit":"A straight-cut bottom that can also work for regular office days.","check":"Check waist, hip and length measurements.","url":"https://www.amazon.in/dp/B0GQSP9QQG?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/61L6W-1iZaL._SX679_.jpg"},{"name":"TOOCHKI Lightweight Longline Blazer","benefit":"An optional extra layer for more formal interviews.","check":"Confirm lining, fit and climate suitability.","url":"https://www.amazon.in/dp/B0GSQJX35M?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/81NraLgpCtL._SX679_.jpg"}]},
 {"slug":"what-to-wear-to-an-indian-wedding","kind":"fashion","title":"What to Wear to an Indian Wedding","excerpt":"Choose an outfit for the function, weather and your comfort—not just the photograph.","updated":"2026-11-04","readTime":"5 min read","productAsins":[],"related":[],"sources":[],"blocks":[{"body":"This guide is for anyone who wants to dress comfortably and make useful shopping decisions. You do not need to buy everything shown here. Start with what you already own."},{"heading":"Start with the function, not the trend","body":"A daytime ceremony, evening reception and family function can feel very different. Ask about the venue and any dress guidance. For a daytime event, consider an outfit you can move in easily; for an evening event, you might prefer a dressier style."},{"heading":"Plan for sitting, walking and eating","body":"Wedding functions can be long. Try sitting and walking in your outfit. Heavy embroidery, tight sleeves or difficult footwear may become uncomfortable. Pick something you can enjoy wearing for several hours."},{"heading":"Use accessories to change the look","body":"You do not need a new outfit for every function. A familiar kurta or saree can look different with jewellery, a dupatta or a changed hairstyle. Try your combination at home before buying anything."},{"heading":"Check fabric and weather","body":"For an outdoor summer function, compare breathable fabric descriptions and lining. For winter evenings, carry a layer that works with the outfit. Product names alone do not guarantee comfort or fabric quality."},{"heading":"Before placing an order","body":"Check measurements, colour and included pieces. Compare delivery dates with the wedding date, and leave time for alterations. Avoid relying on a product photo alone."},{"heading":"Quick answer","body":"Do I need to wear something expensive? No. Fit, comfort and following the occasion matter more. Can I repeat an outfit? Yes. Changing accessories is often enough."},{"heading":"Products you can compare","body":"These examples come from our existing collection. Each Amazon link opens the retailer directly, where you can check the latest details, price and availability."}],"fashionPicks":[{"name":"Oviya Rhodium-Plated Crystal Bracelet","benefit":"A small jewellery accent for an outfit you already own.","check":"Confirm dimensions and materials.","url":"https://www.amazon.in/dp/B078YQWP4Y?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/91TFqPEPItL._SX695_.jpg"},{"name":"Om Jewells Imitation Jewellery Accessory","benefit":"An option to compare for festive styling.","check":"Confirm exact pieces, finish and size.","url":"https://www.amazon.in/dp/B081824HH5?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/91Yl1nDShPL._SX695_.jpg"},{"name":"Elegent Rhinestone Headpiece & Headband","benefit":"A hair accessory for a more dressed-up look.","check":"Check how it attaches and whether it feels secure.","url":"https://www.amazon.in/dp/B0GY5QFS59?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/71Ka7dXLwuL._SX679_.jpg"}]},
 {"slug":"choosing-fabrics-for-indian-summers","kind":"fashion","title":"Choosing Fabrics for Indian Summers","excerpt":"Understand fabric labels so you can shop for hot days with fewer surprises.","updated":"2026-11-04","readTime":"5 min read","productAsins":[],"related":[],"sources":[],"blocks":[{"body":"This guide is for anyone who wants to dress comfortably and make useful shopping decisions. You do not need to buy everything shown here. Start with what you already own."},{"heading":"Why fabric matters","body":"In hot weather, an outfit that looks good in a picture may feel uncomfortable after a commute. Fabric, weave, thickness, lining and fit all affect how it feels. No fabric is automatically comfortable for every person."},{"heading":"Cotton: a useful starting point","body":"Cotton can be a practical everyday option, but check whether the garment is pure cotton or a blend. Thick cotton and tight fits can still feel warm. Read the care label for shrinkage and washing instructions."},{"heading":"Linen and blends","body":"Linen is another option to consider for warm weather. It may crease more easily than some fabrics. A blend can change how a garment feels, so check the exact composition instead of trusting a 'linen look' description."},{"heading":"Fit and colour matter too","body":"Loose or easy-fitting clothes can allow more movement than tight garments. Check whether the item is lined, see-through or difficult to wash. Dark colours may show sweat differently, but choose what suits your needs."},{"heading":"Shop with a short checklist","body":"Read the full fabric composition, measurements, wash instructions and customer feedback. If the listing does not tell you the fabric, ask the seller or skip it. Do not assume a garment is cotton because it looks soft in a photo."},{"heading":"Quick answer","body":"Is polyester always bad in summer? Not necessarily; weave, weight and use matter. Is a cotton label enough? No. Check blend percentages, fit and care."},{"heading":"Products you can compare","body":"These examples come from our existing collection. Each Amazon link opens the retailer directly, where you can check the latest details, price and availability."}],"fashionPicks":[{"name":"Rock Paper Scissors Stretchable Leggings","benefit":"A daily-wear option to compare for fit and layering.","check":"Check actual fabric composition, thickness and opacity.","url":"https://www.amazon.in/dp/B0BS9W3H2J?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/81GLK1cOQ3L._SX679_.jpg"},{"name":"Classy Fashion White Collared Formal Top","benefit":"An example of a polyester-labelled top to assess carefully for summer use.","check":"Check fabric, lining and whether the fit suits your commute.","url":"https://www.amazon.in/dp/B0GBWJ557Z?tag=skinandshadeweb-21","image":"https://m.media-amazon.com/images/I/91FXQLEjDZL._SX679_.jpg"}]},
@@ -1409,7 +1722,7 @@ export const guides: Guide[] = [
 {
   "slug": "budget-serums-that-actually-work",
   "title": "How to Choose the Best Face Serum for Your Skin Type in India: Reviews, Budget & Discounts",
-  "excerpt": "Choose a face serum for dry, oily, combination or sensitive skin. Compare three vitamin C and niacinamide serum options, read reviews intelligently and check live offers before buying.",
+  "excerpt": "Choose a face serum for dry, oily, combination or sensitive skin. Compare four hydrating, vitamin C and niacinamide serum options, read reviews intelligently and check live offers before buying.",
   "kind": "beauty",
   "updated": "2026-12-28",
   "readTime": "8 min read",
@@ -1417,7 +1730,8 @@ export const guides: Guide[] = [
   "productAsins": [
     "B08FTQXWC7",
     "B0DL92QM79",
-    "B0FFTCM7M6"
+    "B0FFTCM7M6",
+    "B08FB972DT"
   ],
   "related": [
     "best-face-moisturizers-for-dry-skin-winter-india",
@@ -1444,7 +1758,7 @@ export const guides: Guide[] = [
   ],
   "blocks": [
     {
-      "body": "How do you choose the best skincare serum for your skin type without wasting money on the wrong formula? Start with the concern you want to address, then shortlist ingredients, check the exact pack and read recent reviews. Our comparison includes three leave-on face serum listings; the best choice depends on your tolerance and routine, not the largest discount. The shopping links open the individual listings, where you can check current seller, availability and any offers."
+      "body": "How do you choose the best skincare serum for your skin type without wasting money on the wrong formula? Start with the concern you want to address, then shortlist ingredients, check the exact pack and read recent reviews. Our comparison includes four leave-on face serum listings; the best choice depends on your tolerance and routine, not the largest discount. The shopping links open the individual listings, where you can check current seller, availability and any offers."
     },
     {
       "heading": "Quick answer: choose by skin type, not discount",
@@ -1468,6 +1782,11 @@ export const guides: Guide[] = [
       "heading": "3. Minimalist Niacinamide 5% Face Serum, 10 ml",
       "body": "Best for: shoppers who want to compare a smaller niacinamide-labelled serum before buying a larger bottle. The supplied package names 5% niacinamide, bifida ferment, oat extract and hyaluronic acid. Compared with a 10% niacinamide multi-active formula, this is a different concentration and ingredient combination, not a guarantee of better tolerance. Check the exact 10 ml selection, current ingredients and directions. Trade-off: a small bottle may run out sooner; introduce one new product at a time and discontinue if irritation develops.",
       "productAsin": "B0FFTCM7M6"
+    },
+    {
+      "heading": "4. Minimalist Hyaluronic + PGA 2% Face Serum, 30 ml",
+      "body": "The pictured 30 ml serum is labelled Hyaluronic + PGA 2%, with aquaporin booster, copper and biosaccharide. Introduce separately from other new products, follow the label and use a moisturizer that suits you. An extra serum is optional; compare ingredients and texture and stop if irritation develops.",
+      "productAsin": "B08FB972DT"
     },
     {
       "heading": "How to find serums with the best reviews",
@@ -1551,6 +1870,11 @@ export const guides: Guide[] = [
       "fashionPickAsin": "B0CHK45R97"
     },
     {
+      "heading": "Amazon Brand – Symbol Black Fleece-Lined Thermal Leggings",
+      "body": "Black ankle-length thermal leggings are an opaque base-layer option; verify lining on the exact listing. Compare waist and inseam with the size chart, check stretch and opacity, and allow room inside boots. A thicker inner lining may feel bulky indoors.",
+      "fashionPickAsin": "B0CG8SQY91"
+    },
+    {
       "heading": "Before buying",
       "body": "For indoor days, lighter tights may be plenty. For outdoor plans, look for a lining and enough room to move under other clothes. Read the actual size chart and compare the price, shipping and return terms for your colour and size."
     }
@@ -1622,6 +1946,15 @@ export const guides: Guide[] = [
       "fabric": "The photo shows a textured knit; confirm the actual fibre and whether it has a winter lining.",
       "fit": "Measure waist, hips and inseam against the size chart; check stretch at the knee.",
       "drawback": "A pale knit can show darker underlayers or feel bulky under close-fitting trousers."
+    },
+    {
+      "name": "Amazon Brand – Symbol Black Fleece-Lined Thermal Leggings",
+      "benefit": "Black ankle-length thermal leggings are an opaque base-layer option; verify lining on the exact listing.",
+      "check": "Compare waist and inseam with the size chart, check stretch and opacity, and allow room inside boots.",
+      "bestFor": "Winter layering under dresses or long tops",
+      "drawback": "A thicker inner lining may feel bulky indoors.",
+      "url": "https://www.amazon.in/dp/B0CG8SQY91?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/61D77BlCJhL._AC_UL900_SY900_QL70_.jpg"
     }
   ],
   "shopperPrompt": "Want actual warmth, or just the look of sheer tights under a dress? We separate those jobs so you don’t pay for the wrong pair.",
@@ -1630,13 +1963,14 @@ export const guides: Guide[] = [
 {
   "slug": "christmas-new-year-party-outfits-for-women-india",
   "published": "2026-12-17",
-  "title": "Christmas and New Year Party Outfits for Women in India: 5 Ideas",
-  "excerpt": "Find last-minute Christmas party outfits and New Year’s Eve looks for women in India: five dresses and jumpsuits, styling ideas for clothes you own, winter layering and delivery checks.",
+  "title": "Christmas and New Year Party Outfits for Women in India: 9 Ideas",
+  "excerpt": "Find Christmas and New Year’s Eve outfit ideas for women in India: nine dresses, jumpsuits and separates, winter layering and delivery checks.",
   "kind": "fashion",
-  "updated": "2026-12-25",
-  "readTime": "6 min read",
+  "updated": "2026-12-28",
+  "readTime": "8 min read",
   "productAsins": [],
   "related": [
+    "new-year-party-accessories-for-women-india",
     "new-years-eve-party-outfits-women-india-2027",
     "elegant-wedding-guest-outfits",
     "affordable-winter-outfits-for-women-in-india",
@@ -1647,7 +1981,7 @@ export const guides: Guide[] = [
   "sources": [],
   "blocks": [
     {
-      "body": "Choose for the kind of party you’re actually going to. A daytime Christmas lunch, restaurant dinner and rooftop countdown all call for different levels of shine and warmth. These five picks give you options without buying a whole new outfit around one dress."
+      "body": "Choose for the kind of party you’re actually going to. A daytime Christmas lunch, restaurant dinner and rooftop countdown all call for different levels of shine and warmth. These nine picks give you options without buying a whole new outfit around one dress."
     },
     {
       "heading": "Last-minute Christmas party outfits from your own wardrobe",
@@ -1676,6 +2010,51 @@ export const guides: Guide[] = [
     {
       "heading": "Check delivery before choosing the outfit",
       "body": "Compare the estimated delivery for your PIN code and selected size, lining, fit and return terms. If the arrival date is too close to the event, rewear a dress or jumpsuit you own and change one accessory instead."
+    },
+    {
+      "heading": "Vaararo V-neck jumpsuit",
+      "body": "Start here if you’d rather wear trousers and want a look you can reuse after New Year’s Eve. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0BF5XKSXW"
+    },
+    {
+      "heading": "SERA red shimmer evening dress",
+      "body": "Let the red shimmer do the work. Pair it with shoes and a plain bag you already own. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0HHSJPR7N"
+    },
+    {
+      "heading": "Aahwan brown backless dress",
+      "body": "Choose this if you want a quieter look. Take a wrap for the trip rather than buying accessories around the dress. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0DPX3NJN8"
+    },
+    {
+      "heading": "Miss Chase sleeveless off-white dress",
+      "body": "For Christmas lunch, the off-white colour gives you a different look without buying a festive jacket or jewellery. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0D7HXF7L4"
+    },
+    {
+      "heading": "Leriya sequin bodycon dress",
+      "body": "Try this instead of the red dress if you prefer a body-skimming shape and already have a plain coat. Confirm the selected colour, size, price and return terms.",
+      "fashionPickAsin": "B0G92SFVSX"
+    },
+    {
+      "heading": "Vaararo Black Velvet Party Dress",
+      "body": "A black velvet party dress with a ruffled neckline and three-quarter sleeves; pair with closed shoes and a removable coat. Check the exact neckline, bust and hip measurements, lining and hem length when seated. Shorter hems may need tights or a warm outer layer.",
+      "fashionPickAsin": "B0FNN9X5ZQ"
+    },
+    {
+      "heading": "Trend Arrest.ed Floral One-Shoulder Cocktail Dress",
+      "body": "A floral asymmetric dress can supply the focal point of an outfit without heavy jewellery. Check bust fit, neckline, lining and compatibility with the bra you plan to wear. One-shoulder styling can limit bra and layering choices.",
+      "fashionPickAsin": "B0FP3HSCJ7"
+    },
+    {
+      "heading": "Wine Floral-Bodice Wide-Leg Jumpsuit",
+      "body": "The wine-coloured wide-leg one-piece with a contrasting floral bodice is an alternative to a dress. Check torso and inseam length, fastening, fabric and opacity before choosing. Wide legs may need hemming for your shoes.",
+      "fashionPickAsin": "B0FPQQ4H1D"
+    },
+    {
+      "heading": "Burgundy Pleated Midi Skirt",
+      "body": "A burgundy pleated skirt with a contrasting waistband works with a fine knit or simple blouse. Compare waist, length, lining and opacity in bright light. Pleats can need careful washing and drying.",
+      "fashionPickAsin": "B08W23G44F"
     },
     {
       "heading": "Frequently asked questions",
@@ -1738,9 +2117,46 @@ export const guides: Guide[] = [
       "fabric": "Sequin bodycon listing; confirm stretch and lining for your size.",
       "fit": "Take hip and waist measurements and sit down in the outfit before removing the tags.",
       "drawback": "A close fit is less forgiving for sitting or dancing if the lining has limited stretch."
+    },
+    {
+      "name": "Vaararo Black Velvet Party Dress",
+      "benefit": "A black velvet party dress with a ruffled neckline and three-quarter sleeves; pair with closed shoes and a removable coat.",
+      "check": "Check the exact neckline, bust and hip measurements, lining and hem length when seated.",
+      "bestFor": "Winter dinner or indoor party",
+      "drawback": "Shorter hems may need tights or a warm outer layer.",
+      "url": "https://www.amazon.in/dp/B0FNN9X5ZQ?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/41MsGKR0AeL._AC_UL450_SY450_QL70_.jpg"
+    },
+    {
+      "name": "Trend Arrest.ed Floral One-Shoulder Cocktail Dress",
+      "benefit": "A floral asymmetric dress can supply the focal point of an outfit without heavy jewellery.",
+      "check": "Check bust fit, neckline, lining and compatibility with the bra you plan to wear.",
+      "bestFor": "Cocktail or restaurant celebration",
+      "drawback": "One-shoulder styling can limit bra and layering choices.",
+      "url": "https://www.amazon.in/dp/B0FP3HSCJ7?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61x1ZK9TGpL._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "Wine Floral-Bodice Wide-Leg Jumpsuit",
+      "benefit": "The wine-coloured wide-leg one-piece with a contrasting floral bodice is an alternative to a dress.",
+      "check": "Check torso and inseam length, fastening, fabric and opacity before choosing.",
+      "bestFor": "Dinner or house party",
+      "drawback": "Wide legs may need hemming for your shoes.",
+      "url": "https://www.amazon.in/dp/B0FPQQ4H1D?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/915cevXoAjL._AC_AIweblab1392912,T4_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Burgundy Pleated Midi Skirt",
+      "benefit": "A burgundy pleated skirt with a contrasting waistband works with a fine knit or simple blouse.",
+      "check": "Compare waist, length, lining and opacity in bright light.",
+      "bestFor": "Mix-and-match dinner outfits",
+      "drawback": "Pleats can need careful washing and drying.",
+      "url": "https://www.amazon.in/dp/B08W23G44F?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/810EKjqDHzL._AC_AIweblab1392912,T4_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
     }
   ],
-  "shopperPrompt": "Christmas party tomorrow or New Year’s Eve next week? Start with pieces you own; choose a dress or jumpsuit by venue, fit and winter layering if you need something new."
+  "shopperPrompt": "Christmas party tomorrow or New Year’s Eve next week? Start with pieces you own; choose a dress or jumpsuit by venue, fit and winter layering if you need something new.",
+  "inlineFashionPicks": true
 },
 {
   "slug": "elegant-wedding-guest-outfits",
@@ -2028,8 +2444,8 @@ export const guides: Guide[] = [
 },
 {
   "slug": "affordable-beauty-gift-sets-for-women",
-  "title": "Affordable Beauty Gift Sets for Women in India: 7 Thoughtful Ideas",
-  "excerpt": "Compare seven thoughtful beauty gift sets for women in India, including Christmas, Secret Santa and New Year gifts: fragrance, bath and body, facial care and hair care.",
+  "title": "Affordable Beauty Gift Sets for Women in India: 8 Thoughtful Ideas",
+  "excerpt": "Compare eight thoughtful beauty gift sets for women in India, including Christmas, Secret Santa and New Year gifts: fragrance, bath and body, facial care, hair care and makeup.",
   "kind": "beauty",
   "updated": "2026-12-28",
   "readTime": "7 min read",
@@ -2040,7 +2456,8 @@ export const guides: Guide[] = [
     "B0CHW268JT",
     "B07DXVJSQ5",
     "B0FSKGNCQB",
-    "B0HFX5WZT4"
+    "B0HFX5WZT4",
+    "B0HLSPWCQG"
   ],
   "related": [
     "dry-skin-simple-moisturising-routine",
@@ -2089,6 +2506,11 @@ export const guides: Guide[] = [
       "heading": "7. Dot & Key barrier repair moisturizer and face wash combo",
       "body": "This two-piece gift idea shows a 100g ceramide and hyaluronic acid barrier repair moisturizer and 100ml hydrating gentle face wash. Choose it for someone who already enjoys these formulas or a simple skincare pairing. Confirm the exact combo contents and ingredient labels, especially for sensitive skin; a skincare set is not suitable for everyone.",
       "productAsin": "B0HFX5WZT4"
+    },
+    {
+      "heading": "8. Insight Desi Girl makeup and fragrance gift set",
+      "body": "The pictured red gift box shows matte lip colour, nail polish, sindoor, kajal and perfume. Check exact included items, shades and recipient preferences before ordering. A preset assortment may include shades or fragrance the recipient would not use.",
+      "productAsin": "B0HLSPWCQG"
     },
     {
       "heading": "New Year gifting: make a practical gift feel personal",

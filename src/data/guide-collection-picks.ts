@@ -6,6 +6,10 @@ import { AFFILIATE_TAG, amazonUrl } from "./products";
 // collection; never copy a pending or rejected bank row into a shopping grid.
 const placements = {
   winter: [
+    ["best-thermal-wear-for-women-india", "B08JQHYQ5J"],
+    ["winter-cardigans-sweaters-for-women-india", "B0CKNCTSG2"],
+    ["best-winter-jackets-for-women-india", "B0C6XQBZP1"],
+    ["fleece-lined-winter-leggings-stockings-for-women-india", "B0CG8SQY91"],
     ["best-winter-jackets-for-women-india", "B0FPBN6YP2"],
     ["best-winter-jackets-for-women-india", "B07SLX89R2"],
     ["best-winter-jackets-for-women-india", "B0BB7RTTSW"],
@@ -16,7 +20,17 @@ const placements = {
     ["fleece-lined-winter-leggings-stockings-for-women-india", "B0DHGLHCGB"],
     ["fleece-lined-winter-leggings-stockings-for-women-india", "B0CHK45R97"],
   ],
-  accessories: [["winter-travel-accessories-for-women-india", "B083BWSPHP"]],
+  accessories: [
+    ["winter-travel-accessories-for-women-india", "B0DN1XZV6Q"],
+    ["winter-travel-accessories-for-women-india", "B083BWSPHP"],
+    ["new-year-party-accessories-for-women-india", "B0D92HZ16C"],
+    ["new-year-party-accessories-for-women-india", "B09QCZP5Q5"],
+    ["new-year-party-accessories-for-women-india", "B0DNCWJ1PS"],
+    ["new-year-party-accessories-for-women-india", "B079KH4GDG"],
+    ["new-year-party-accessories-for-women-india", "B0F99KR75F"],
+    ["new-year-party-accessories-for-women-india", "B09F9BMG2B"],
+    ["new-year-party-accessories-for-women-india", "B0C85MPRNZ"],
+  ],
   ethnic: [
     ["elegant-wedding-guest-outfits", "B0HJMCHJG3"],
     ["elegant-wedding-guest-outfits", "B0FFBL5S74"],
@@ -31,6 +45,10 @@ const placements = {
     ["elegant-wedding-guest-outfits", "B0D8GYHB4M"],
   ],
   western: [
+    ["christmas-new-year-party-outfits-for-women-india", "B0FNN9X5ZQ"],
+    ["christmas-new-year-party-outfits-for-women-india", "B0FP3HSCJ7"],
+    ["christmas-new-year-party-outfits-for-women-india", "B0FPQQ4H1D"],
+    ["christmas-new-year-party-outfits-for-women-india", "B08W23G44F"],
     ["christmas-new-year-party-outfits-for-women-india", "B0DPX3NJN8"],
     ["new-year-dinner-outfits-women-india-2027", "B0FLK651CH"],
     ["new-year-dinner-outfits-women-india-2027", "B0H3LLC473"],

@@ -14,7 +14,7 @@ export const CATEGORY_NAV = [
   { to: "/skincare", label: "Skincare" },
   { to: "/haircare", label: "Hair Care" },
   { to: "/fragrance", label: "Fragrance" },
-  { to: "/bath-body", label: "Personal Care" },
+  { to: "/bath-body", label: "Beauty & Personal Care" },
 ] as const;
 
 export function SiteHeader() {

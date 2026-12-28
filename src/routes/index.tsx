@@ -37,7 +37,7 @@ const beautyCategories = [
   { title: "Skincare", subtitle: "A little care, every day", href: "/skincare", image: "" },
   { title: "Hair Care", subtitle: "For your wash-day routine", href: "/haircare", image: "" },
   { title: "Fragrance", subtitle: "Find a scent that feels like you", href: "/fragrance", image: "" },
-  { title: "Personal Care", subtitle: "Useful everyday essentials", href: "/bath-body", image: "" },
+  { title: "Beauty & Personal Care", subtitle: "Makeup, beauty gifts and everyday care", href: "/bath-body", image: "" },
 ] as const;
 
 const beautyAsins = ["B0H6MC7DGG", "B0BDVG99J5", "B0BVWDJTHF", "B00JLGCPCU", "B08M4QF7V9"];

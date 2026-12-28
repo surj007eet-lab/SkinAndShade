@@ -27,6 +27,7 @@ function GuidePage() {
   const fullCompare = guide.slug === "dry-lips-everyday-care" || fashionPicks.some(p => p.topPick);
   const topCount = fullCompare ? Math.max(fashionPicks.length, catalogue.length) : 4;
   const hasPicks = fashionPicks.length > 0 || catalogue.length > 0;
+  const inlinePicks = guide.inlineFashionPicks || guide.inlineProductPicks;
   const hasMore = (fashionPicks.length || catalogue.length) > topCount;
   return <main id="main-content" className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
     <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 text-sm text-primary"><Link to="/">Home</Link><span aria-hidden>/</span>{guide.kind === "fashion" ? <Link to="/fashion" hash="fashion-articles">Fashion articles</Link> : <Link to="/guides">Beauty guides</Link>}<span aria-hidden>/</span><span className="text-muted-foreground">{guide.title}</span></nav>
@@ -40,8 +41,8 @@ function GuidePage() {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Check the estimated arrival for your exact size and PIN code before buying. If it won't arrive by 31 December, restyle what you already own.</p>
         <Link to="/guides/$slug" params={{slug: "new-year-dinner-outfits-women-india-2027"}} className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">Four no-sequin outfits for dinner or a house party →</Link>
       </aside>}
-      {guide.inlineFashionPicks && hasPicks && <div className="mt-5"><AffiliateNotice compact /></div>}
-      {hasPicks && !guide.inlineFashionPicks && <section className="mt-5" aria-labelledby="quick-picks">
+      {inlinePicks && hasPicks && <div className="mt-5"><AffiliateNotice compact /></div>}
+      {hasPicks && !inlinePicks && <section className="mt-5" aria-labelledby="quick-picks">
         <h2 id="quick-picks" className="text-2xl font-semibold text-primary">Products at a glance</h2>
         {guide.shopperPrompt && <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{guide.shopperPrompt}</p>}
         <AffiliateNotice compact />
@@ -67,10 +68,12 @@ function GuidePage() {
         {guide.blocks.map((block, i) => {
           const headingId = block.heading?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
           const inlinePick = guide.inlineFashionPicks && block.fashionPickAsin ? fashionPicks.find(p => listingAsin(p.url) === block.fashionPickAsin) : undefined;
+          const inlineProduct = guide.inlineProductPicks && block.productAsin ? catalogue.find(p => p.asin === block.productAsin) : undefined;
           return (
             <section key={i} aria-labelledby={headingId}>
               {block.heading && <h2 id={headingId} className="mb-3 scroll-mt-24 text-2xl font-semibold leading-snug text-foreground sm:text-3xl">{block.heading}</h2>}
               <p className="text-[15px] leading-8 text-muted-foreground">{block.body}</p>
+              {inlineProduct && <div className="mt-4 max-w-sm"><ProductCard product={inlineProduct} /></div>}
               {inlinePick && <div className="mt-4 max-w-sm">
                 {inlinePick.image && <img src={inlinePick.image} alt={inlinePick.name} loading="lazy" decoding="async" width={679} height={679} referrerPolicy="no-referrer" className="aspect-square w-full rounded-xl border border-border bg-white object-contain" />}
                 <a className="shopping-button shopping-buy mt-3 inline-flex" href={inlinePick.url} target="_blank" rel="sponsored noopener noreferrer" aria-label={`View ${inlinePick.name} on Amazon (opens in a new tab)`}>View on Amazon ↗</a>
@@ -79,14 +82,14 @@ function GuidePage() {
           );
         })}
       </div>
-      {hasMore && !guide.inlineFashionPicks && <section id="more-picks" className="mt-12 scroll-mt-24" aria-label="More products to compare">
+      {hasMore && !inlinePicks && <section id="more-picks" className="mt-12 scroll-mt-24" aria-label="More products to compare">
         <h2 className="text-2xl font-semibold text-primary">More products to compare</h2>
         <AffiliateNotice compact />
         <div className="mt-6 grid items-stretch gap-5 sm:grid-cols-2">
           {fashionPicks.length ? fashionPicks.slice(topCount).map(p => <ShoppingPick key={p.url} {...p}/>) : catalogue.slice(topCount).map(p => <ProductCard key={p.asin} product={p}/>)}
         </div>
       </section>}
-      {!guide.fashionPicks && guide.sources.length > 0 && <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Sources and scope</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Sources support general skincare and sun-safety advice, not these products' efficacy. This is buying information, not medical advice.</p><ul className="mt-4 space-y-3">{guide.sources.map(s => <li key={s.url}><a href={s.url} rel="noopener" target="_blank" className="text-primary underline">{s.title} <span className="text-xs">(external source)</span></a></li>)}</ul><p className="mt-4"><Link to="/editorial-policy" className="text-primary underline">Our editorial policy</Link> · <Link to="/editorial-policy" className="text-primary underline">Report a correction</Link></p></section>}
+      {(!guide.fashionPicks || guide.slug === "womens-fashion-accessories-india-everyday-style") && guide.sources.length > 0 && <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Sources and scope</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{guide.kind === "fashion" ? "Sources support styling context. Check the exact product listing for current details." : "Sources support general skincare and sun-safety advice, not these products' efficacy. This is buying information, not medical advice."}</p><ul className="mt-4 space-y-3">{guide.sources.map(s => <li key={s.url}><a href={s.url} rel="noopener" target="_blank" className="text-primary underline">{s.title} <span className="text-xs">(external source)</span></a></li>)}</ul><p className="mt-4"><Link to="/editorial-policy" className="text-primary underline">Our editorial policy</Link> · <Link to="/editorial-policy" className="text-primary underline">Report a correction</Link></p></section>}
     </article>
     <section className="mt-12"><h2 className="text-2xl font-semibold text-primary">Continue reading</h2><ul className="mt-4 space-y-3">{guide.related.map(slug => { const related = guides.find(g => g.slug === slug); return related ? <li key={slug}><Link to="/guides/$slug" params={{slug}} className="text-primary underline">{related.title}</Link></li> : null; })}</ul>{guide.kind === "fashion" ? <p className="mt-5"><Link to="/fashion" className="text-primary underline">Explore fashion collections</Link> · <Link to="/fashion/ethnic" className="text-primary underline">Ethnic wear</Link> · <Link to="/fashion/western" className="text-primary underline">Western wear</Link></p> : <p className="mt-5"><Link to="/skincare" className="text-primary underline">Skincare</Link> · <Link to="/sunscreen" className="text-primary underline">Sunscreen</Link> · <Link to="/serums" className="text-primary underline">Serums</Link> · <Link to="/moisturizers" className="text-primary underline">Moisturizers</Link></p>}</section>
   </main>;

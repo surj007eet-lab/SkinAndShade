@@ -165,7 +165,7 @@ const categories: Record<string, { title: string; description: string }> = {
   everyday: { title: "Everyday Fashion", description: "Browse everyday clothing, shoes and wardrobe essentials with practical buying considerations." },
   formal: { title: "Formal Wear", description: "Compare women's office wear in India, including formal shirts, blazers and tailored trousers, with styling ideas for winter and everyday work." },
   winter: { title: "Winter Wear", description: "Compare winter wear for women in India: puffer jackets, long coats, sweaters, cardigans and thermals. Explore stylish winter outfits and Amazon finds." },
-  accessories: { title: "Fashion Accessories", description: "Explore jewellery, hair accessories, belts and seasonal accessories with practical buying details." },
+  accessories: { title: "Fashion Accessories", description: "Shop women’s fashion accessories in India, including jewellery, hair accessories, belts and seasonal accessories. Compare fit, materials and practical styling ideas." },
 };
 
 export const Route = createFileRoute("/fashion/$category")({
@@ -236,6 +236,7 @@ function FashionCategoryContent({category}: {category:string}) {
       <div className="shopping-collection-hero">      <p className="mt-0 text-xs font-semibold uppercase tracking-widest text-accent">Fashion / {isFormal ? "Formal Wear" : isWinter ? "Winter Wear" : isAccessories ? "Fashion Accessories" : "Everyday Fashion"}</p>
       <h1 className="mt-3 text-2xl sm:text-4xl font-semibold text-primary">{isWinter ? "Winter Wear for Women in India" : isFormal ? "Office & Formal Wear for Women" : details.title}</h1>
 </div>
+      {isAccessories && <Link to="/guides/$slug" params={{slug:"womens-fashion-accessories-india-everyday-style"}} className="shopping-guide-link mt-4 inline-block">5 ways to style everyday outfits with women’s fashion accessories →</Link>}
       <section className="mt-4" aria-label={isFormal ? "Formal Wear Picks" : isWinter ? "Winter Wear Picks" : isAccessories ? "Fashion Accessories Picks" : "Everyday Fashion Picks"}>
         <div className="shopping-heading"><h2 className="text-2xl font-semibold text-primary">{isWinter ? "Women's Winter Wear Collection" : details.title + " Picks"}</h2><span role="status" className="text-sm text-primary">{visibleCount} of {currentProducts.length} items</span></div>
         {isWinter && <div className="shopping-filters" aria-label="Winter wear filters">{["All","Jackets & coats","Knitwear","Thermals","Other"].map((label,i)=><button type="button" key={label} aria-pressed={activeFilter===(i===0?"all":String(i-1))} onClick={()=>setGroupFilter(i===0?"all":String(i-1))}>{label}</button>)}</div>}

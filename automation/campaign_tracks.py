@@ -16,14 +16,14 @@ TRACK_PLAN = {
     "2026-12-29": (NYE, "best-winter-jackets-for-women-india"),
     "2026-12-30": (PARTY, "best-face-moisturizers-for-dry-skin-winter-india"),
     "2026-12-31": (GIFTS, "fleece-lined-winter-leggings-stockings-for-women-india"),
-    "2027-01-01": (GIFTS, "winter-office-outfits-for-women-india"),
+    "2027-01-01": ("winter-travel-accessories-for-women-india", "winter-office-outfits-for-women-india"),
     "2027-01-02": (WEDDING, "winter-office-outfits-for-women-india"),
     "2027-01-03": (GIFTS, "best-thermal-wear-for-women-india"),
-    "2027-01-04": (WEDDING, "dry-lips-everyday-care"),
-    "2027-01-05": (GIFTS, "winter-cardigans-sweaters-for-women-india"),
+    "2027-01-04": ("winter-travel-accessories-for-women-india", "dry-lips-everyday-care"),
+    "2027-01-05": (WEDDING, "winter-cardigans-sweaters-for-women-india"),
     "2027-01-06": (WEDDING, "best-body-lotions-for-dry-skin-in-winter-india"),
-    "2027-01-07": (GIFTS, "best-winter-jackets-for-women-india"),
-    "2027-01-08": (WEDDING, "winter-travel-accessories-for-women-india"),
+    "2027-01-07": ("winter-travel-accessories-for-women-india", "best-winter-jackets-for-women-india"),
+    "2027-01-08": (WEDDING, "dry-lips-everyday-care"),
     "2027-01-09": (GIFTS, "best-face-moisturizers-for-dry-skin-winter-india"),
 }
 
@@ -36,13 +36,13 @@ OCCASION_HOOKS = {
     "2026-12-29": "Dinner or rooftop countdown?",
     "2026-12-30": "One statement outfit for NYE",
     "2026-12-31": "Last-minute New Year beauty gifts",
-    "2027-01-01": "A thoughtful New Year gift",
+    "2027-01-01": "A New Year gift for a winter traveller",
     "2027-01-02": "Winter wedding guest looks",
     "2027-01-03": "A beauty gift for their routine",
-    "2027-01-04": "Day ceremony or evening reception?",
-    "2027-01-05": "Perfume or a self-care gift?",
+    "2027-01-04": "A useful gift for a chilly getaway",
+    "2027-01-05": "Planning a winter wedding look?",
     "2027-01-06": "Dress for the winter wedding venue",
-    "2027-01-07": "Check what's inside the gift set",
+    "2027-01-07": "Practical gifts for a winter traveller",
     "2027-01-08": "One outfit, more than one celebration",
     "2027-01-09": "Gift a little everyday care",
 }
@@ -61,19 +61,22 @@ SEASON_HOOKS = {
     "2027-01-05":"Knits that layer into your wardrobe",
     "2027-01-06":"Choose a lotion for dry winter skin",
     "2027-01-07":"Find a practical jacket for your day",
-    "2027-01-08":"Pack for a chilly weekend trip",
+    "2027-01-08":"Tube or stick for dry winter lips?",
     "2027-01-09":"Choose moisture for your skin type",
 }
 
 # Same-track separate live guides prevent two Reels exhausting a five-pick guide.
 # Only upcoming slots are changed; original dates and times remain intact.
 FACEBOOK_GUIDE_OVERRIDES = {
-    "2026-12-29": (GIFTS, "Gift a little everyday care"),
+    "2026-12-29": (WEDDING, "Outdoor ceremony or indoor reception?"),
     "2026-12-30": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
     "2026-12-31": (NYE, "Last-minute party styling"),
     "2027-01-01": ("dry-lips-everyday-care", "Dry lips in winter?"),
+    "2027-01-04": ("best-winter-jackets-for-women-india", "A warm, practical gift? Check fit"),
     "2027-01-05": ("best-winter-jackets-for-women-india", "Which winter jacket fits your day?"),
+    "2027-01-06": (GIFTS, "A gift for their everyday routine"),
     "2027-01-07": ("winter-office-outfits-for-women-india", "Warm looks for the office"),
+    "2027-01-08": ("winter-cardigans-sweaters-for-women-india", "Gifting a warm removable knit?"),
     "2027-01-09": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
 }
 

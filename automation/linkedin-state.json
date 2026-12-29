@@ -476,5 +476,26 @@
     "hook": "Dry lips in winter?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-28T18:41:26.083299+05:30"
+  },
+  "2026-12-29-am": {
+    "campaign_revision": "2026-12-29-occasion-new-years-eve-party-outfits-women-india-2027",
+    "slug": "new-years-eve-party-outfits-women-india-2027",
+    "status": "attempted",
+    "post_id": "",
+    "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51TQLJhBtEL._SL1000_.jpg",
+      "https://m.media-amazon.com/images/I/81AyeR2i-ML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/81ZIR4XZiML._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B007E9JC7W",
+      "B0DPX3NJN8",
+      "B0HHSJPR7N"
+    ],
+    "track": "occasion",
+    "hook": "Dinner or rooftop countdown?",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-29T09:59:43.097186+05:30"
   }
 }

@@ -13,7 +13,7 @@ TRACK_PLAN = {
     "2026-12-26": ("new-years-eve-party-outfits-women-india-2027", "winter-travel-accessories-for-women-india"),
     "2026-12-27": (PARTY, "winter-cardigans-sweaters-for-women-india"),
     "2026-12-28": (GIFTS, "dry-lips-everyday-care"),
-    "2026-12-29": (NYE, "best-winter-jackets-for-women-india"),
+    "2026-12-29": (NYE, "winter-travel-accessories-for-women-india"),
     "2026-12-30": (PARTY, "best-face-moisturizers-for-dry-skin-winter-india"),
     "2026-12-31": (GIFTS, "fleece-lined-winter-leggings-stockings-for-women-india"),
     "2027-01-01": ("winter-travel-accessories-for-women-india", "winter-office-outfits-for-women-india"),
@@ -51,7 +51,7 @@ SEASON_HOOKS = {
     "2026-12-26":"Heading on a winter trip?",
     "2026-12-27":"Cardigan or pullover?",
     "2026-12-28":"Dry lips in winter?",
-    "2026-12-29":"Which winter jacket fits your day?",
+    "2026-12-29":"Heading to the hills? Pack smarter.",
     "2026-12-30":"Winter skin feeling dry?",
     "2026-12-31":"Fleece tights for chilly evenings?",
     "2027-01-01":"Warm looks for the office",
@@ -68,7 +68,7 @@ SEASON_HOOKS = {
 # Same-track separate live guides prevent two Reels exhausting a five-pick guide.
 # Only upcoming slots are changed; original dates and times remain intact.
 FACEBOOK_GUIDE_OVERRIDES = {
-    "2026-12-29": (WEDDING, "Outdoor ceremony or indoor reception?"),
+    "2026-12-29": ("winter-travel-accessories-for-women-india", "New Year getaway? Pack layers, not outfits."),
     "2026-12-30": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
     "2026-12-31": (NYE, "Last-minute party styling"),
     "2027-01-01": ("dry-lips-everyday-care", "Dry lips in winter?"),

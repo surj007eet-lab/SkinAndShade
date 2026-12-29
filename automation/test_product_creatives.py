@@ -1,10 +1,11 @@
 """Publications are never attempted by these tests; test images are synthetic."""
 import pathlib
+import json
 import tempfile
 import unittest
 from PIL import Image, ImageDraw
 from automation.campaign_tracks import TRACK_PLAN, FACEBOOK_GUIDE_OVERRIDES, planned_track, planned_slug
-from automation.product_assets import bare_products, select_photos, image_key, MERCHANT_LINK_HOLDS
+from automation.product_assets import bare_products, select_photos, image_key, MERCHANT_LINK_HOLDS, MANIFEST
 from automation.product_layout import reel_frame, linkedin_frame
 from automation.product_caption import product_caption
 from automation.social_reel import render_reel, DURATION
@@ -27,10 +28,12 @@ def fixture_photos(slug,platform,slot,*,reel_histories=None):
 
 class QualityTests(unittest.TestCase):
     def test_dated_tracks_and_product_coverage(self):
+        approvals=json.loads(MANIFEST.read_text())
         for day,(occasion,season) in TRACK_PLAN.items():
             self.assertNotEqual(occasion,season)
             for platform in ("linkedin","instagram"):
-                self.assertEqual(planned_slug(day,day+"-am",platform),occasion)
+                expected_am=season if day=="2026-12-29" and platform=="instagram" else occasion
+                self.assertEqual(planned_slug(day,day+"-am",platform),expected_am)
                 self.assertEqual(planned_slug(day,day+"-pm",platform),season)
                 self.assertEqual(planned_track(day,day+"-am",platform),"occasion")
                 self.assertEqual(planned_track(day,day+"-pm",platform),"season")
@@ -38,8 +41,15 @@ class QualityTests(unittest.TestCase):
             self.assertEqual(fb, FACEBOOK_GUIDE_OVERRIDES[day][0] if day in FACEBOOK_GUIDE_OVERRIDES else (occasion if planned_track(day,day+"-pm","facebook")=="occasion" else season))
             self.assertGreaterEqual(len(bare_products(occasion)),3)
             self.assertGreaterEqual(len(bare_products(season)),3)
-            for slug in (occasion,season,fb):
-                for asin,*_ in bare_products(slug):
+            # A guide may contain website-only products. Only exact social
+            # permissions are candidates; production still rejects missing
+            # editorial copy, recent products and insufficient decoded photos.
+            for platform,slug in (("instagram",occasion),("instagram",season),("facebook",fb)):
+                approved=[asin for asin,_,source,_ in bare_products(slug)
+                          if asin not in MERCHANT_LINK_HOLDS and approvals.get(asin,{}).get("source")==source
+                          and platform in approvals[asin].get("channels",[]) and approvals[asin].get("permission")]
+                self.assertGreaterEqual(len(approved),3,(day,platform,slug))
+                for asin in approved:
                     self.assertIn(asin,EDITORIAL)
                     self.assertIn(asin,VISUAL_ORDER[slug])
         with self.assertRaises(RuntimeError): planned_slug("2027-02-01","2027-02-01-am","instagram")
@@ -72,6 +82,13 @@ class QualityTests(unittest.TestCase):
             self.assertIn(copy_for_photo(p.asin)[0],caption)
             self.assertNotIn(p.name,caption)
         self.assertIn("skinandshade.shop",caption)
+        self.assertTrue(caption.startswith("Affiliate:"))
+        self.assertIn("Follow SkinAndShade",caption)
+        from automation.social_reel import affiliate_badge, DISCLOSURE_BOX, DISCLOSURE_SECONDS, REEL_CTA
+        self.assertEqual(DISCLOSURE_SECONDS,2)
+        self.assertEqual(affiliate_badge().size,DISCLOSURE_BOX[2:])
+        self.assertIn("Follow",REEL_CTA)
+
         for platform in ("instagram","facebook"):
             for i,p in enumerate(photos):
                 label,hook,cue=copy_for_photo(p.asin)

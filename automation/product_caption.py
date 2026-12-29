@@ -12,4 +12,7 @@ def product_caption(slug,url,slot,platform,photos):
     tracked=url+"?utm_source="+platform+"&utm_medium=organic_social&utm_campaign="+track+"&utm_content="+slot
     cta=("Compare the real picks at skinandshade.shop (link in bio).\n"+tracked if platform=="instagram" else "Compare the real picks → "+tracked)
     tag="#OccasionStyle" if track=="occasion" else "#WinterEssentials"
+    if platform in ("instagram","facebook"):
+        # Keep the material connection visible without expanding the caption.
+        return "Affiliate: As an Amazon Associate, we earn from qualifying purchases through our website.\n"+hook+"\n\n"+items+"\n\n"+tip+"\n\n"+cta+"\nFollow SkinAndShade for more finds.\n\n#SkinAndShade "+tag+" #IndiaShopping"
     return hook+"\n\n"+items+"\n\n"+tip+"\n\n"+cta+"\n\nOur website contains affiliate links. #SkinAndShade "+tag+" #IndiaShopping"

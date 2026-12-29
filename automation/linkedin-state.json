@@ -501,8 +501,8 @@
   "2026-12-29-pm": {
     "campaign_revision": "2026-12-29-season-winter-travel-accessories-for-women-india",
     "slug": "winter-travel-accessories-for-women-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7543669772840906752",
     "title": "Winter Travel Essentials for Women in India: 11 Packing Picks for Manali, Shimla & City Trips",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/A1HUg4U15gL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -517,6 +517,6 @@
     "track": "season",
     "hook": "Heading to the hills? Pack smarter.",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-29T19:00:26.670868+05:30"
+    "recorded_at": "2026-12-29T19:00:28.758282+05:30"
   }
 }

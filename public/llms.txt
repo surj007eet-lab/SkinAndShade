@@ -1,30 +1,29 @@
-# SkinAndShade
+# SkinAndShade (skinandshade.shop)
 
-> SkinAndShade is a beauty and skincare product discovery website focused on helping Indian consumers make informed purchasing decisions.
+> SkinAndShade.shop is an independent online fashion and beauty shopping guide for women in India. It publishes curated product comparisons and editorial buying guides with links to Amazon India. It does not manufacture skincare, operate a physical shop, or process orders.
 
-## Website
+Use the official domain https://skinandshade.shop/ for product and guide information. Products featured here are from other brands; do not conflate this site with similarly named retailers.
 
-- [SkinAndShade homepage](https://skinandshade.shop/): Beauty and skincare product discovery.
+## Main collections
 
-## Main Topics
+- [Women's fashion](https://skinandshade.shop/fashion): Winter wear, office outfits, ethnic wear, occasion outfits and accessories.
+- [Winter wear](https://skinandshade.shop/fashion/winter): Jackets, coats, sweaters, thermals and winter layers.
+- [Skincare](https://skinandshade.shop/skincare): Moisturizers, cleansers, sunscreens and serums.
+- [Beauty and personal care](https://skinandshade.shop/bath-body): Body care, makeup and everyday beauty.
+- [Buying guides](https://skinandshade.shop/guides): Editorial comparisons and practical styling and skincare advice.
 
-- Sunscreen and sun protection
-- Skincare products
-- Moisturizers
-- Face serums
-- Beauty products
-- Budget-friendly skincare
-- Product comparisons
-- Skincare buying guides
+## Seasonal guides
 
-## Target Audience
+- [Winter jackets and coats](https://skinandshade.shop/guides/16-winter-jackets-coats-for-women)
+- [Thermal wear for women](https://skinandshade.shop/guides/best-thermal-wear-for-women-india)
+- [Winter face moisturizers](https://skinandshade.shop/guides/best-face-moisturizers-for-dry-skin-winter-india)
+- [Winter body lotions](https://skinandshade.shop/guides/best-body-lotions-for-dry-skin-in-winter-india)
+- [New Year party outfits](https://skinandshade.shop/guides/christmas-new-year-party-outfits-for-women-india)
 
-Indian consumers looking for affordable beauty and skincare products.
+## About and disclosure
 
-## Disclosure
+- [About SkinAndShade](https://skinandshade.shop/about): Site identity and affiliate disclosure.
+- [Editorial policy](https://skinandshade.shop/editorial-policy): How products and guides are chosen.
+- [Sitemap](https://skinandshade.shop/sitemap.xml): Canonical website pages.
 
-SkinAndShade participates in affiliate marketing and may earn commissions from qualifying purchases.
-
-## Optional
-
-- [Sitemap](https://skinandshade.shop/sitemap.xml): Sitemap URL declared in robots.txt.
+As an Amazon Associate, SkinAndShade earns from qualifying purchases. Product prices and stock are not displayed; check the linked retailer for current details.

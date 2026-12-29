@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ShoppingGrid, ShoppingPick } from "@/components/ShoppingPick";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { pageHead, jsonLd, breadcrumbSchema } from "@/lib/seo";
+import { pageHead, jsonLd, breadcrumbSchema, collectionImageSchema } from "@/lib/seo";
 
 const everydayProducts = [
   {asin:"B0BS9W3H2J",brand:"Rock Paper Scissors",title:"Stretchable Leggings",detail:"Stretchable leggings for daily outfits; check sizing and fabric.",tip:"Style with a longline top or tunic.",affiliate:"https://www.amazon.in/dp/B0BS9W3H2J?tag=skinandshadeweb-21",image:"https://m.media-amazon.com/images/I/81GLK1cOQ3L._SX679_.jpg"},
@@ -178,7 +178,20 @@ export const Route = createFileRoute("/fashion/$category")({
   head: ({ params, loaderData }) => {
     if (!loaderData) return { meta: [{ name: "robots", content: "noindex" }] };
     const path = `/fashion/${params.category}`;
-    return { ...pageHead(path, params.category === "winter" ? "Winter Wear for Women in India | Jackets, Coats & More" : `${loaderData.title} for Women in India`, loaderData.description), scripts: [jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Fashion", path: "/fashion" }, { name: loaderData.title, path }]))] };
+    const preview = params.category === "winter" ? {
+      url: "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg",
+      alt: "Beige belted longline trench coat from the winter wear collection",
+      width: 1515,
+      height: 1263,
+    } : undefined;
+    const title = params.category === "winter" ? "Winter Wear for Women in India | Jackets, Coats & More" : `${loaderData.title} for Women in India`;
+    return {
+      ...pageHead(path, title, loaderData.description, "website", preview),
+      scripts: [
+        jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Fashion", path: "/fashion" }, { name: loaderData.title, path }])),
+        ...(preview ? [jsonLd(collectionImageSchema(path, title, preview))] : []),
+      ],
+    };
   },
   component: FashionCategoryPage,
 });

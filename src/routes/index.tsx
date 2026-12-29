@@ -6,20 +6,51 @@ import { DealsBanner } from "@/components/DealsBanner";
 import { OccasionEdit } from "@/components/OccasionEdit";
 import { AffiliateNotice } from "@/components/AffiliateNotice";
 import { ShoppingPick, ShoppingGrid } from "@/components/ShoppingPick";
+import { jsonLd, SITE_URL, preferredImageMeta } from "@/lib/seo";
+
+// Keep this preferred search thumbnail aligned with the current seasonal collection.
+// Use an exact product photo already displayed on the homepage, not a generic logo.
+const homeSearchImage = {
+  url: "https://m.media-amazon.com/images/I/81KXBld22OL.jpg",
+  width: 1687,
+  height: 1406,
+  alt: "Blossom pink puffer jacket from SkinAndShade’s winter wear collection",
+};
+const homeDescription = "SkinAndShade.shop is an independent shopping guide for women in India. Compare winter jackets, thermals, party outfits and skincare picks, then shop on Amazon India.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
-      { name: "description", content: "Online shopping guides for women in India. Compare winter wear, office outfits and skincare on SkinAndShade, then shop on Amazon." },
+      { name: "description", content: homeDescription },
       { property: "og:title", content: "Women's Fashion, Winter Wear & Beauty | SkinAndShade" },
-      { property: "og:description", content: "Online shopping guides for women in India. Compare winter wear, office outfits and skincare on SkinAndShade, then shop on Amazon." },
+      { property: "og:description", content: homeDescription },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://skinandshade.shop/" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...preferredImageMeta(homeSearchImage),
     ],
     links: [{ rel: "canonical", href: "https://skinandshade.shop/" }],
+    scripts: [jsonLd({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#webpage`,
+      url: `${SITE_URL}/`,
+      name: "Women's Fashion, Winter Wear & Beauty | SkinAndShade",
+      description: homeDescription,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#organization` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: homeSearchImage.url,
+        contentUrl: homeSearchImage.url,
+        width: homeSearchImage.width,
+        height: homeSearchImage.height,
+        caption: homeSearchImage.alt,
+      },
+    })],
   }),
   component: Home,
 });
@@ -69,7 +100,7 @@ function Home() {
       <section className="shopping-hero mx-auto mt-4 max-w-[1260px]">
         <div className="shopping-hero-copy">
           <h1 className="text-primary">Women’s Fashion &amp; Beauty <em>Finds in India.</em></h1>
-          <p className="mt-2 text-sm text-muted-foreground">Compare fashion and beauty picks here. Buy directly on Amazon.</p>
+          <p className="mt-2 text-sm text-muted-foreground">SkinAndShade.shop is an independent Indian shopping guide. Compare winter wear, party outfits and skincare here; buy directly on Amazon India.</p>
           <div className="flex flex-wrap gap-2 mt-3">
             <Link to="/fashion/$category" params={{category:"winter"}} className="shopping-button">Explore winter wear <ArrowRight size={16}/></Link>
             <Link to="/skincare" className="shopping-button shopping-secondary">Skincare <ArrowRight size={16}/></Link>

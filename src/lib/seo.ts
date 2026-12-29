@@ -2,7 +2,36 @@ export const SITE_URL = "https://skinandshade.shop";
 export const SITE_NAME = "SkinAndShade";
 export const pageUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : path.replace(/\/$/, "")}`;
 
-export function pageHead(path: string, title: string, description: string, type = "website") {
+export type SearchImage = { url: string; alt: string; width: number; height: number };
+
+export function preferredImageMeta(image: SearchImage) {
+  return [
+    { property: "og:image", content: image.url },
+    { property: "og:image:width", content: String(image.width) },
+    { property: "og:image:height", content: String(image.height) },
+    { property: "og:image:alt", content: image.alt },
+    { name: "twitter:image", content: image.url },
+    { name: "twitter:image:alt", content: image.alt },
+    { name: "robots", content: "max-image-preview:large" },
+  ];
+}
+
+export function collectionImageSchema(path: string, name: string, image: SearchImage) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${pageUrl(path)}#webpage`,
+    url: pageUrl(path),
+    name,
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    primaryImageOfPage: {
+      "@type": "ImageObject", url: image.url, contentUrl: image.url,
+      width: image.width, height: image.height, caption: image.alt,
+    },
+  };
+}
+
+export function pageHead(path: string, title: string, description: string, type = "website", preview?: SearchImage) {
   const fullTitle = title.toLowerCase().includes(SITE_NAME.toLowerCase()) ? title : `${title} — ${SITE_NAME}`;
   return {
     meta: [
@@ -15,6 +44,7 @@ export function pageHead(path: string, title: string, description: string, type 
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: fullTitle },
       { name: "twitter:description", content: description },
+      ...(preview ? preferredImageMeta(preview) : []),
     ],
     links: [{ rel: "canonical", href: pageUrl(path) }],
   };

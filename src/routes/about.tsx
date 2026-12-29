@@ -27,7 +27,7 @@ function AboutPage() {
 
       <div className="mt-8 space-y-6 leading-relaxed text-muted-foreground">
         <p>
-          SkinAndShade helps women in India compare fashion and beauty products before shopping on Amazon. Explore our <Link to="/fashion/$category" params={{ category: "winter" }} className="font-semibold text-primary underline underline-offset-4">winter wear collection</Link> for jackets, coats, sweaters and thermals, or browse <Link to="/skincare" className="font-semibold text-primary underline underline-offset-4">skincare products</Link> for moisturizers, cleansers, sunscreen and face serums. We also cover office wear, occasion outfits, hair care and personal care.
+          SkinAndShade.shop is an independent online shopping guide for women in India. We curate and compare fashion and beauty products from other brands, not our own product line. Purchases take place on Amazon India, not on this website. Explore our <Link to="/fashion/$category" params={{ category: "winter" }} className="font-semibold text-primary underline underline-offset-4">winter wear collection</Link> for jackets, coats, sweaters and thermals, or browse <Link to="/skincare" className="font-semibold text-primary underline underline-offset-4">skincare products</Link> for moisturizers, cleansers, sunscreen and face serums. We also cover office wear, occasion outfits, hair care and personal care.
         </p>
         <p>
           Our guides compare the details that are easy to miss when browsing: how a garment layers, what is included in a set, and which size, fabric or label details to check. We draw on product listings and the sources linked in our guides.

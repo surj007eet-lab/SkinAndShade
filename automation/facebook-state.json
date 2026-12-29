@@ -241,5 +241,27 @@
     ],
     "track": "season",
     "recorded_at": "2026-12-28T20:58:11.672975+05:30"
+  },
+  "2026-12-29-pm": {
+    "campaign_revision": "2026-12-29-occasion-winter-travel-accessories-for-women-india",
+    "slug": "winter-travel-accessories-for-women-india",
+    "title": "Winter Travel Essentials for Women in India: 11 Packing Picks for Manali, Shimla & City Trips",
+    "status": "attempted",
+    "post_id": "4620332298254487",
+    "format": "reel",
+    "creative_version": "editorial-product-motion-v6-music",
+    "voiceover": false,
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/A1HUg4U15gL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/91+OnvZo09L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/91BGjOT9h0L._SX679_.jpg"
+    ],
+    "product_asins": [
+      "B0FLWH83PX",
+      "B0CDRBJB8X",
+      "B0CR9XFHZ4"
+    ],
+    "track": "occasion",
+    "recorded_at": "2026-12-29T19:59:11.137149+05:30"
   }
 }

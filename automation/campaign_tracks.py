@@ -95,11 +95,16 @@ def planned_slug(day, slot, platform):
     pair = TRACK_PLAN.get(day)
     if not pair:
         raise RuntimeError("No dated occasion/season plan; hold slot for research")
+    # Owner-authorized Dec 29 holiday getaway campaign; preserve the completed LinkedIn AM slot.
+    if day == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
+        return "winter-travel-accessories-for-women-india"
     if platform=="facebook" and day in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[day][0]
     return pair[0 if planned_track(day, slot, platform) == "occasion" else 1]
 
 def hook_for(day, slot, platform):
+    if str(day) == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
+        return "New Year getaway? Pack smart."
     if platform=="facebook" and str(day) in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[str(day)][1]
     table = OCCASION_HOOKS if planned_track(day, slot, platform) == "occasion" else SEASON_HOOKS

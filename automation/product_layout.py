@@ -141,6 +141,5 @@ def linkedin_frame(track,hook,photos,cta,path):
     d.rounded_rectangle((55,1002,1025,1118),radius=24,fill=accent)
     wrap(d,cta,(80,1032,920,79),44,"white")
     wrap(d,"skinandshade.shop",(55,1178,970,80),50,ink)
-    wrap(d,"Affiliate links on our website",(55,1260,970,50),27,ink,False)
     Path(path).parent.mkdir(parents=True,exist_ok=True)
     im.save(path,"JPEG",quality=94,optimize=True)

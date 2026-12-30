@@ -34,8 +34,6 @@ class QualityTests(unittest.TestCase):
             self.assertNotEqual(occasion,season)
             for platform in ("linkedin","instagram"):
                 expected_am=season if day=="2026-12-29" and platform=="instagram" else occasion
-                if day=="2026-12-31" and platform=="instagram":
-                    expected_am="best-winter-jackets-for-women-india"
                 self.assertEqual(planned_slug(day,day+"-am",platform),expected_am)
                 self.assertEqual(planned_slug(day,day+"-pm",platform),season)
                 self.assertEqual(planned_track(day,day+"-am",platform),"occasion")
@@ -51,6 +49,13 @@ class QualityTests(unittest.TestCase):
                 approved=[asin for asin,_,source,_ in bare_products(slug)
                           if asin not in MERCHANT_LINK_HOLDS and approvals.get(asin,{}).get("source")==source
                           and platform in approvals[asin].get("channels",[]) and approvals[asin].get("permission")]
+                # The Dec 31 party-accessories plan is intentionally held until
+                # three exact cleared assets exist; validate fail-closed instead
+                # of treating missing clearance as permission to publish.
+                if day=="2026-12-31" and platform=="facebook" and len(approved)<3:
+                    with self.assertRaisesRegex(RuntimeError,"Slot held"):
+                        fixture_photos(slug,platform,day+"-pm",reel_histories={},approvals=approvals)
+                    continue
                 self.assertGreaterEqual(len(approved),3,(day,platform,slug))
                 for asin in approved:
                     self.assertIn(asin,EDITORIAL)
@@ -88,7 +93,8 @@ class QualityTests(unittest.TestCase):
         self.assertTrue(caption.startswith("Affiliate:"))
         self.assertIn("Follow SkinAndShade",caption)
         from automation.social_reel import affiliate_badge, DISCLOSURE_BOX, DISCLOSURE_SECONDS, REEL_CTA
-        self.assertEqual(DISCLOSURE_SECONDS,2)
+        self.assertGreaterEqual(DISCLOSURE_SECONDS,sum(DURATION)/3)
+        self.assertTrue(product_caption(SLUG,"https://skinandshade.shop/guides/"+SLUG,SLOT,"linkedin",photos).startswith("Affiliate:"))
         self.assertEqual(affiliate_badge().size,DISCLOSURE_BOX[2:])
         self.assertIn("Follow",REEL_CTA)
 

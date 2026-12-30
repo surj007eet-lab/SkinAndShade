@@ -38,16 +38,22 @@ jobs:
               return subprocess.check_output(['ffmpeg','-v','error','-ss',str(at),'-i','preview/reel.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])
           assert hashlib.sha256(frame(.1)).digest()!=hashlib.sha256(frame(.7)).digest()
           assert hashlib.sha256(frame(.25)).digest()!=hashlib.sha256(frame(.8)).digest()
-          # Verify actual encoded pixels of the disclosure badge. Sample inside
-          # the solid dark badge, away from its text and rounded corners.
+          # A normal captioned Reel must not show the routine opening badge.
+          # Verify actual encoded pixels in the old badge rectangle.
           from automation.social_reel import DISCLOSURE_BOX, DISCLOSURE_SECONDS
           x,y,_,_=DISCLOSURE_BOX
           offset=((y+11)*1080+(x+6))*3
           def disclosure_pixel(at):
               rgb=frame(at)[offset:offset+3]
-              return all(abs(c-32)<15 for c in rgb)
-          assert disclosure_pixel(.5) and disclosure_pixel(DISCLOSURE_SECONDS-.1)
-          assert not disclosure_pixel(DISCLOSURE_SECONDS+.2)
+              return all(abs(c-32)<8 for c in rgb)
+          assert not disclosure_pixel(.5) and not disclosure_pixel(1.5)
+          # Standalone mode remains available if applicable rules require the label.
+          render_reel('TEST ONLY standalone layout','preview/standalone.mp4','instagram',SLOT,slug=SLUG,photos=fixture_photos(SLUG,'instagram',SLOT),visual_disclosure=True)
+          def standalone_pixel(at):
+              rgb=subprocess.check_output(['ffmpeg','-v','error','-ss',str(at),'-i','preview/standalone.mp4','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','-'])[offset:offset+3]
+              return all(abs(c-32)<8 for c in rgb)
+          assert standalone_pixel(.5) and standalone_pixel(DISCLOSURE_SECONDS-.1)
+          assert not standalone_pixel(DISCLOSURE_SECONDS+.2)
 
           print('Independent motion verified within first scene; four-scene fixture preview with approved original soundtrack completed; not a real campaign; no publication.')
           PY

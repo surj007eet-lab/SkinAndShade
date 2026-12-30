@@ -12,9 +12,9 @@ AUDIO_VERSION = 'approved-original-occasion-2026-12-25'
 AUDIO_SHA256 = 'c4e0ca616c591175c48c72fc47f1a33dc9c53961e8037772cf9cd461698caef1'
 AUDIO_ASSET = pathlib.Path(__file__).with_name('approved-occasion-instrumental.m4a.b64')
 DURATION = (4.2,4.2,4.2,4.4)
-# All production Reels also carry the upfront affiliate caption. The opening
-# label is an additional visual disclosure, not a substitute for the caption.
-DISCLOSURE_SECONDS = 2
+# Production website-first Reels are accompanied by an upfront caption.
+# An on-video label is reserved for standalone content that requires it.
+DISCLOSURE_SECONDS = max(3, sum(DURATION)/3)
 DISCLOSURE_BOX = (104, 205, 256, 38)
 REEL_CTA = "Follow for more finds"
 
@@ -26,7 +26,7 @@ def affiliate_badge():
     d.text((w/2,h/2),"AFFILIATE",font=editorial_font(28),fill="#FFFFFF",anchor="mm")
     return im
 
-def render_reel(title, path, platform, slot, slug=None, *, photos=None):
+def render_reel(title, path, platform, slot, slug=None, *, photos=None, visual_disclosure=False):
     day=slot[:10]
     if slug != planned_slug(day,slot,platform):
         raise RuntimeError("Guide does not match dated track")
@@ -73,9 +73,16 @@ def render_reel(title, path, platform, slot, slug=None, *, photos=None):
         if hashlib.sha256(audio_bytes).hexdigest()!=AUDIO_SHA256:
             raise RuntimeError('Approved instrumental checksum mismatch')
         music.write_bytes(audio_bytes)
-        badge=root/'affiliate.png';affiliate_badge().save(badge)
+
         manifest=root/'concat.txt';manifest.write_text(''.join("file '"+str(c)+"'\n" for c in clips))
-        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(manifest),'-i',str(music),'-i',str(badge),'-filter_complex',f"[0:v][2:v]overlay={DISCLOSURE_BOX[0]}:{DISCLOSURE_BOX[1]}:enable='lt(t,{DISCLOSURE_SECONDS})'[v]",'-map','[v]','-map','1:a:0','-c:v','libx264','-pix_fmt','yuv420p','-profile:v','high','-level:v','4.1','-preset','veryfast','-crf','23','-threads','2','-r','30','-g','60','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-af','apad','-shortest','-movflags','+faststart',str(path)],check=True)
+        command=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(manifest),'-i',str(music)]
+        if visual_disclosure:
+            badge=root/'affiliate.png';affiliate_badge().save(badge)
+            command+=['-i',str(badge),'-filter_complex',f"[0:v][2:v]overlay={DISCLOSURE_BOX[0]}:{DISCLOSURE_BOX[1]}:enable='lt(t,{DISCLOSURE_SECONDS})'[v]",'-map','[v]']
+        else:
+            command+=['-map','0:v:0']
+        command+=['-map','1:a:0','-c:v','libx264','-pix_fmt','yuv420p','-profile:v','high','-level:v','4.1','-preset','veryfast','-crf','23','-threads','2','-r','30','-g','60','-c:a','aac','-ar','48000','-ac','2','-b:a','96k','-af','apad','-shortest','-movflags','+faststart',str(path)]
+        subprocess.run(command,check=True)
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(path)],text=True))
     video=next(s for s in info['streams'] if s['codec_type']=='video');audio=next(s for s in info['streams'] if s['codec_type']=='audio')
     if (video['width'],video['height'],video['codec_name'],audio['codec_name'])!=(1080,1920,'h264','aac') or video.get('pix_fmt')!='yuv420p' or not 16<=float(info['format']['duration'])<=18 or path.stat().st_size>40_000_000:

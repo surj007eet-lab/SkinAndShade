@@ -543,8 +543,8 @@
   "2026-12-30-pm": {
     "campaign_revision": "2026-12-30-season-best-face-moisturizers-for-dry-skin-winter-india",
     "slug": "best-face-moisturizers-for-dry-skin-winter-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7544021825131966464",
     "title": "Best Winter Face Moisturizer for Dry Skin in India: 7 Creams & Gels to Compare",
     "photo_sources": [
       "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51WdNmu3y-L._SL1500_.jpg",
@@ -559,6 +559,6 @@
     "track": "season",
     "hook": "Winter skin feeling dry?",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-30T18:19:22.716070+05:30"
+    "recorded_at": "2026-12-30T18:19:24.611709+05:30"
   }
 }

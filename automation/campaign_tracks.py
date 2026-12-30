@@ -15,7 +15,7 @@ TRACK_PLAN = {
     "2026-12-28": (GIFTS, "dry-lips-everyday-care"),
     "2026-12-29": (NYE, "winter-travel-accessories-for-women-india"),
     "2026-12-30": (PARTY, "best-face-moisturizers-for-dry-skin-winter-india"),
-    "2026-12-31": (GIFTS, "fleece-lined-winter-leggings-stockings-for-women-india"),
+    "2026-12-31": (NYE, "fleece-lined-winter-leggings-stockings-for-women-india"),
     "2027-01-01": ("winter-travel-accessories-for-women-india", "winter-office-outfits-for-women-india"),
     "2027-01-02": (WEDDING, "winter-office-outfits-for-women-india"),
     "2027-01-03": (GIFTS, "best-thermal-wear-for-women-india"),
@@ -35,7 +35,7 @@ OCCASION_HOOKS = {
     "2026-12-28": "New Year beauty gift ideas",
     "2026-12-29": "Dinner or rooftop countdown?",
     "2026-12-30": "One statement outfit for NYE",
-    "2026-12-31": "Last-minute New Year beauty gifts",
+    "2026-12-31": "What are you wearing for the 2027 countdown?",
     "2027-01-01": "A New Year gift for a winter traveller",
     "2027-01-02": "Winter wedding guest looks",
     "2027-01-03": "A beauty gift for their routine",
@@ -53,7 +53,7 @@ SEASON_HOOKS = {
     "2026-12-28":"Dry lips in winter?",
     "2026-12-29":"Heading to the hills? Pack smarter.",
     "2026-12-30":"Winter skin feeling dry?",
-    "2026-12-31":"Fleece tights for chilly evenings?",
+    "2026-12-31":"Style your NYE dress with warm winter tights",
     "2027-01-01":"Warm looks for the office",
     "2027-01-02":"Warm looks for the office",
     "2027-01-03":"A warm base under your kurta",
@@ -70,7 +70,7 @@ SEASON_HOOKS = {
 FACEBOOK_GUIDE_OVERRIDES = {
     "2026-12-29": ("winter-travel-accessories-for-women-india", "New Year getaway? Pack layers, not outfits."),
     "2026-12-30": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
-    "2026-12-31": (NYE, "Last-minute party styling"),
+    "2026-12-31": ("new-year-party-accessories-for-women-india", "Finish your New Year party look"),
     "2027-01-01": ("dry-lips-everyday-care", "Dry lips in winter?"),
     "2027-01-04": ("best-winter-jackets-for-women-india", "A warm, practical gift? Check fit"),
     "2027-01-05": ("best-winter-jackets-for-women-india", "Which winter jacket fits your day?"),
@@ -98,10 +98,6 @@ def planned_slug(day, slot, platform):
     # Owner-authorized Dec 29 holiday getaway campaign; preserve the completed LinkedIn AM slot.
     if day == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
         return "winter-travel-accessories-for-women-india"
-    # Dec 31 gift Reel has only two never-featured approved products.
-    # A warm New Year gift is a relevant alternative; LinkedIn keeps beauty gifts.
-    if day == "2026-12-31" and platform == "instagram" and str(slot).endswith("-am"):
-        return "best-winter-jackets-for-women-india"
     if platform=="facebook" and day in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[day][0]
     return pair[0 if planned_track(day, slot, platform) == "occasion" else 1]
@@ -109,8 +105,6 @@ def planned_slug(day, slot, platform):
 def hook_for(day, slot, platform):
     if str(day) == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
         return "New Year getaway? Pack smart."
-    if str(day) == "2026-12-31" and platform == "instagram" and str(slot).endswith("-am"):
-        return "A warm, practical New Year gift?"
     if platform=="facebook" and str(day) in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[str(day)][1]
     table = OCCASION_HOOKS if planned_track(day, slot, platform) == "occasion" else SEASON_HOOKS

@@ -52,3 +52,15 @@ it("provides a photo for every published fashion guide pick", () => {
   const missing = guides.flatMap(guide => (guide.fashionPicks ?? []).filter(pick => !pick.image).map(pick => `${guide.slug}: ${pick.name}`));
   expect(missing).toEqual([]);
 });
+
+it("keeps all eight gift picks and matches the three-piece Keratin merchant listing", () => {
+  const guide = guides.find(g => g.slug === "affordable-beauty-gift-sets-for-women")!;
+  expect(new Set(guide.productAsins).size).toBe(8);
+  expect(guide.blocks.filter(b => b.productAsin)).toHaveLength(8);
+  const product = products.find(p => p.asin === "B0FSKGNCQB")!;
+  expect(product.title).toContain("Hair Mask");
+  const markup = renderToStaticMarkup(<ProductCard product={product} />);
+  expect(markup).toContain('src="https://m.media-amazon.com/images/I/41ErS8YAYdL._SY300_SX300_QL70_ML2_.jpg"');
+  expect(markup).toContain('href="https://www.amazon.in/dp/B0FSKGNCQB?tag=skinandshadeweb-21"');
+  expect(markup).not.toContain("kerafine-original");
+});

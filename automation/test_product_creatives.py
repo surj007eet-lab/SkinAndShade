@@ -15,9 +15,10 @@ DAY="2026-12-25"
 SLUG=TRACK_PLAN[DAY][0]
 SLOT=DAY+"-am"
 
-def fixture_photos(slug,platform,slot,*,reel_histories=None):
+def fixture_photos(slug,platform,slot,*,reel_histories=None,approvals=None):
     items=bare_products(slug)
-    approvals={a:{"source":u,"channels":[platform],"permission":"TEST ONLY"} for a,n,u,t in items}
+    if approvals is None:
+        approvals={a:{"source":u,"channels":[platform],"permission":"TEST ONLY"} for a,n,u,t in items}
     positions={u:i for i,(a,n,u,t) in enumerate(items)}
     def loader(url):
         i=positions[url]
@@ -131,11 +132,12 @@ class QualityTests(unittest.TestCase):
         next_photos=fixture_photos(slug,"instagram",slot,reel_histories={"instagram":prior})
         self.assertFalse({p.asin for p in first}&{p.asin for p in next_photos})
 
-    def test_customer_reported_merchant_links_excluded(self):
+    def test_unverified_merchant_or_variant_assets_excluded(self):
         slug="affordable-beauty-gift-sets-for-women"
         for channel in ("instagram","facebook","linkedin"):
-            picks=fixture_photos(slug,channel,"2026-12-28-am" if channel!="facebook" else "2026-12-29-pm",reel_histories={})
+            picks=fixture_photos(slug,channel,"2026-12-31-am" if channel!="facebook" else "2026-12-31-pm",reel_histories={},approvals=json.loads(MANIFEST.read_text()))
             self.assertEqual(len(picks),3)
             self.assertFalse({p.asin for p in picks}&MERCHANT_LINK_HOLDS)
+            self.assertEqual({p.asin for p in picks},{"B09QD29JRP","B07N74S6MZ","B0CHW268JT"})
 
 if __name__=="__main__": unittest.main()

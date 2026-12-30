@@ -2536,7 +2536,7 @@ export const guides: Guide[] = [
   "title": "Affordable Beauty Gift Sets for Women in India: 8 Thoughtful Ideas",
   "excerpt": "Compare eight thoughtful beauty gift sets for women in India, including Christmas, Secret Santa and New Year gifts: fragrance, bath and body, facial care, hair care and makeup.",
   "kind": "beauty",
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "readTime": "7 min read",
   "productAsins": [
     "B09QD29JRP",
@@ -2559,7 +2559,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "Last-minute Christmas and Secret Santa beauty gift ideas",
-      "body": "For a colleague or a Secret Santa exchange, a familiar bath-and-body set is often easier to choose than a specialised facial routine. For a close friend who enjoys discovering scents, compare the assorted Engage set with the Bella Vita duo, checking the exact fragrance notes and whether she likes them. If you know she already uses a particular shampoo and conditioner, a matched hair-care duo can be practical. If you do not know her skin or fragrance preferences, avoid a surprise multi-step active skincare kit."
+      "body": "For a colleague or a Secret Santa exchange, a familiar bath-and-body set is often easier to choose than a specialised facial routine. For a close friend who enjoys discovering scents, compare the assorted Engage set with the Bella Vita duo, checking the exact fragrance notes and whether she likes them. If she already enjoys a shampoo, conditioner and occasional mask routine, a coordinated hair-care kit can be practical. If you do not know her skin or fragrance preferences, avoid a surprise multi-step active skincare kit."
     },
     {
       "heading": "1. Lavender body care gift set",
@@ -2588,7 +2588,7 @@ export const guides: Guide[] = [
     },
     {
       "heading": "6. Shampoo and conditioner combo",
-      "body": "A matching hair care duo is a practical alternative to decorative hampers. Choose according to the recipient's existing hair care preferences and check the exact brand, pack sizes and ingredients.",
+      "body": "This linked kit includes shampoo, conditioner and a hair mask. Choose it for someone who enjoys a three-step hair routine; a simple wash-and-condition pair may be better for a minimalist routine.",
       "productAsin": "B0FSKGNCQB"
     },
     {

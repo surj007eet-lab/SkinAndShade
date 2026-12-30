@@ -83,10 +83,14 @@ def _visual_hash(im):
     # Exact normalized visual fingerprint eliminates copies at different sizes.
     return hashlib.sha256(im.resize((64,64),Image.Resampling.LANCZOS).tobytes()).hexdigest()
 
-# Customer-reported product buttons landed on Amazon's homepage on Dec 28.
-# The website uses alternate URLs, but exact merchant landing pages remain
-# unconfirmed. Keep these out of every social promotion until confirmed.
-MERCHANT_LINK_HOLDS = frozenset(("B09QD29JRP", "B07N74S6MZ", "B07DXVJSQ5"))
+# Dec 30: the three previously reported gift ASINs opened the exact Amazon.in
+# product pages via both untagged /dp/ and /gp/product/ routes; both Bryan &
+# Candy sets were in stock and their approved photos match the variants.
+# NutriGlow remains excluded: approved photo depicts a different facial kit.
+# Keratin's old approved photo depicts a different two-piece kit; its exact
+# merchant photo is website-only until cleared for social reuse. Engage's
+# listing opened but no available purchase control/stock was verified.
+MERCHANT_LINK_HOLDS = frozenset(("B07DXVJSQ5", "B0FSKGNCQB", "B0CSK7YP3H"))
 
 REEL_CHANNELS = ("instagram", "facebook")
 # Two complete calendar days plus the three latest Reels across both channels.

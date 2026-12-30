@@ -539,5 +539,26 @@
     "hook": "One statement outfit for NYE",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-30T13:01:01.312717+05:30"
+  },
+  "2026-12-30-pm": {
+    "campaign_revision": "2026-12-30-season-best-face-moisturizers-for-dry-skin-winter-india",
+    "slug": "best-face-moisturizers-for-dry-skin-winter-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Best Winter Face Moisturizer for Dry Skin in India: 7 Creams & Gels to Compare",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51WdNmu3y-L._SL1500_.jpg",
+      "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51M1FoB3qYL._SL1000_.jpg",
+      "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/615fFn0PrZL._SL1500_.jpg"
+    ],
+    "product_asins": [
+      "B07HQDXKW2",
+      "B0HBWXCGQS",
+      "B01HMLB0LW"
+    ],
+    "track": "season",
+    "hook": "Winter skin feeling dry?",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-30T18:19:22.716070+05:30"
   }
 }

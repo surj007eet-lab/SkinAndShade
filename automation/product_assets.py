@@ -93,10 +93,8 @@ def _visual_hash(im):
 MERCHANT_LINK_HOLDS = frozenset(("B07DXVJSQ5", "B0FSKGNCQB", "B0CSK7YP3H"))
 
 REEL_CHANNELS = ("instagram", "facebook")
-# Two complete calendar days plus the three latest Reels across both channels.
-# Previously unseen images and ASINs take precedence over visual rank.
-REEL_COOLDOWN_DAYS = 2
-RECENT_REEL_COUNT = 3
+# Strict freshness across both Reel ledgers: previously featured products and images
+# are ineligible until the owner explicitly authorizes a new rotation.
 
 def _reel_usage(platform, slot, history, reel_histories):
     if reel_histories is None:
@@ -116,7 +114,6 @@ def _reel_usage(platform, slot, history, reel_histories):
             if not (value.get("product_asins") or value.get("photo_sources")): continue
             records.append((key, value))
     records.sort(key=lambda kv:(kv[1].get("recorded_at",kv[0]),kv[0]),reverse=True)
-    cutoff = str(date.fromisoformat(slot[:10])-timedelta(days=REEL_COOLDOWN_DAYS))
     forbidden_asins=set()
     forbidden_images=set()
     last_asin={}
@@ -126,9 +123,8 @@ def _reel_usage(platform, slot, history, reel_histories):
         images={image_key(url) for url in record.get("photo_sources",[]) if url}
         for asin in asins: last_asin.setdefault(asin,key[:10])
         for image in images: last_image.setdefault(image,key[:10])
-        if key[:10] >= cutoff or i < RECENT_REEL_COUNT:
-            forbidden_asins.update(asins)
-            forbidden_images.update(images)
+        forbidden_asins.update(asins)
+        forbidden_images.update(images)
     return forbidden_asins,forbidden_images,last_asin,last_image
 
 def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None, history=None, reel_histories=None):

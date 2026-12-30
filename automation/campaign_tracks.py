@@ -98,6 +98,10 @@ def planned_slug(day, slot, platform):
     # Owner-authorized Dec 29 holiday getaway campaign; preserve the completed LinkedIn AM slot.
     if day == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
         return "winter-travel-accessories-for-women-india"
+    # Dec 31 gift Reel has only two never-featured approved products.
+    # A warm New Year gift is a relevant alternative; LinkedIn keeps beauty gifts.
+    if day == "2026-12-31" and platform == "instagram" and str(slot).endswith("-am"):
+        return "best-winter-jackets-for-women-india"
     if platform=="facebook" and day in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[day][0]
     return pair[0 if planned_track(day, slot, platform) == "occasion" else 1]
@@ -105,6 +109,8 @@ def planned_slug(day, slot, platform):
 def hook_for(day, slot, platform):
     if str(day) == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
         return "New Year getaway? Pack smart."
+    if str(day) == "2026-12-31" and platform == "instagram" and str(slot).endswith("-am"):
+        return "A warm, practical New Year gift?"
     if platform=="facebook" and str(day) in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[str(day)][1]
     table = OCCASION_HOOKS if planned_track(day, slot, platform) == "occasion" else SEASON_HOOKS

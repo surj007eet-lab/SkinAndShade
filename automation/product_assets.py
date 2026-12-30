@@ -90,7 +90,9 @@ def _visual_hash(im):
 # Keratin's old approved photo depicts a different two-piece kit; its exact
 # merchant photo is website-only until cleared for social reuse. Engage's
 # listing opened but no available purchase control/stock was verified.
-MERCHANT_LINK_HOLDS = frozenset(("B07DXVJSQ5", "B0FSKGNCQB", "B0CSK7YP3H"))
+# Dec 30 jacket fallback preflight: this coat opened its exact product page
+# but did not expose an available purchase control; withhold from promotion.
+MERCHANT_LINK_HOLDS = frozenset(("B07DXVJSQ5", "B0FSKGNCQB", "B0CSK7YP3H", "B0FKHL27DG"))
 
 REEL_CHANNELS = ("instagram", "facebook")
 # Strict freshness across both Reel ledgers: previously featured products and images

@@ -34,6 +34,8 @@ class QualityTests(unittest.TestCase):
             self.assertNotEqual(occasion,season)
             for platform in ("linkedin","instagram"):
                 expected_am=season if day=="2026-12-29" and platform=="instagram" else occasion
+                if day=="2026-12-31" and platform=="instagram":
+                    expected_am="best-winter-jackets-for-women-india"
                 self.assertEqual(planned_slug(day,day+"-am",platform),expected_am)
                 self.assertEqual(planned_slug(day,day+"-pm",platform),season)
                 self.assertEqual(planned_track(day,day+"-am",platform),"occasion")
@@ -45,7 +47,7 @@ class QualityTests(unittest.TestCase):
             # A guide may contain website-only products. Only exact social
             # permissions are candidates; production still rejects missing
             # editorial copy, recent products and insufficient decoded photos.
-            for platform,slug in (("instagram",occasion),("instagram",season),("facebook",fb)):
+            for platform,slug in (("instagram",planned_slug(day,day+"-am","instagram")),("instagram",season),("facebook",fb)):
                 approved=[asin for asin,_,source,_ in bare_products(slug)
                           if asin not in MERCHANT_LINK_HOLDS and approvals.get(asin,{}).get("source")==source
                           and platform in approvals[asin].get("channels",[]) and approvals[asin].get("permission")]

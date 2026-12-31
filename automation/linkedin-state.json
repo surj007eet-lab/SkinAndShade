@@ -560,5 +560,26 @@
     "hook": "Winter skin feeling dry?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-30T18:19:24.611709+05:30"
+  },
+  "2026-12-31-am": {
+    "campaign_revision": "2026-12-31-occasion-new-years-eve-party-outfits-women-india-2027",
+    "slug": "new-years-eve-party-outfits-women-india-2027",
+    "status": "attempted",
+    "post_id": "",
+    "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg",
+      "https://m.media-amazon.com/images/I/91BxiTPdnWL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/81d7rbOKAhL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0H6BX87C9",
+      "B083BWSPHP",
+      "B0CQ8GC7TC"
+    ],
+    "track": "occasion",
+    "hook": "What are you wearing for the 2027 countdown?",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-31T15:46:37.895179+05:30"
   }
 }

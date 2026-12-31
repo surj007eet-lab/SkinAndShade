@@ -581,5 +581,26 @@
     "hook": "What are you wearing for the 2027 countdown?",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-31T15:46:39.787269+05:30"
+  },
+  "2026-12-31-pm": {
+    "campaign_revision": "2026-12-31-season-fleece-lined-winter-leggings-stockings-for-women-india",
+    "slug": "fleece-lined-winter-leggings-stockings-for-women-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Fleece-Lined Leggings and Winter Stockings for Women in India",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/51r7FP5Ht9L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/81cVr3bu8hL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/71XL9aAnHoL._AC_AIweblab1392912,T3_FMavif_SF1018.5,1056.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0DS2SLBKC",
+      "B0HR4GZWQ2",
+      "B0DHGLHCGB"
+    ],
+    "track": "season",
+    "hook": "Style your NYE dress with warm winter tights",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2026-12-31T18:35:20.818927+05:30"
   }
 }

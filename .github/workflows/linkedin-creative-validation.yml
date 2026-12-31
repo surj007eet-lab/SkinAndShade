@@ -45,7 +45,9 @@ jobs:
           photos=fixture_photos(SLUG,'linkedin',SLOT)
           url='https://skinandshade.shop/guides/'+SLUG
           caption=product_caption(SLUG,url,SLOT,'linkedin',photos)
-          assert 'utm_source=linkedin' in caption and 'affiliate links' in caption
+          assert 'utm_source=linkedin' in caption, 'Missing LinkedIn attribution'
+          assert caption.startswith('Affiliate: We may earn a commission from purchases through our website.'), 'Missing approved caption disclosure'
+          assert 'amazon.in/' not in caption and 'skinandshade.shop/guides/' in caption, 'Social destination must be website-first'
           (p/'TEST-ONLY-caption.txt').write_text(caption)
           render_linkedin(SLUG,entries[SLUG],p/'TEST-ONLY-layout.jpg',SLOT,photos=photos)
           print('Fixture preview only; publication never attempted')

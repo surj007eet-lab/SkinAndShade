@@ -95,8 +95,9 @@ def _visual_hash(im):
 MERCHANT_LINK_HOLDS = frozenset(("B07DXVJSQ5", "B0FSKGNCQB", "B0CSK7YP3H", "B0FKHL27DG"))
 
 REEL_CHANNELS = ("instagram", "facebook")
-# Strict freshness across both Reel ledgers: previously featured products and images
-# are ineligible until the owner explicitly authorizes a new rotation.
+# Owner rotation change, 31 Dec 2026: occasion uses unused products; seasonal
+# IG/LinkedIn can rotate existing inventory, prioritizing never-used and oldest.
+# Facebook retains its existing strict Reel policy.
 
 def _reel_usage(platform, slot, history, reel_histories):
     if reel_histories is None:
@@ -132,12 +133,20 @@ def _reel_usage(platform, slot, history, reel_histories):
 def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None, history=None, reel_histories=None):
     approved = json.loads(MANIFEST.read_text()) if approvals is None else approvals
     visual = platform in REEL_CHANNELS
+    rotation = platform in ("instagram", "linkedin") and slot.endswith("-pm")
+    occasion = platform in ("instagram", "linkedin") and slot.endswith("-am")
     if visual:
         forbidden_asins,forbidden_images,last_asin,last_image=_reel_usage(platform,slot,history,reel_histories)
     if history is None:
         state = ROOT / "automation" / (platform+"-state.json")
         history=json.loads(state.read_text()) if state.exists() else {}
     prior = [v for k,v in sorted(history.items(),reverse=True) if k < slot and v.get("status")=="published"]
+    own_used = {a for k,v in history.items() if k < slot and v.get("status") in ("published","attempted") for a in v.get("product_asins",[])}
+    own_images = {image_key(u) for k,v in history.items() if k < slot and v.get("status") in ("published","attempted") for u in v.get("photo_sources",[]) if u}
+    own_last = {}
+    for k,v in sorted(history.items(),reverse=True):
+        if k < slot and v.get("status") in ("published","attempted"):
+            for a in v.get("product_asins",[]): own_last.setdefault(a,k[:10])
     previous_sets = [set(x.get("product_asins",[])) for x in prior[:6]]
     # Avoid the same exact product set on another channel on the same date,
     # if a different eligible set exists. Composition is also channel-specific.
@@ -157,14 +166,18 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
         record=approved.get(asin,{})
         if asin in MERCHANT_LINK_HOLDS or record.get("source")!=source or platform not in record.get("channels",[]) or not record.get("permission"):
             continue
-        if visual and (asin not in EDITORIAL or asin in forbidden_asins or image_key(source) in forbidden_images):
+        if visual and asin not in EDITORIAL:
+            continue
+        if visual and not rotation and (asin in forbidden_asins or image_key(source) in forbidden_images):
+            continue
+        if occasion and (asin in own_used or image_key(source) in own_images):
             continue
         candidates.append((asin,name,source,note))
     seed=lambda asin: hashlib.sha256((platform+slot+asin).encode()).hexdigest()
     if visual:
         candidates.sort(key=lambda p:(max(last_asin.get(p[0],""),last_image.get(image_key(p[2]),"")),visual_rank(slug,p[0]),seed(p[0])))
     else:
-        candidates.sort(key=lambda p:(seen_counts.get(p[0],0),seed(p[0])))
+        candidates.sort(key=lambda p:(own_last.get(p[0],""),seen_counts.get(p[0],0),seed(p[0])))
     photos=[]; urls=set(); hashes=set()
     for asin,name,source,note in candidates:
         key=image_key(source)
@@ -176,9 +189,9 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
         if fp in hashes: continue
         photos.append(ProductPhoto(asin,name,source,note,im,fp)); urls.add(key); hashes.add(fp)
     if len(photos)<count:
-        reason="fresh, cross-channel social-cleared" if visual else "distinct social-cleared"
+        reason="fresh, cross-channel social-cleared" if visual and not rotation else "distinct social-cleared"
         raise RuntimeError(f"Slot held: need {count} {reason} photos for {slug}; found {len(photos)}")
-    if visual:
+    if visual and not rotation:
         # The shared workflow concurrency group serializes the production
         # selection/publish/ledger write. FB also uses a distinct lead order.
         chosen=photos[:count]
@@ -191,14 +204,17 @@ def select_photos(slug, platform, slot, count=3, *, loader=_load, approvals=None
         return rank
     # No repeated product within a Reel; choose a fresh hero and different set.
     import itertools
+    def last_used(p):
+        return max(own_last.get(p.asin,""),last_asin.get(p.asin,"") if visual else "",last_image.get(image_key(p.source),"") if visual else "")
     combos=sorted(itertools.combinations(photos,count),key=lambda combo:(
+        tuple(sorted((last_used(p) for p in combo),reverse=True)),
         set(p.asin for p in combo) in other_sets,
         sum(platform_rank(p.asin) for p in combo) if visual else 0,
-        sum(seen_counts.get(p.asin,0) for p in combo) if visual else 0))
+        sum(seen_counts.get(p.asin,0) for p in combo)))
 
     for combo in combos:
         if set(p.asin for p in combo) in previous_sets: continue
-        order=sorted(combo,key=lambda p:(p.asin in recent_heroes,platform_rank(p.asin),seen_counts.get(p.asin,0),seed(p.asin)) if visual else (p.asin in recent_heroes,seen_counts.get(p.asin,0),seed(p.asin)))
+        order=sorted(combo,key=lambda p:(p.asin in recent_heroes,last_used(p),platform_rank(p.asin),seen_counts.get(p.asin,0),seed(p.asin)) if visual else (p.asin in recent_heroes,last_used(p),seen_counts.get(p.asin,0),seed(p.asin)))
         if order[0].asin in recent_heroes: continue
         return order
     raise RuntimeError("Slot held: recent creative product set/hero would repeat; add a fresh approved asset")

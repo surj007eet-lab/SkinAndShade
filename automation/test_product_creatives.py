@@ -4,7 +4,7 @@ import json
 import tempfile
 import unittest
 from PIL import Image, ImageDraw
-from automation.campaign_tracks import TRACK_PLAN, FACEBOOK_GUIDE_OVERRIDES, planned_track, planned_slug
+from automation.campaign_tracks import TRACK_PLAN, FACEBOOK_GUIDE_OVERRIDES, INSTAGRAM_AM_OVERRIDES, planned_track, planned_slug
 from automation.product_assets import bare_products, select_photos, image_key, MERCHANT_LINK_HOLDS, MANIFEST
 from automation.product_layout import reel_frame, linkedin_frame
 from automation.product_caption import product_caption
@@ -33,7 +33,7 @@ class QualityTests(unittest.TestCase):
         for day,(occasion,season) in TRACK_PLAN.items():
             self.assertNotEqual(occasion,season)
             for platform in ("linkedin","instagram"):
-                expected_am=season if day=="2026-12-29" and platform=="instagram" else occasion
+                expected_am=INSTAGRAM_AM_OVERRIDES[day][0] if day in INSTAGRAM_AM_OVERRIDES and platform=="instagram" else occasion
                 self.assertEqual(planned_slug(day,day+"-am",platform),expected_am)
                 self.assertEqual(planned_slug(day,day+"-pm",platform),season)
                 self.assertEqual(planned_track(day,day+"-am",platform),"occasion")

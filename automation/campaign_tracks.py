@@ -80,6 +80,14 @@ FACEBOOK_GUIDE_OVERRIDES = {
     "2027-01-09": ("best-body-lotions-for-dry-skin-in-winter-india", "Winter body-care picks"),
 }
 
+# The original NYE guide has fewer than three unused Reel picks. The
+# earlier verified jacket fallback was lost during a later calendar edit.
+# Preserve the NYE LinkedIn post and tonight's separate winter-tights slot.
+INSTAGRAM_AM_OVERRIDES = {
+    "2026-12-29": ("winter-travel-accessories-for-women-india", "New Year getaway? Pack smart."),
+    "2026-12-31": ("best-winter-jackets-for-women-india", "Cold rooftop countdown? Layer up."),
+}
+
 def planned_track(day, slot, platform):
     day = str(day)
     if platform == "facebook":
@@ -95,16 +103,15 @@ def planned_slug(day, slot, platform):
     pair = TRACK_PLAN.get(day)
     if not pair:
         raise RuntimeError("No dated occasion/season plan; hold slot for research")
-    # Owner-authorized Dec 29 holiday getaway campaign; preserve the completed LinkedIn AM slot.
-    if day == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
-        return "winter-travel-accessories-for-women-india"
+    if day in INSTAGRAM_AM_OVERRIDES and platform == "instagram" and str(slot).endswith("-am"):
+        return INSTAGRAM_AM_OVERRIDES[day][0]
     if platform=="facebook" and day in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[day][0]
     return pair[0 if planned_track(day, slot, platform) == "occasion" else 1]
 
 def hook_for(day, slot, platform):
-    if str(day) == "2026-12-29" and platform == "instagram" and str(slot).endswith("-am"):
-        return "New Year getaway? Pack smart."
+    if str(day) in INSTAGRAM_AM_OVERRIDES and platform == "instagram" and str(slot).endswith("-am"):
+        return INSTAGRAM_AM_OVERRIDES[str(day)][1]
     if platform=="facebook" and str(day) in FACEBOOK_GUIDE_OVERRIDES:
         return FACEBOOK_GUIDE_OVERRIDES[str(day)][1]
     table = OCCASION_HOOKS if planned_track(day, slot, platform) == "occasion" else SEASON_HOOKS

@@ -564,8 +564,8 @@
   "2026-12-31-am": {
     "campaign_revision": "2026-12-31-occasion-new-years-eve-party-outfits-women-india-2027",
     "slug": "new-years-eve-party-outfits-women-india-2027",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7544345773249982465",
     "title": "New Year's Eve Party Outfits for Women in India: 10 Picks to Welcome 2027",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/A1riLD7RNhL._SX679_.jpg",
@@ -580,6 +580,6 @@
     "track": "occasion",
     "hook": "What are you wearing for the 2027 countdown?",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-31T15:46:37.895179+05:30"
+    "recorded_at": "2026-12-31T15:46:39.787269+05:30"
   }
 }

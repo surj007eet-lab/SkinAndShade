@@ -585,8 +585,8 @@
   "2026-12-31-pm": {
     "campaign_revision": "2026-12-31-season-fleece-lined-winter-leggings-stockings-for-women-india",
     "slug": "fleece-lined-winter-leggings-stockings-for-women-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7544388232277422080",
     "title": "Fleece-Lined Leggings and Winter Stockings for Women in India",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/51r7FP5Ht9L._AC_AIweblab1392912,T3_FMavif_SF1018.5,1018.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -601,6 +601,6 @@
     "track": "season",
     "hook": "Style your NYE dress with warm winter tights",
     "creative_version": "product-first-v3",
-    "recorded_at": "2026-12-31T18:35:20.818927+05:30"
+    "recorded_at": "2026-12-31T18:35:22.866641+05:30"
   }
 }

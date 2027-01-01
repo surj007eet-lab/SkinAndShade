@@ -623,5 +623,26 @@
     "hook": "Winter celebrations? Dress for the venue.",
     "creative_version": "product-first-v3",
     "recorded_at": "2027-01-01T15:42:28.984129+05:30"
+  },
+  "2027-01-01-pm": {
+    "campaign_revision": "2027-01-01-season-winter-office-outfits-for-women-india",
+    "slug": "winter-office-outfits-for-women-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Winter Office Wear for Women in India (2027): 5 Stylish Outfit Ideas & Shopping Guide",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/51nWNVlu2uL._AC_AIweblab1392912,T3_FMavif_SF879.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/81KYq4sh5kL.jpg",
+      "https://m.media-amazon.com/images/I/61vsEskgFkL._AC_AIweblab1392912,T3_FMavif_SF979.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0HMHYXMQB",
+      "B0HQJDHMJ2",
+      "B0CS9XPGF5"
+    ],
+    "track": "season",
+    "hook": "Warm looks for the office",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2027-01-01T18:21:53.589177+05:30"
   }
 }

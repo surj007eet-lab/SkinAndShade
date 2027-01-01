@@ -602,5 +602,26 @@
     "hook": "Style your NYE dress with warm winter tights",
     "creative_version": "product-first-v3",
     "recorded_at": "2026-12-31T18:35:22.866641+05:30"
+  },
+  "2027-01-01-am": {
+    "campaign_revision": "2027-01-01-occasion-elegant-wedding-guest-outfits",
+    "slug": "elegant-wedding-guest-outfits",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Winter Wedding Outfits for Women in India: 11 Guest Looks",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/91IwtCzR+5L._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/614z0CvW81L._AC_AIweblab1392912,T3_FMavif_SF988.5,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/712MFsWiLdL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0CDQBG1BV",
+      "B0HTV5FDND",
+      "B0FFBL5S74"
+    ],
+    "track": "occasion",
+    "hook": "Winter celebrations? Dress for the venue.",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2027-01-01T15:42:27.219433+05:30"
   }
 }

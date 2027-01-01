@@ -1355,10 +1355,11 @@ export const guides: Guide[] = [
 },
 {
   "slug": "winter-office-outfits-for-women-india",
-  "title": "Winter Office Wear for Women in India (2026): 5 Stylish Outfit Ideas & Shopping Guide",
+  "title": "Winter Office Wear for Women in India (2027): 5 Stylish Outfit Ideas & Shopping Guide",
   "excerpt": "Dress for chilly commutes and warm offices with five practical outfit ideas, plus eight new workwear finds: cardigans, blazers, smart-casual tops and winter clothing.",
   "kind": "fashion",
-  "updated": "2026-12-13",
+  "published": "2026-12-13",
+  "updated": "2027-01-01",
   "readTime": "9 min read",
   "productAsins": [],
   "related": [
@@ -1367,7 +1368,10 @@ export const guides: Guide[] = [
     "best-winter-jackets-for-women-india",
     "best-thermal-wear-for-women-india"
   ],
-  "sources": [],
+  "sources": [
+    {"title": "Ahujasons: Lohri outfit ideas for women", "url": "https://www.ahujasons.com/blogs/blog/lohri-outfit-ideas-for-women-suits-shawls-gifts"},
+    {"title": "The Front Row Couture: Lohri dressing for women", "url": "https://thefrontrowcouture.in/blogs/news/lohri-dress-for-women"}
+  ],
   "blocks": [
     {
       "body": "Cold mornings and warmer offices make winter dressing tricky. Build a few repeatable outfits around removable layers, and choose the right pieces for your dress code. Explore five practical outfit ideas for Indian workplaces and eight additional shopping finds for winter office wear."
@@ -1427,6 +1431,14 @@ export const guides: Guide[] = [
     {
       "heading": "Pivl — Full Sleeve Cardigan Sweater",
       "body": "Button-front cardigan with full sleeves, based on the supplied product description. Layer over a shirt or kurta; check neckline, size and care instructions."
+    },
+    {
+      "heading": "Office Lohri celebration: three desk-to-evening outfit formulas",
+      "body": "For a community or workplace Lohri gathering, use one festive detail rather than a complete costume change. Formal office: ivory collared shirt, tailored dark trousers and a camel or charcoal coat; after work, swap a plain scarf for a colourful embroidered stole. Indian smart casual: straight jewel-tone kurta, fitted base layer and simple straight pants, with closed flats and a removable knit. Casual office: cream fine-knit top, dark trousers and a wine or mustard cardigan, finished with one pair of festive earrings. Keep loose scarves and dupattas secured well away from a bonfire, and wear suitable closed footwear if celebrating outdoors."
+    },
+    {
+      "heading": "Choose one layer according to your workday",
+      "body": "If the commute is the coldest part, put your money into a properly fitting outer layer that works over both a shirt and a kurta. If the desk is the coldest part, prioritise a removable fine-knit cardigan rather than a heavy coat. For a client-facing day, choose a structured blazer with room for a thin thermal underneath. For a January evening event, carry a compact removable warm layer rather than buying a second festive outfit. Reuse the same neutral trousers and shoes across these looks."
     },
     {
       "heading": "How to build a winter workwear capsule on a budget",

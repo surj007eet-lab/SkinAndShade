@@ -669,8 +669,8 @@
   "2027-01-02-pm": {
     "campaign_revision": "2027-01-02-season-winter-office-outfits-for-women-india",
     "slug": "winter-office-outfits-for-women-india",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7545115247263690752",
     "title": "Winter Office Wear for Women in India (2027): 5 Stylish Outfit Ideas & Shopping Guide",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/A1hK+kya5PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -685,6 +685,6 @@
     "track": "season",
     "hook": "Warm looks for the office",
     "creative_version": "product-first-v3",
-    "recorded_at": "2027-01-02T18:44:14.515051+05:30"
+    "recorded_at": "2027-01-02T18:44:16.726952+05:30"
   }
 }

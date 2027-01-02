@@ -76,6 +76,9 @@
 
 
 ## Reader-first editorial quality — owner correction 28 December 2026 IST
+
+- Shopping-guide publication gate (owner correction 2 January 2027 IST): each featured, approved product must have its exact authorized product photo immediately after its product description and its matching website-tagged Amazon button. Use the current Product Bank G/H/I and reconcile the ASIN with the website tag before publishing; do not reuse stale links or infer specifications. Verify each image and button on the deployed article and record publication. If a product cannot be verified, use another eligible product or explicitly report the shopping guide incomplete rather than silently shipping an image/link-free shopping article. Preserve website disclosure, no-price policy and existing publishing schedules.
+
 - Write useful, specific editorial advice that visitors would want to save or share. Fashion guides should offer concrete outfit combinations, colour and texture pairings, neckline/silhouette advice, occasion-specific styling, and how to coordinate featured products. Beauty guides should provide practical, evidence-based comparisons and routines focused on the reader's real decision. Explain why a recommendation works and when an alternative is more suitable.
 - Remove generic filler such as measuring phones, checking delivery PIN codes, checking a product listing or trying shoes at home as standalone editorial sections. Keep a concise product-specific fit, material, ingredient, or limitation note only when it teaches a meaningful distinction or avoids a real problem. Preserve accurate availability caveats, disclosures, authorized images, verified affiliate URLs and no-price policy. Do not invent review evidence or personal testing. Before publishing, review each paragraph for its specific value and replace repetitive, obvious shopping reminders with practical, original guidance.
 

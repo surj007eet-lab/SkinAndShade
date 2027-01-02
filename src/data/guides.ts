@@ -11,6 +11,73 @@ const sunscreenSource = { title: "AAD: How to select sunscreen", url: "https://w
 const oilySource = { title: "AAD: How to control oily skin", url: "https://www.aad.org/public/everyday-care/skin-care-basics/dry/oily-skin" };
 export const guides: Guide[] = [
 {
+  "slug": "lohri-makar-sankranti-pongal-outfit-ideas-women-2027",
+  "title": "Lohri, Makar Sankranti & Pongal Outfit Ideas for Women (2027)",
+  "excerpt": "Three harvest festivals, three beautiful ways to dress: colourful Phulkari for Lohri, easy ethnic layers for Sankranti and elegant sarees for Pongal. Build a complete festive look with practical colour, fabric and accessory pairings.",
+  "kind": "fashion",
+  "published": "2027-01-02",
+  "updated": "2027-01-02",
+  "readTime": "6 min read",
+  "productAsins": [],
+  "related": [
+    "womens-fashion-accessories-india-everyday-style",
+    "elegant-wedding-guest-outfits",
+    "winter-layering-without-bulk",
+    "winter-office-outfits-for-women-india"
+  ],
+  "sources": [
+    {
+      "title": "Teevra: handloom saree ideas for Pongal and Makar Sankranti",
+      "url": "https://teevradelhi.in/what-to-wear-for-pongal/"
+    },
+    {
+      "title": "TiaBow: regional harvest-festival outfit traditions",
+      "url": "https://www.tiabow.com/journal/what-to-wear-for-lohri-makar-sankranti-pongal"
+    },
+    {
+      "title": "The Silk Trend: winter layers and festive colour inspiration",
+      "url": "https://www.thesilktrend.com/post/lohri-pongal-makar-sankranti-outfits"
+    }
+  ],
+  "blocks": [
+    {
+      "body": "January's harvest celebrations are an invitation to dress with colour, warmth and personality. A Punjabi bonfire, a rooftop kite celebration and a Tamil family gathering each call for a different approach. Instead of buying a completely new wardrobe for every occasion, start with pieces you love and change the drape, texture or jewellery. Here are three complete outfit formulas, plus smaller details that make each feel considered."
+    },
+    {
+      "heading": "Lohri: make the dupatta the star",
+      "body": "For a bonfire evening, pair a plain black, navy or deep green straight kurta with a multicoloured Phulkari-style dupatta and tonal straight trousers. The embroidery becomes the focus while the solid fabric keeps the silhouette clean. A warm base layer underneath a roomy kurta helps preserve the look without burying the colour under a heavy coat. Try antique-gold earrings and flat embroidered juttis; avoid a necklace competing with the border."
+    },
+    {
+      "heading": "A warmer Lohri look for an outdoor celebration",
+      "body": "A rust-orange, maroon or plum kurta set looks especially lovely against warm evening light. If you choose velvet, keep your scarf less shiny so the textures complement rather than compete. A patterned stole can bring depth to a simple embroidered neckline; choose one colour within the stole and repeat it in your earrings or shoes. For time near a bonfire, secure loose scarf ends and stay a safe distance from flames."
+    },
+    {
+      "heading": "Makar Sankranti: bright colours and easy movement",
+      "body": "For a daytime gathering or Uttarayan rooftop, choose a mustard or sunshine-yellow kurta, a deep teal or green dupatta and straight ankle-length trousers. Keep the drape compact so your hands remain free. A flat embroidered jutti brings festive detail without needing a heavy outfit. In Maharashtra, a black saree is a familiar Sankranti choice in some families: a gold border and a pop of colour at the blouse can make it feel festive without introducing too many tones."
+    },
+    {
+      "heading": "Pongal: a graceful saree or cotton kurta",
+      "body": "For a family Pongal celebration, try a cream saree with a gold border or a traditional silk saree in leaf green, turmeric yellow or deep maroon. A contrasting blouse adds definition; jasmine and small gold-tone earrings are a beautiful finishing combination. If you prefer a kurta, choose a breathable woven cotton or a cotton-silk blend and pair it with cream trousers. A simple low bun makes the neckline and border visible without overpowering the outfit."
+    },
+    {
+      "heading": "Five pieces that can change your existing festive wardrobe",
+      "body": "A colourful Phulkari dupatta instantly refreshes a plain kurta. A rust-toned embroidered kurta set can stand alone for a family meal. A patterned stole works as a removable winter layer. Floral embroidered flats can add colour to a neutral outfit. Ornate gold-tone drop earrings work best with simple necklines; for a Pongal look with a rich silk border, smaller earrings may be a more balanced option. Choose just one or two accents for each outfit."
+    },
+    {
+      "heading": "How to coordinate accessories without overdoing the look",
+      "body": "Pick one hero: a heavily embroidered dupatta, a rich saree border or statement earrings. If your dupatta is bright and multicoloured, use quiet footwear and repeat one of its colours in the kurta. If your outfit is nearly monochrome, embroidered flats and earrings can introduce detail. When the blouse or neckline is already intricate, avoid a chunky necklace; the open space is part of the styling."
+    },
+    {
+      "heading": "One festive wardrobe, three different outfits",
+      "body": "Start with a plain dark kurta and a neutral straight trouser. For Lohri, add a colourful dupatta and warm stole; for Sankranti, switch to a compact yellow or teal drape and flat footwear. For Pongal, switch the kurta to cream and keep jewellery minimal, or bring out a favourite saree. The trick is to vary the focal colour and texture, rather than repeat every accessory."
+    },
+    {
+      "heading": "Frequently asked questions",
+      "body": "Can you wear a saree for Lohri? Yes: choose an easy drape with a suitable warm layer for an evening outdoors. What colours work for Sankranti? Mustard, yellow and teal are cheerful daytime options; black sarees are a tradition in some Maharashtrian celebrations. Is silk essential for Pongal? No: silk is a lovely festive option, while cotton and cotton-silk offer practical alternatives for a long daytime gathering. Local traditions and personal preferences vary."
+    }
+  ]
+},
+{
   "slug": "new-year-party-accessories-for-women-india",
   "title": "New Year Party Accessories for Women in India: 7 Clutches, Jewellery & Footwear Picks",
   "excerpt": "Seven party accessories to transform a black dress, saree, neutral outfit or festive look into a polished New Year dinner or wedding outfit. Find the right clutch, jewellery and footwear for your style.",

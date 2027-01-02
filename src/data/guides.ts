@@ -1102,10 +1102,10 @@ export const guides: Guide[] = [
 },
 {
   "slug": "best-thermal-wear-for-women-india",
-  "title": "7 Best Thermal Wear Options for Women in India (2026): Stay Warm Without Bulky Layers",
+  "title": "7 Best Thermal Wear Options for Women in India (2027): Stay Warm Without Bulky Layers",
   "excerpt": "Cold mornings and chilly commutes? Compare seven women's thermal innerwear options for Indian winters, including full-sleeve tops, three-quarter sleeves and a complete thermal set.",
   "kind": "fashion",
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "readTime": "6 min read",
   "productAsins": [],
   "related": [
@@ -1113,10 +1113,15 @@ export const guides: Guide[] = [
     "winter-layering-without-bulk",
     "best-winter-jackets-for-women-india"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "House of Daisy: Lohri 2027 styling and winter layers",
+      "url": "https://www.daisyfashion.in/blogs/blog/what-to-wear-for-lohri-2027"
+    }
+  ],
   "blocks": [
     {
-      "body": "Getting ready for work or college on a chilly December morning can feel like a choice between staying warm and looking neat. A thermal base layer helps you build an outfit with fewer bulky pieces. The trick is to match sleeve length, coverage and fit to your routine. These seven shopping options cover different needs, from everyday tops to a complete thermal set."
+      "body": "Getting ready for work or college on a chilly January morning can feel like a choice between staying warm and looking neat. A thermal base layer helps you build an outfit with fewer bulky pieces. The trick is to match sleeve length, coverage and fit to your routine. These seven shopping options cover different needs, from everyday tops to a complete thermal set."
     },
     {
       "heading": "How to choose thermal innerwear for Indian winters",
@@ -1166,8 +1171,12 @@ export const guides: Guide[] = [
       "body": "Start with a low-neck thermal that stays hidden beneath the outer garment. Add a shirt or kurta and a removable cardigan or coat. For trousers, choose a base layer that does not bunch at the knees or waistband. Try sitting and walking before leaving home. Read our winter office outfit guide for more styling ideas."
     },
     {
-      "heading": "Can you find women's thermal wear under ₹1,000?",
-      "body": "Use ₹1,000 as a shopping budget rather than a guaranteed price. Compare the cost of a single upper against a complete set, including delivery. Size and colour can affect the price. Check current prices on Amazon using the product buttons below."
+      "heading": "Three ways to layer thermals under festive Indian outfits",
+      "body": "For a straight kurta and cigarette pants, choose a low-neck, three-quarter-sleeve top that stays inside the neckline and cuffs; add a plain wool-blend shawl over embroidery for contrast. For an outdoor Lohri gathering, choose a full set under a roomy velvet-look kurta and straight trousers, then use a removable layer in a complementary colour. For an indoor celebration with a fitted Anarkali, choose a sleeveless or thin low-neck base so the bodice and sleeves do not pull; carry a warm wrap for the journey. Keep trailing scarves and dupattas secured and away from open flames."
+    },
+    {
+      "heading": "How to stop thermal layers showing or bunching",
+      "body": "Match the base layer to the cut of the outfit: a V-neck top beneath a V-neck knit, a three-quarter sleeve beneath a shorter kurta sleeve, and a smooth waistband beneath slim trousers. If a fitted outer layer pulls at the shoulders or waist, choose a lighter base or roomier outer garment rather than sizing down the thermal. A full set is useful for a prolonged outdoor event, but separates are easier to remove when moving indoors."
     },
     {
       "heading": "How should you wash thermal innerwear?",

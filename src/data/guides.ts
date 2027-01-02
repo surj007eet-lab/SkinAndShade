@@ -60,8 +60,33 @@ export const guides: Guide[] = [
       "body": "For a family Pongal celebration, try a cream saree with a gold border or a traditional silk saree in leaf green, turmeric yellow or deep maroon. A contrasting blouse adds definition; jasmine and small gold-tone earrings are a beautiful finishing combination. If you prefer a kurta, choose a breathable woven cotton or a cotton-silk blend and pair it with cream trousers. A simple low bun makes the neckline and border visible without overpowering the outfit."
     },
     {
-      "heading": "Five pieces that can change your existing festive wardrobe",
-      "body": "A colourful Phulkari dupatta instantly refreshes a plain kurta. A rust-toned embroidered kurta set can stand alone for a family meal. A patterned stole works as a removable winter layer. Floral embroidered flats can add colour to a neutral outfit. Ornate gold-tone drop earrings work best with simple necklines; for a Pongal look with a rich silk border, smaller earrings may be a more balanced option. Choose just one or two accents for each outfit."
+      "heading": "Five festive pieces to complete your outfit",
+      "body": "Use these pieces as individual accents for a complete harvest-festival look rather than wearing every decorative accessory together."
+    },
+    {
+      "heading": "1. Weavers Villa multicolour Phulkari dupatta",
+      "body": "A vivid geometric embroidery design adds festive colour to a plain black or deep green suit. Let the dupatta be the focus and keep other accessories subtle.",
+      "fashionPickAsin": "B0C59BXJS2"
+    },
+    {
+      "heading": "2. Rust-orange embroidered kurta set",
+      "body": "The rich rust shade and embroidered neckline work beautifully with antique-gold jewellery. Add a coordinated wrap for an outdoor evening.",
+      "fashionPickAsin": "B0DRKC3113"
+    },
+    {
+      "heading": "3. Pashmoda patterned Jamawar-style shawl",
+      "body": "The dark base and rust-toned pattern add texture to a plain kurta or a solid saree. Drape over one shoulder to keep the embroidery visible.",
+      "fashionPickAsin": "B07TVFFPRB"
+    },
+    {
+      "heading": "4. Floral embroidered ethnic juttis",
+      "body": "The floral embroidery adds a playful accent to solid trousers or a kurta; a flat silhouette complements daytime festive outfits.",
+      "fashionPickAsin": "B0GHRGBPTT"
+    },
+    {
+      "heading": "5. Rubans gold-tone statement jhumka earrings",
+      "body": "The ornate gold-tone design brings a festive finish to a simple kurta or saree; skip a heavy necklace to let the earrings stand out.",
+      "fashionPickAsin": "B0D6GM9ZXZ"
     },
     {
       "heading": "How to coordinate accessories without overdoing the look",
@@ -74,6 +99,49 @@ export const guides: Guide[] = [
     {
       "heading": "Frequently asked questions",
       "body": "Can you wear a saree for Lohri? Yes: choose an easy drape with a suitable warm layer for an evening outdoors. What colours work for Sankranti? Mustard, yellow and teal are cheerful daytime options; black sarees are a tradition in some Maharashtrian celebrations. Is silk essential for Pongal? No: silk is a lovely festive option, while cotton and cotton-silk offer practical alternatives for a long daytime gathering. Local traditions and personal preferences vary."
+    }
+  ],
+  "inlineFashionPicks": true,
+  "fashionPicks": [
+    {
+      "name": "Weavers Villa multicolour Phulkari dupatta",
+      "benefit": "A vivid geometric embroidery design adds festive colour to a plain black or deep green suit. Let the dupatta be the focus and keep other accessories subtle.",
+      "check": "Check the selected colour and border design, and follow the listing’s care instructions.",
+      "bestFor": "Lohri bonfire and Punjabi festive styling",
+      "url": "https://www.amazon.in/dp/B0C59BXJS2?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71oeTpKBI5L._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "Rust-orange embroidered kurta set",
+      "benefit": "The rich rust shade and embroidered neckline work beautifully with antique-gold jewellery. Add a coordinated wrap for an outdoor evening.",
+      "check": "Compare the exact set contents, material and measurements in the selected variant.",
+      "bestFor": "Lohri dinner and winter family gatherings",
+      "url": "https://www.amazon.in/dp/B0DRKC3113?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61879Khh7aL._AC_UL900_SY900_QL70_.jpg"
+    },
+    {
+      "name": "Pashmoda patterned Jamawar-style shawl",
+      "benefit": "The dark base and rust-toned pattern add texture to a plain kurta or a solid saree. Drape over one shoulder to keep the embroidery visible.",
+      "check": "Confirm the composition and care instructions of the selected shawl.",
+      "bestFor": "Chilly festive evenings",
+      "url": "https://www.amazon.in/dp/B07TVFFPRB?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91CctUp-k8L._SL1500_.jpg"
+    },
+    {
+      "name": "Floral embroidered ethnic juttis",
+      "benefit": "The floral embroidery adds a playful accent to solid trousers or a kurta; a flat silhouette complements daytime festive outfits.",
+      "check": "Check the selected size, fit and sole construction.",
+      "bestFor": "Sankranti gatherings and ethnic outfits",
+      "url": "https://www.amazon.in/dp/B0GHRGBPTT?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/I/91cGW9NQi4L._AC_AIweblab1392912,T4_FMavif_SF1042.5,868.5_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    },
+    {
+      "name": "Rubans gold-tone statement jhumka earrings",
+      "benefit": "The ornate gold-tone design brings a festive finish to a simple kurta or saree; skip a heavy necklace to let the earrings stand out.",
+      "check": "Check the fastening, dimensions and metal details on the exact listing.",
+      "bestFor": "Lohri, Sankranti and Pongal festive outfits",
+      "url": "https://www.amazon.in/dp/B0D6GM9ZXZ?tag=skinandshadeweb-21",
+      "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61iMV4vWbwL._AC_UL900_SY900_QL70_.jpg"
     }
   ]
 },

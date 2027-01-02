@@ -648,8 +648,8 @@
   "2027-01-02-am": {
     "campaign_revision": "2027-01-02-occasion-elegant-wedding-guest-outfits",
     "slug": "elegant-wedding-guest-outfits",
-    "status": "attempted",
-    "post_id": "",
+    "status": "published",
+    "post_id": "urn:li:share:7545089402411077632",
     "title": "Winter Wedding Outfits for Women in India: 11 Guest Looks",
     "photo_sources": [
       "https://m.media-amazon.com/images/I/61CSrXLy7oL._AC_AIweblab1392912,T3_FMavif_SF879.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
@@ -664,6 +664,6 @@
     "track": "occasion",
     "hook": "Winter wedding guest looks",
     "creative_version": "product-first-v3",
-    "recorded_at": "2027-01-02T17:01:32.911902+05:30"
+    "recorded_at": "2027-01-02T17:01:35.086554+05:30"
   }
 }

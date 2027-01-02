@@ -6,6 +6,7 @@ import { AFFILIATE_TAG, amazonUrl } from "./products";
 // collection; never copy a pending or rejected bank row into a shopping grid.
 const placements = {
   winter: [
+    ["lohri-makar-sankranti-pongal-outfit-ideas-women-2027", "B07TVFFPRB"],
     ["best-thermal-wear-for-women-india", "B08JQHYQ5J"],
     ["winter-cardigans-sweaters-for-women-india", "B0CKNCTSG2"],
     ["best-winter-jackets-for-women-india", "B0C6XQBZP1"],
@@ -21,6 +22,8 @@ const placements = {
     ["fleece-lined-winter-leggings-stockings-for-women-india", "B0CHK45R97"],
   ],
   accessories: [
+    ["lohri-makar-sankranti-pongal-outfit-ideas-women-2027", "B0GHRGBPTT"],
+    ["lohri-makar-sankranti-pongal-outfit-ideas-women-2027", "B0D6GM9ZXZ"],
     ["winter-travel-accessories-for-women-india", "B0DN1XZV6Q"],
     ["winter-travel-accessories-for-women-india", "B083BWSPHP"],
     ["new-year-party-accessories-for-women-india", "B0D92HZ16C"],
@@ -32,6 +35,8 @@ const placements = {
     ["new-year-party-accessories-for-women-india", "B0C85MPRNZ"],
   ],
   ethnic: [
+    ["lohri-makar-sankranti-pongal-outfit-ideas-women-2027", "B0C59BXJS2"],
+    ["lohri-makar-sankranti-pongal-outfit-ideas-women-2027", "B0DRKC3113"],
     ["elegant-wedding-guest-outfits", "B0HJMCHJG3"],
     ["elegant-wedding-guest-outfits", "B0FFBL5S74"],
     ["elegant-wedding-guest-outfits", "B0FS7TVBV5"],

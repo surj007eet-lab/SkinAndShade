@@ -665,5 +665,26 @@
     "hook": "Winter wedding guest looks",
     "creative_version": "product-first-v3",
     "recorded_at": "2027-01-02T17:01:35.086554+05:30"
+  },
+  "2027-01-02-pm": {
+    "campaign_revision": "2027-01-02-season-winter-office-outfits-for-women-india",
+    "slug": "winter-office-outfits-for-women-india",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Winter Office Wear for Women in India (2027): 5 Stylish Outfit Ideas & Shopping Guide",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/A1hK+kya5PL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/71ZgEBi6R5L._AC_AIweblab1392912,T3_FMavif_SF1014.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/81LRWfjV7lL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0HHHM8D4G",
+      "B0H5K9ZR63",
+      "B0HNVWFVTJ"
+    ],
+    "track": "season",
+    "hook": "Warm looks for the office",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2027-01-02T18:44:14.515051+05:30"
   }
 }

@@ -644,5 +644,26 @@
     "hook": "Warm looks for the office",
     "creative_version": "product-first-v3",
     "recorded_at": "2027-01-01T18:21:55.890725+05:30"
+  },
+  "2027-01-02-am": {
+    "campaign_revision": "2027-01-02-occasion-elegant-wedding-guest-outfits",
+    "slug": "elegant-wedding-guest-outfits",
+    "status": "attempted",
+    "post_id": "",
+    "title": "Winter Wedding Outfits for Women in India: 11 Guest Looks",
+    "photo_sources": [
+      "https://m.media-amazon.com/images/I/61CSrXLy7oL._AC_AIweblab1392912,T3_FMavif_SF879.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/71IUKsJBRZL._AC_AIweblab1392912,T3_FMavif_SF966.0,1318.5_PQ65_.jpg?aicid=detailPage-mediaBlock",
+      "https://m.media-amazon.com/images/I/819-3hSakiL._AC_AIweblab1392912,T3_FMavif_SF1018.5,849.0_PQ65_.jpg?aicid=detailPage-mediaBlock"
+    ],
+    "product_asins": [
+      "B0HJMCHJG3",
+      "B0H1W8GQMC",
+      "B0FS7TVBV5"
+    ],
+    "track": "occasion",
+    "hook": "Winter wedding guest looks",
+    "creative_version": "product-first-v3",
+    "recorded_at": "2027-01-02T17:01:32.911902+05:30"
   }
 }
